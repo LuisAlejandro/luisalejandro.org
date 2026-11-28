@@ -1,66 +1,214 @@
+import Link from "next/link";
 import { notFound } from "next/navigation";
 
-import { getAllPostsForHome } from "@lib/api";
+import { PaletteSearchButton } from "@components/Blog/PaletteSearchButton";
+import { TopicCards } from "@components/Blog/TopicCards";
+import { coverVariant, YearArchive } from "@components/Blog/YearArchive";
+import { PageHero } from "@components/common/Site/PageHero";
+import { SectionHeader } from "@components/common/Site/SectionHeader";
+import { SiteButton } from "@components/common/Site/SiteButton";
+import { SiteFooter } from "@components/common/Site/SiteFooter";
+import { SiteHeader } from "@components/common/Site/SiteHeader";
+import { SiteShell } from "@components/common/Site/SiteShell";
+import { Arrow } from "@components/common/Site/Arrow";
+import { siteSocialLinks } from "@constants/siteNavigation";
+import { getBlogArchive } from "@lib/api";
+import { entryNumber, formatPostDate } from "@lib/blogArchive";
 import { logError } from "@lib/logger";
-import markdownToHtml from "@lib/markdownToHtml";
 import { generateBlogJsonLd } from "@lib/structuredData";
 
-import BlogSearchWrapper from "@components/Blog/BlogSearchWrapper";
-import { WaveDivider } from "@components/common/Layout/WaveDivider";
-import LazyImagesLoader from "@components/LazyImagesLoader";
-import Footer from "@components/Portfolio/Footer/Footer";
-import Header from "@components/Portfolio/Header/Header";
-import BlogClient from "@side-effects/Blog/BlogClient";
+const linkedin = siteSocialLinks.find((link) => link.label === "LinkedIn");
+const rss = "/blog/posts/feed.xml";
 
 export default async function BlogPage() {
-  let posts: any[];
-
+  let data: Awaited<ReturnType<typeof getBlogArchive>>;
   try {
-    const allPosts = (await getAllPostsForHome()) || [];
-    posts = await Promise.all(
-      allPosts.map(async (post: any) => {
-        // Check if teaser is already HTML (starts with <)
-        const teaserHtml = post.metadata?.teaser?.startsWith("<")
-          ? post.metadata.teaser
-          : await markdownToHtml(post.metadata?.teaser || "");
-
-        return {
-          ...post,
-          metadata: {
-            ...post.metadata,
-            teaser: teaserHtml,
-          },
-        };
-      })
-    );
-
-    if (!posts?.length) {
-      notFound();
-    }
+    data = await getBlogArchive();
   } catch (error) {
     logError("blog-page", error);
     throw error;
   }
 
-  // Generate JSON-LD structured data
-  const blogJsonLd = generateBlogJsonLd(posts);
+  const { rows, topics, specs } = data.archive;
+  // Cosmic errors surface as an empty collection; a blog with no entries is a
+  // 404 here, so an outage never publishes "0 entries" as fact.
+  if (rows.length === 0) notFound();
+
+  const [latest, ...rest] = rows;
+  const blogJsonLd = generateBlogJsonLd(data.posts);
 
   return (
-    <div className="bg-gray-6 text-black w-full my-0 mx-auto">
+    <SiteShell header={<SiteHeader />} footer={<SiteFooter />}>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(blogJsonLd),
-        }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(blogJsonLd) }}
       />
-      <Header />
-      <main id="main-content" tabIndex={-1} className="bg-white pb-50">
-        <BlogClient />
-        <WaveDivider variant="200" />
-        <BlogSearchWrapper posts={posts} />
-        <LazyImagesLoader />
-      </main>
-      <Footer />
-    </div>
+
+      <PageHero
+        trail={[{ label: "Blog" }]}
+        index="[Blog / 02]"
+        lead="Field notes."
+        typed="Software engineering, applied AI, and production systems."
+        intro="Notes on full-stack architecture, AI engineering, and dependable systems from more than a decade of remote work: TypeScript, Python, Go, and agent workflows."
+      >
+        <dl className="site-spec" data-bp="dl.spec">
+          <div>
+            <dt className="site-note">Entries</dt>
+            <dd>{String(specs.entries).padStart(2, "0")}</dd>
+          </div>
+          <div>
+            <dt className="site-note">Words</dt>
+            <dd>{specs.words.toLocaleString("en-US")}</dd>
+          </div>
+          <div>
+            <dt className="site-note">Since</dt>
+            <dd>{specs.since || "—"}</dd>
+          </div>
+          <div>
+            <dt className="site-note">Last entry</dt>
+            <dd>{specs.last ? formatPostDate(specs.last) : "—"}</dd>
+          </div>
+        </dl>
+
+        <div className="site-hero__ctas">
+          <PaletteSearchButton />
+          <SiteButton href={rss} variant="ghost" arrow>
+            RSS
+          </SiteButton>
+        </div>
+
+        {topics.length > 0 && (
+          <nav className="site-pills" aria-label="Topics">
+            <ul>
+              <li>
+                <Link href="/blog" className="site-pill" aria-current="page">
+                  All <span className="site-note">{specs.entries}</span>
+                </Link>
+              </li>
+              {topics.map((topic) => (
+                <li key={topic.slug}>
+                  <Link
+                    href={`/blog/category/${topic.slug}`}
+                    className="site-pill"
+                  >
+                    <span lang="es">{topic.title}</span>{" "}
+                    <span className="site-note">{topic.count}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        )}
+      </PageHero>
+
+      {latest && (
+        <section className="site-section site-wrap">
+          <SectionHeader
+            num="00"
+            label="Latest entry"
+            note={entryNumber(latest.number)}
+          />
+          <Link
+            href={`/blog/posts/${latest.slug}`}
+            className="site-feat"
+            data-reveal="up"
+          >
+            {latest.cover && (
+              <figure className="site-feat__cover">
+                <img
+                  src={coverVariant(latest.cover, 1200)}
+                  alt=""
+                  width={1200}
+                  height={900}
+                  fetchPriority="high"
+                  decoding="async"
+                />
+                <figcaption className="site-note">
+                  fig. 01 · <span lang="es">{latest.title}</span>
+                </figcaption>
+              </figure>
+            )}
+            <div className="site-feat__body">
+              {latest.category && (
+                <span className="site-note site-accent" lang="es">
+                  {latest.category.title}
+                </span>
+              )}
+              <h2 className="site-h2 site-feat__title" lang="es">
+                {latest.title}
+              </h2>
+              {latest.teaser && (
+                <p className="site-feat__desc" lang="es">
+                  {latest.teaser}
+                </p>
+              )}
+              <dl className="site-feat__meta">
+                <div>
+                  <dt className="site-note">Published</dt>
+                  <dd>{formatPostDate(latest.date)}</dd>
+                </div>
+                <div>
+                  <dt className="site-note">Reading</dt>
+                  <dd>{latest.minutes} min</dd>
+                </div>
+              </dl>
+              <span className="site-feat__cta">
+                Read the entry <Arrow />
+              </span>
+            </div>
+          </Link>
+        </section>
+      )}
+
+      <section className="site-section site-wrap">
+        <SectionHeader
+          num="01"
+          label="Index"
+          note={`${rest.length} ${rest.length === 1 ? "entry" : "entries"} · newest first`}
+        />
+        <YearArchive rows={rest} />
+      </section>
+
+      {topics.length > 0 && (
+        <section className="site-section site-wrap">
+          <SectionHeader
+            num="02"
+            label="What I write about"
+            note={`${topics.length} topics · from the archive`}
+          />
+          <TopicCards topics={topics} />
+        </section>
+      )}
+
+      <section className="site-section site-wrap">
+        <SectionHeader num="03" label="Subscribe" note="RSS · LinkedIn" />
+        <div className="site-subscribe">
+          <h2 className="site-h2" data-reveal="lines">
+            No schedule.
+            <br />
+            No newsletter spam.
+          </h2>
+          <div className="site-subscribe__body" data-reveal="up">
+            <p className="site-lead-type">
+              New entries land in the RSS feed the day they publish. Want a
+              topic covered, or have a project behind the question? Write to me.
+            </p>
+            <div className="site-hero__ctas">
+              <SiteButton href={rss} arrow>
+                RSS feed
+              </SiteButton>
+              {linkedin && (
+                <SiteButton href={linkedin.href} variant="ghost" arrow>
+                  LinkedIn
+                </SiteButton>
+              )}
+              <SiteButton href="/contact" variant="ghost" arrow>
+                Suggest a topic
+              </SiteButton>
+            </div>
+          </div>
+        </div>
+      </section>
+    </SiteShell>
   );
 }
