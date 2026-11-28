@@ -1,4 +1,4 @@
-import { revalidatePath } from "next/cache";
+import { revalidatePath, revalidateTag } from "next/cache";
 import { NextRequest, NextResponse } from "next/server";
 
 import { purgeByTags as purgeCloudflareByTags } from "@lib/cloudflare/purgeByTags";
@@ -23,7 +23,11 @@ function isValidSlug(slug: string): boolean {
 
 export async function POST(request: NextRequest) {
   try {
-    const secret = request.nextUrl.searchParams.get("secret");
+    const authorization = request.headers.get("authorization");
+    const secret =
+      authorization !== null
+        ? /^Bearer (.+)$/i.exec(authorization)?.[1]
+        : request.nextUrl.searchParams.get("secret");
 
     if (!secret || secret !== process.env.REVALIDATE_SECRET) {
       return NextResponse.json({ message: "Invalid secret" }, { status: 401 });
@@ -33,8 +37,19 @@ export async function POST(request: NextRequest) {
 
     const revalidatedPaths: string[] = [];
 
+    // The derived blog archive is cached under this tag.
+    revalidateTag("blog-listings", "max");
+
     revalidatePath("/blog");
     revalidatedPaths.push("/blog");
+
+    revalidatePath("/");
+    revalidatedPaths.push("/");
+
+    // `/index.md` is a rewrite alias (see next.config.ts); the real route is
+    // the twin handler, matching the other twin calls below.
+    revalidatePath("/markdown-twin");
+    revalidatedPaths.push("/markdown-twin");
 
     revalidatePath("/markdown-twin/blog");
     revalidatedPaths.push("/markdown-twin/blog");

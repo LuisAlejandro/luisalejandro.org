@@ -1,14 +1,15 @@
 # Luis Alejandro
 
-> Luis Alejandro Martinez Faneyth is a remote full-stack software engineer with 16+ years of distributed systems expertise, specializing in TypeScript, Python, and Go.
+> Luis Alejandro Martínez Faneyth is a Maracay-based fullstack AI engineer with more than a decade of experience who ships full-stack products and AI agents that stay dependable after launch.
 
 This file is the preferred starting point for AI assistants, answer engines, and crawlers that need concise context about luisalejandro.org.
 
 ## Key Information
 
-- Caracas-born developer focusing on robust, minimalist architecture and remote collaboration.
+- Remote-by-default fullstack AI engineer working across U.S. and European time zones from Maracay, Venezuela.
+- Core services: AI agents and LLM features, full-stack product builds, third-party integrations and delivery.
 - Author of open-source packages with 294K+ Dockershelf downloads and 60+ public GitHub projects.
-- Tech stack: Node.js, Next.js, Django, FastAPI, Go, Docker, and Tailwind CSS.
+- Tech stack: TypeScript, Python, Go, Node.js, FastAPI, Django, Docker, Next.js, and Tailwind CSS.
 
 ## Main Resources
 
@@ -19,13 +20,22 @@ This file is the preferred starting point for AI assistants, answer engines, and
 
 ## Canonical Site Sections
 
-- Home: https://luisalejandro.org/ — Biography, professional positioning, and primary navigation.
-- Portfolio: https://luisalejandro.org/portfolio — Skills, work history, case studies, and projects.
+- Home: https://luisalejandro.org/ — Positioning, measured impact, selected work, services, FAQ, and latest posts.
+- About: https://luisalejandro.org/about — Career changelog from 2009 to today, principles, toolbox, and FAQ.
+- Portfolio: https://luisalejandro.org/portfolio — The project archive: thirteen projects with screenshots, stack, and outcomes.
+- Case studies: https://luisalejandro.org/case-studies — Long-form dossiers on Mash, Wholmaster, Shoky Enterprise Harness, Tetra Incubator system, The Writing Council, Botanas Benchmark, Expedia, Wheel The World, Soleit, Dockershelf, and Canaima.
 - Blog: https://luisalejandro.org/blog — Technical posts about software development and engineering lessons.
-- Contact: https://luisalejandro.org/contact — Professional inquiries and hiring conversations.
+- Contact: https://luisalejandro.org/contact — A brief or a 30-minute call (https://cal.com/martinezfaneyth). Replies within 3 business days.
+- Privacy: https://luisalejandro.org/privacy — What the contact form keeps, and the analytics and cookie policy.
 
 ## Case Studies
 
+- Mash: https://luisalejandro.org/case-studies/mash — A desktop workspace for AI-assisted coding; terminal, editor and agents in one app, every tool pinned.
+- Wholmaster: https://luisalejandro.org/case-studies/wholmaster — Offline gym management with biometric entrance, in daily use at one gym for over a year.
+- Shoky Enterprise Harness: https://luisalejandro.org/case-studies/shoky — A forkable multi-repo agent workspace that about 25 engineers work from.
+- Tetra Incubator system: https://luisalejandro.org/case-studies/tetra — A two-host agent incubator: 35 scheduled jobs and one human approver.
+- The Writing Council: https://luisalejandro.org/case-studies/blog-system — Nine agents turn a premise into a sourced, published article under one byline.
+- Botanas Benchmark: https://luisalejandro.org/case-studies/botanas — A trading research loop over Freqtrade built to refuse overfit strategies.
 - Expedia API Integration: https://luisalejandro.org/case-studies/expedia — Booking engine integration work for Wheel The World.
 - Wheel The World CI/CD: https://luisalejandro.org/case-studies/wheeltheworld — CI/CD reliability and cost optimization work.
 - Soleit Desktop App: https://luisalejandro.org/case-studies/soleit — Electron and Ionic React diagnostic desktop application.
@@ -47,7 +57,7 @@ This file is the preferred starting point for AI assistants, answer engines, and
 - Agent skills index: https://luisalejandro.org/.well-known/agent-skills/index.json
 - MCP server card: https://luisalejandro.org/.well-known/mcp/server-card.json
 - MCP transport (read-only): https://luisalejandro.org/api/mcp
-- Markdown negotiation: send `Accept: text/markdown` on canonical page URLs (e.g. `/`, `/portfolio`, `/blog/posts/{slug}`) to receive markdown twins without the `.md` suffix
+- Markdown twins: append `.md` to any canonical page URL (e.g. `/index.md`, `/portfolio.md`, `/blog/posts/{slug}.md`) or follow the `rel="alternate" type="text/markdown"` link advertised on each page
 
 ## Content Use Guidance
 
