@@ -1,46 +1,32 @@
-import Image from "next/image";
-import Link from "next/link";
-
-import { Container } from "@components/common/Layout/Container";
-import { Footer } from "@components/common/Layout/Footer";
-import { Heading } from "@components/common/Layout/Heading";
-import { HomeSiteHeader } from "@components/common/Layout/HomeSiteHeader";
-import { SubHeading } from "@components/common/Layout/SubHeading";
-import ButtonBar from "@components/Home/ButtonBar";
+import { SiteButton } from "@components/common/Site/SiteButton";
+import { SiteFooter } from "@components/common/Site/SiteFooter";
+import { SiteHeader } from "@components/common/Site/SiteHeader";
+import { SiteShell } from "@components/common/Site/SiteShell";
 
 export default function NotFound() {
   return (
-    <>
-      <HomeSiteHeader />
-      <main id="main-content" tabIndex={-1}>
-        <Container>
-          <div
-            id="app"
-            className="flex flex-col items-center justify-center w-full h-full pt-15"
-          >
-            <div className="home inline-block w-full">
-              <Link href="/">
-                <Image
-                  alt=""
-                  className="mx-auto"
-                  src="/images/logomin.svg"
-                  height={200}
-                  width={200}
-                  sizes="(max-width: 768px) 150px, 200px"
-                />
-              </Link>
-              <Heading className="!text-[10rem] !text-center !py-10">
-                404
-              </Heading>
-              <SubHeading className="!text-center !pb-40">
-                The page you are looking for does not exist.
-              </SubHeading>
-              <ButtonBar />
-            </div>
+    <SiteShell header={<SiteHeader />} footer={<SiteFooter />}>
+      <section className="site-section site-wrap pb-24 min-h-[70svh]">
+        <div className="site-section-head site-note">
+          <p>[404] Not found</p>
+          <p className="text-ink-muted">Nothing at this address</p>
+        </div>
+
+        <div className="flex flex-col items-start gap-8">
+          <h1 className="site-display">404</h1>
+          <p className="site-lead-type max-w-[34ch] text-ink-muted">
+            The page you are looking for does not exist or has been moved.
+          </p>
+          <div className="flex flex-wrap items-center gap-3">
+            <SiteButton href="/" arrow>
+              Return home
+            </SiteButton>
+            <SiteButton href="/blog" variant="ghost">
+              Read the blog
+            </SiteButton>
           </div>
-        </Container>
-      </main>
-      <Footer />
-    </>
+        </div>
+      </section>
+    </SiteShell>
   );
 }

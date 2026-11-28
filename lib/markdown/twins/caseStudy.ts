@@ -10,6 +10,12 @@ export const CASE_STUDY_SLUGS = new Set([
   "soleit",
   "dockershelf",
   "canaima",
+  "mash",
+  "wholmaster",
+  "shoky",
+  "blog-system",
+  "botanas",
+  "tetra",
 ]);
 
 export function isCaseStudySlug(slug: string): boolean {

@@ -6,9 +6,9 @@ export default function AgorasPage() {
         <p className="text-lg leading-relaxed">
           Agoras is a desktop app for creators. It runs on your computer as a
           command-line tool. Each creator posts their own original content to
-          their own accounts. TikTok posting uses Share to TikTok: you
-          authorize in the browser, then confirm each post on a localhost
-          compose page before anything is uploaded.
+          their own accounts. TikTok posting uses Share to TikTok: you authorize
+          in the browser, then confirm each post on a localhost compose page
+          before anything is uploaded.
         </p>
       </header>
 
@@ -20,8 +20,8 @@ export default function AgorasPage() {
         </pre>
         <p>
           Full setup, credentials, and network guides:{" "}
-          <a className="underline" href="https://agoras.luisalejandro.org">
-            agoras.luisalejandro.org
+          <a className="underline" href="https://agoras.dev">
+            agoras.dev
           </a>
           .
         </p>

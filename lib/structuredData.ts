@@ -2,13 +2,35 @@ import {
   config,
   experience,
   ProjectList,
+  RecentProjectList,
   SITE_PROFILE_DATE_CREATED,
   SITE_PROFILE_DATE_MODIFIED,
 } from "@constants/constants";
-import { stripHtmlToPlainText } from "@lib/plainText";
+import type { CosmicPost } from "@lib/blogArchive";
+import { plainTeaser, stripHtmlToPlainText } from "@lib/plainText";
 
-const portfolioDescription =
-  "Full stack developer portfolio: Expedia API (39% booking boost), Dockershelf (294K+ downloads), Canaima Linux (220K+ users). 60+ open source projects.";
+import { portfolioDescription, portfolioProjects } from "@lib/portfolio";
+
+/** The one canonical @id for the site's Person entity. */
+const PERSON_ID = `${config.url}/#Person`;
+
+/**
+ * dateModified only when the post was genuinely revised. Emitting a copy of
+ * datePublished tells crawlers nothing and hides real updates.
+ */
+export function modifiedDate(post: {
+  created_at?: string;
+  modified_at?: string;
+}): string | undefined {
+  const created = post.created_at ? new Date(post.created_at).getTime() : NaN;
+  const modified = post.modified_at
+    ? new Date(post.modified_at).getTime()
+    : NaN;
+
+  if (Number.isNaN(modified)) return undefined;
+  if (!Number.isNaN(created) && modified <= created) return undefined;
+  return post.modified_at;
+}
 
 function buildPersonNode(personUrl: string) {
   return {
@@ -23,8 +45,8 @@ function buildPersonNode(personUrl: string) {
       "@id": `${config.url}/images/me.svg`,
       url: `${config.url}/images/me.svg`,
     },
-    jobTitle: "Full Stack Software Engineer",
-    description: `${config.author.first_name} is a Venezuelan full stack software engineer with more than ${experience} years of experience in TypeScript, Python, Go, open source, CI/CD, and remote software development.`,
+    jobTitle: "Full Stack AI Engineer",
+    description: `${config.author.first_name} is a Venezuelan full stack AI engineer with more than ${experience} years of experience in TypeScript, Python, Go, AI agents and LLM integration, open source, CI/CD, and remote software development.`,
     email: `mailto:${config.author.email}`,
     nationality: {
       "@type": "Country",
@@ -80,7 +102,7 @@ export function generateHomepageJsonLd() {
         "@type": "ProfilePage",
         "@id": `${config.url}/#ProfilePage`,
         url: config.url,
-        name: `${config.author.first_name} - Software Engineer`,
+        name: `${config.author.first_name} - Full Stack AI Engineer`,
         description: config.description,
         dateCreated: SITE_PROFILE_DATE_CREATED,
         dateModified: SITE_PROFILE_DATE_MODIFIED,
@@ -95,6 +117,34 @@ export function generateHomepageJsonLd() {
   };
 }
 
+/**
+ * The about page is the person's own record: a ProfilePage whose main entity is
+ * the site's single Person node, with the same @id the home page uses.
+ */
+export function generateAboutJsonLd() {
+  const aboutUrl = `${config.url}/about`;
+  const personId = `${config.url}/#Person`;
+  const websiteId = `${config.url}/#WebSite`;
+
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      buildPersonNode(aboutUrl),
+      {
+        "@type": "ProfilePage",
+        "@id": `${aboutUrl}#ProfilePage`,
+        url: aboutUrl,
+        name: `About | ${config.author.first_name}`,
+        description: `Career, principles and toolbox of ${config.author.first_name}, senior full-stack engineer in Venezuela, shipping AI-powered products at Shokworks with ${experience} years of remote work.`,
+        dateCreated: SITE_PROFILE_DATE_CREATED,
+        dateModified: SITE_PROFILE_DATE_MODIFIED,
+        isPartOf: { "@id": websiteId },
+        mainEntity: { "@id": personId },
+      },
+    ],
+  };
+}
+
 export function generatePortfolioJsonLd() {
   const portfolioUrl = `${config.url}/portfolio`;
   const personId = `${config.url}/#Person`;
@@ -103,35 +153,57 @@ export function generatePortfolioJsonLd() {
   return {
     "@context": "https://schema.org",
     "@graph": [
-      buildPersonNode(portfolioUrl),
+      buildPersonNode(config.url),
       {
-        "@type": "ProfilePage",
-        "@id": `${portfolioUrl}#ProfilePage`,
+        "@type": "CollectionPage",
+        "@id": `${portfolioUrl}#CollectionPage`,
         url: portfolioUrl,
-        name: `Portfolio | ${config.author.first_name} - Software Engineer`,
+        name: `Project Archive | ${config.author.first_name}`,
         description: portfolioDescription,
         isPartOf: {
           "@id": websiteId,
         },
-        mainEntity: {
+        about: {
           "@id": personId,
         },
+        mainEntity: { "@id": `${portfolioUrl}#Projects` },
+        hasPart: { "@id": `${portfolioUrl}#CaseStudies` },
       },
       {
         "@type": "ItemList",
         "@id": `${portfolioUrl}#CaseStudies`,
-        name: "Case Studies",
-        description:
-          "Selected software engineering projects and case studies from Luis Alejandro's portfolio.",
-        itemListElement: ProjectList.map((project, index) => ({
+        name: "Case studies",
+        numberOfItems: RecentProjectList.length + ProjectList.length,
+        itemListElement: [...RecentProjectList, ...ProjectList].map(
+          (study, index) => ({
+            "@type": "ListItem",
+            position: index + 1,
+            item: {
+              "@type": "CreativeWork",
+              name: study.title,
+              description: study.description,
+              url: `${config.url}${study.visit}`,
+              image: `${config.url}${study.image}`,
+              keywords: study.tags.join(", "),
+            },
+          })
+        ),
+      },
+      {
+        "@type": "ItemList",
+        "@id": `${portfolioUrl}#Projects`,
+        name: "Project Archive",
+        description: portfolioDescription,
+        numberOfItems: portfolioProjects.length,
+        itemListElement: portfolioProjects.map((project, index) => ({
           "@type": "ListItem",
           position: index + 1,
           item: {
             "@type": "CreativeWork",
-            name: project.title,
-            description: project.description,
-            url: `${config.url}${project.visit}`,
-            image: `${config.url}${project.image}`,
+            name: project.name,
+            description: project.shortDescription,
+            url: `${config.url}/portfolio#${project.slug}`,
+            image: `${config.url}${project.images.thumbnail}`,
             keywords: project.tags.join(", "),
           },
         })),
@@ -140,22 +212,10 @@ export function generatePortfolioJsonLd() {
   };
 }
 
-interface BlogPost {
-  id: string;
-  slug: string;
-  title: string;
-  created_at: string;
-  metadata: {
-    hero?: string;
-    teaser?: string;
-    content?: string;
-    categories?: string[];
-    faqs?: { question: string; answer: string }[];
-  };
-}
-
+/** A visible FAQ as FAQPage; `path` is the page it sits on (home by default). */
 export function generateHomepageFaqJsonLd(
-  faqItems: { question: string; answer: string }[]
+  faqItems: { question: string; answer: string }[],
+  path = "/"
 ) {
   if (!faqItems || faqItems.length === 0) {
     return null;
@@ -163,7 +223,7 @@ export function generateHomepageFaqJsonLd(
   return {
     "@context": "https://schema.org/",
     "@type": "FAQPage",
-    "@id": `${config.url}/#FAQPage`,
+    "@id": `${config.url}${path}#FAQPage`,
     mainEntity: faqItems.map((item) => ({
       "@type": "Question",
       name: item.question,
@@ -175,6 +235,29 @@ export function generateHomepageFaqJsonLd(
   };
 }
 
+/** JSON-LD reads the post exactly as Cosmic returns it. */
+type BlogPost = CosmicPost;
+
+/** Absolute URL for a hero that may be an object, a path or an absolute URL. */
+function heroUrl(
+  hero: NonNullable<CosmicPost["metadata"]>["hero"]
+): string | undefined {
+  const raw = typeof hero === "string" ? hero : hero?.imgix_url || hero?.url;
+  if (!raw) return undefined;
+  return raw.startsWith("http") ? raw : `${config.url}${raw}`;
+}
+
+const categoryNames = (post: BlogPost): string[] =>
+  (post.metadata?.categories ?? [])
+    .map((category) =>
+      typeof category === "string" ? category : category?.title
+    )
+    .filter((name): name is string => Boolean(name));
+
+/** Schema descriptions want prose, so markdown is stripped, not truncated. */
+const description = (teaser?: string) =>
+  plainTeaser(teaser || "").substring(0, 160);
+
 export function generateBlogJsonLd(posts: BlogPost[]) {
   const blogPosts = posts.map((post) => {
     const blogPost: any = {
@@ -183,29 +266,23 @@ export function generateBlogJsonLd(posts: BlogPost[]) {
       mainEntityOfPage: `${config.url}/blog/posts/${post.slug}`,
       headline: post.title,
       name: post.title,
-      description: stripHtmlToPlainText(post.metadata.teaser || "").substring(
-        0,
-        160
-      ),
+      description: description(post.metadata?.teaser),
       datePublished: post.created_at,
-      dateModified: post.created_at,
+      ...(modifiedDate(post) ? { dateModified: modifiedDate(post) } : {}),
+      inLanguage: "es",
       author: {
         "@type": "Person",
-        "@id": `${config.url}/portfolio`,
+        "@id": PERSON_ID,
         name: config.author.name,
         url: `${config.url}/portfolio`,
       },
       url: `${config.url}/blog/posts/${post.slug}`,
-      keywords: post.metadata.categories || [],
+      keywords: categoryNames(post),
     };
 
-    // Only add image if it exists
-    if (post.metadata.hero) {
-      blogPost.image = {
-        "@type": "ImageObject",
-        "@id": `${config.url}${post.metadata.hero}`,
-        url: `${config.url}${post.metadata.hero}`,
-      };
+    const image = heroUrl(post.metadata?.hero);
+    if (image) {
+      blogPost.image = { "@type": "ImageObject", "@id": image, url: image };
     }
 
     return blogPost;
@@ -216,12 +293,13 @@ export function generateBlogJsonLd(posts: BlogPost[]) {
     "@type": "Blog",
     "@id": `${config.url}/blog`,
     mainEntityOfPage: `${config.url}/blog`,
+    inLanguage: "es",
     name: "Luis Alejandro - Software Development & Remote Work Insights",
     description:
       "Software development blog by Venezuelan engineer. TypeScript, Python, Golang tutorials. Remote work tips, open source insights & tech discoveries.",
     publisher: {
       "@type": "Person",
-      "@id": `${config.url}/portfolio`,
+      "@id": PERSON_ID,
       name: config.author.name,
       url: `${config.url}/portfolio`,
     },
@@ -237,15 +315,13 @@ export function generateBlogPostingJsonLd(post: BlogPost) {
     mainEntityOfPage: `${config.url}/blog/posts/${post.slug}`,
     headline: post.title,
     name: post.title,
-    description: stripHtmlToPlainText(post.metadata.teaser || "").substring(
-      0,
-      160
-    ),
+    description: description(post.metadata?.teaser),
     datePublished: post.created_at,
-    dateModified: post.created_at,
+    ...(modifiedDate(post) ? { dateModified: modifiedDate(post) } : {}),
+    inLanguage: "es",
     author: {
       "@type": "Person",
-      "@id": `${config.url}/about/#Person`,
+      "@id": PERSON_ID,
       name: config.author.name,
       url: config.url,
       image: {
@@ -275,25 +351,17 @@ export function generateBlogPostingJsonLd(post: BlogPost) {
         name: config.author.name,
       },
     },
-    about:
-      post.metadata.categories?.map((category) => ({
-        "@type": "Thing",
-        name: category,
-      })) || [],
-    keywords: post.metadata.categories || [],
+    about: categoryNames(post).map((name) => ({ "@type": "Thing", name })),
+    keywords: categoryNames(post),
   };
 
-  // Only add image if it exists
-  if (post.metadata.hero) {
-    blogPosting.image = {
-      "@type": "ImageObject",
-      "@id": `${config.url}${post.metadata.hero}`,
-      url: `${config.url}${post.metadata.hero}`,
-    };
+  const image = heroUrl(post.metadata?.hero);
+  if (image) {
+    blogPosting.image = { "@type": "ImageObject", "@id": image, url: image };
   }
 
   // Emit a FAQPage node in the post's @graph when it carries structured FAQs
-  if (post.metadata.faqs && post.metadata.faqs.length > 0) {
+  if (post.metadata?.faqs && post.metadata.faqs.length > 0) {
     const faqPage = {
       "@type": "FAQPage",
       "@id": `${config.url}/blog/posts/${post.slug}/#FAQPage`,
