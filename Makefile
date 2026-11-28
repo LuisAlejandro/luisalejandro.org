@@ -50,7 +50,7 @@ dependencies: start
 	@$(exec_on_docker) npm ci
 
 build: start
-	@$(exec_on_docker) npm run build
+	@$(exec_on_docker) sh -c 'rm -rf .next && npm run build'
 
 serve: start
 	@$(exec_on_docker) npm run dev
@@ -66,6 +66,12 @@ format: start
 
 test: start
 	@$(exec_on_docker) npm run type-check
+
+check: start
+	@$(exec_on_docker) npm run check:blog
+	@$(exec_on_docker) npm run check:portfolio
+	@$(exec_on_docker) npm run check:flatlay
+	@$(exec_on_docker) npm run check:postiz
 
 image:
 	@docker compose -p $(PROJECT_NAME) -f docker-compose.yml build \
