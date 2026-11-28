@@ -8,7 +8,7 @@ Canaima GNU/Linux is a free and open-source Linux distribution that is based on 
 
 **Team:**
 
-- Luis Martínez
+- Luis Alejandro Martínez
 - Carlos Parra
 - Erick Birbe
 - Sasha Solano
@@ -50,6 +50,8 @@ _[Image: Product demo video — /images/case-studies/canaima-product.mp4]_
 
 ## The Results
 
+Canaima Educativo distributed 5.3 million mini laptops with Canaima GNU/Linux pre-installed. The Plan Internet Equipado de CANTV distributed another 606,000 computers with Canaima pre-installed.
+
 Canaima enjoyed a lot of popularity in Venezuela. It was used in schools, universities, government offices, and even in the military. On the first month of release of Canaima 3.0, it had 110,000 downloads and subsequent releases were also popular.
 
 | Release     | Downloads |
@@ -57,6 +59,7 @@ Canaima enjoyed a lot of popularity in Venezuela. It was used in schools, univer
 | Canaima 3.0 | 110K      |
 | Canaima 3.1 | 150K      |
 | Canaima 4.0 | 220K      |
+| All three   | 480K      |
 
 As a Canaima developer, I was able to assist to the 12th annual debian developers conference, which was held in Managua, Nicaragua. I was able to meet other Debian developers, including the creator of Live Build, which was the base for Canaima Semilla.
 

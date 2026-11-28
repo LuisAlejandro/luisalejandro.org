@@ -1,27 +1,8 @@
-import { FaAws } from "react-icons/fa";
-import {
-  SiDocker,
-  SiGit,
-  SiGithub,
-  SiGo,
-  SiIonic,
-  SiNextdotjs,
-  SiPython,
-  SiTypescript,
-} from "react-icons/si";
-
 export const GA_MEASUREMENT_ID = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID;
 
 export const RECAPTCHA_API_KEY = process.env.NEXT_PUBLIC_RECAPTCHA_API_KEY;
 
-export const DISQUS_SHORTNAME = process.env.NEXT_PUBLIC_DISQUS_SHORTNAME;
-
 export const ADSENSE_PUBLISHER_ID = "ca-pub-6592430305679345";
-
-export const ADSENSE_AD_SLOT_ID = "9548934338";
-export const ADSENSE_AD_SLOT_ID_FRONT = "1356218158";
-export const ADSENSE_AD_SLOT_ID_HERO = "5791960741";
-export const ADSENSE_AD_SLOT_ID_CONTENT_TOP = "2153189944";
 
 export const META_PIXEL_ID = "882829394312249";
 
@@ -41,18 +22,18 @@ export const JWT_SECRET = process.env.NEXT_PUBLIC_JWT_SECRET;
 export const AWS_REGION = "us-east-1";
 export const CONTACT_FORM_NAME = "luisalejandro-contactform";
 export const SES_WELCOME_SENDER_EMAIL = "luis@luisalejandro.org";
-export const SES_WELCOME_SENDER_NAME = "Luis Alejandro";
 export const SES_WELCOME_TEMPLATE_ID = "luisalejandro-welcome";
 export const SES_COMPANY_LIST_EMAIL = "contact@luisalejandro.org";
 export const SES_COMPANY_SENDER_EMAIL = "no-reply@luisalejandro.org";
-export const SES_COMPANY_SENDER_NAME = "Website Contact Form";
 export const SES_COMPANY_TEMPLATE_ID = "luisalejandro-company";
 
 export const canonicalHostnameUrl =
   ENV_NAME === "local" ? "http://localhost:3101" : "https://luisalejandro.org";
 
 export const SITE_PROFILE_DATE_CREATED = "2020-01-15T08:00:00+00:00";
-export const SITE_PROFILE_DATE_MODIFIED = "2026-06-22T00:00:00+00:00";
+// Drives `dateModified` in the home and portfolio JSON-LD, and the `/` entry
+// in the sitemap. Bump it in the commit that changes public profile content.
+export const SITE_PROFILE_DATE_MODIFIED = "2026-11-19T00:00:00+00:00";
 
 export const config = {
   name: "Luis Alejandro",
@@ -88,15 +69,91 @@ export const config = {
 
 export const experience = new Date().getFullYear() - 2009;
 
-export const Stars = [
-  { number: experience, text: "Years of experience" },
-  { number: 60, text: "Open Source Projects" },
-  { number: 20, text: "Clients" },
-  { number: 190, text: "Github Stars" },
-];
-
 export const GalleryList = [
   {
+    slug: "mash-website",
+    name: "Mash website",
+    year: 2026,
+    shortDescription:
+      "The product site and user guide for Mash, in English and Spanish",
+    description:
+      "Mash is a desktop workspace for AI-assisted coding, and it needed a place to explain itself without a manual. I built the site as a **Next.js** application that tells the product story with real captures of the app, and put the user guide beside it with **Fumadocs**: installation, first launch, workspaces, agents and sessions, the editor, terminal tools, keyboard reference and troubleshooting, with a static search index generated from the same content. Every page ships in **English and Spanish** from one set of components, and the brand marks are generated from the artwork in the app repository rather than drawn by hand, so the site cannot drift from the product. The optional blog runs on **Drizzle** with **better-auth** and is off unless the environment configures it, which keeps a marketing site from carrying an admin surface it does not need.",
+    tags: ["next.js", "fumadocs", "typescript", "drizzle", "netlify"],
+    sources: [
+      {
+        name: "website",
+        url: "https://letsma.sh",
+      },
+      {
+        name: "user guide",
+        url: "https://letsma.sh/docs/",
+      },
+      {
+        name: "source code",
+        url: "https://github.com/LuisAlejandro/mash-website",
+      },
+    ],
+    images: {
+      thumbnail: "/images/other/mash-website-thumb.png",
+      logo: "/images/other/logo-mash-website.png",
+      hero: [
+        "/images/other/mash-website-home.png",
+        "/images/other/mash-website-docs.png",
+      ],
+    },
+  },
+  {
+    slug: "listen-for-work",
+    name: "Listen for Work",
+    year: 2026,
+    shortDescription:
+      "An agent skill that hunts jobs weekly and tailors a LaTeX CV to the role",
+    description:
+      "Job hunting is the same search every week with a different answer, so I wrote it once as an **agent skill** in the Agent Skills format and let it run on a schedule. It reads a LinkedIn export, keeps a candidate profile, scans the job boards that do not hide behind a login, ranks each role against the profile, and writes a dated digest that lands in the chat the agent already talks to. For the roles that score high enough, it produces a **tailored LaTeX CV**: a XeLaTeX kit with fonts and a Docker image that compiles the PDF, so the output is a real document and not a rewritten paragraph. The skill ships a Monday morning schedule, and because it is plain `SKILL.md`, the same folder runs in **Hermes**, **Claude Code**, **Cursor**, **Codex** and **OpenCode** without a port. It does not invent experience and it does not write cover letters; that boundary is written into the skill.",
+    tags: ["agent skill", "latex", "docker", "shell", "hermes"],
+    sources: [
+      {
+        name: "source code",
+        url: "https://github.com/LuisAlejandro/listen-for-work",
+      },
+    ],
+    images: {
+      thumbnail: "/images/other/listen-for-work.svg",
+      logo: "/images/other/listen-for-work.svg",
+      hero: ["/images/other/listen-for-work.svg"],
+    },
+  },
+  {
+    slug: "agoras",
+    name: "Agoras",
+    year: 2022,
+    shortDescription:
+      "A command line utility to publish and delete posts on ten social networks",
+    description:
+      "Agoras is a **Python CLI** that publishes and deletes posts on ten networks from one place: X, Facebook, Instagram, LinkedIn, Discord, YouTube, TikTok, Threads, Telegram and WhatsApp. The command surface is platform-first (`agoras <platform> <action>`), the content itself travels as **YAML** files, and the networks that support it go through an interactive **OAuth** flow with a local callback server while the rest use CLI credentials. The project grew into a modular architecture of **five packages** on PyPI, so a pipeline can install only the platform it needs, and it is accompanied by a [GitHub Actions](https://github.com/LuisAlejandro/agoras-actions) repository that drops the same tool into a workflow. It is documented, versioned and released like a library, because it is one: over 1,900 commits and nineteen releases since 2022.",
+    tags: ["python", "cli", "pypi", "oauth", "yaml", "docker"],
+    sources: [
+      {
+        name: "source code",
+        url: "https://github.com/LuisAlejandro/agoras",
+      },
+      {
+        name: "documentation",
+        url: "https://agoras.luisalejandro.org",
+      },
+      {
+        name: "pypi",
+        url: "https://pypi.org/project/agoras/",
+      },
+    ],
+    images: {
+      thumbnail: "/images/other/agoras-thumb.png",
+      logo: "/images/other/logo-agoras.png",
+      hero: ["/images/other/agoras-docs.png", "/images/other/agoras-usage.png"],
+    },
+  },
+  {
+    slug: "leadbox-build-queue",
     name: "Leadbox build queue",
     year: 2018,
     shortDescription:
@@ -115,6 +172,7 @@ export const GalleryList = [
     },
   },
   {
+    slug: "aguilas-ldap-single-sign-on",
     name: "Aguilas LDAP Single Sign On",
     year: 2012,
     shortDescription: "A web-based LDAP user management system",
@@ -138,6 +196,7 @@ export const GalleryList = [
     },
   },
   {
+    slug: "howlermonkey-cve-indexer",
     name: "HowlerMonkey CVE indexer",
     year: 2020,
     shortDescription:
@@ -161,6 +220,7 @@ export const GalleryList = [
     },
   },
   {
+    slug: "hunting-bears-blog",
     name: "Hunting Bears Blog",
     year: 2010,
     shortDescription: "My personal blog from 2010 to 2015",
@@ -188,6 +248,7 @@ export const GalleryList = [
     },
   },
   {
+    slug: "marvin-video-generator",
     name: "Marvin video generator",
     year: 2018,
     shortDescription:
@@ -216,6 +277,7 @@ export const GalleryList = [
     },
   },
   {
+    slug: "american-eagle-outfitters-panama",
     name: "American Eagle Outfitters Panamá website",
     year: 2015,
     shortDescription: "An e-commerce website for a local clothing brand",
@@ -235,6 +297,7 @@ export const GalleryList = [
     },
   },
   {
+    slug: "gin-burdon",
     name: "Gin Burdon website",
     year: 2019,
     shortDescription: "A wordpress website for a local gin brand",
@@ -254,6 +317,7 @@ export const GalleryList = [
     },
   },
   {
+    slug: "recetags",
     name: "Recetags website",
     year: 2020,
     shortDescription: "A wordpress website for a local recipe blog",
@@ -273,6 +337,7 @@ export const GalleryList = [
     },
   },
   {
+    slug: "leadbox-website",
     name: "Leadbox website",
     year: 2019,
     shortDescription:
@@ -293,6 +358,7 @@ export const GalleryList = [
     },
   },
   {
+    slug: "btech-watches",
     name: "Btech watches website",
     year: 2014,
     shortDescription: "An e-commerce website for a local watch brand",
@@ -310,72 +376,6 @@ export const GalleryList = [
       logo: "/images/other/logo-btech.png",
       hero: ["/images/other/btech-1.png", "/images/other/btech-3.png"],
     },
-  },
-];
-
-export const Skills = [
-  {
-    slug: "typescript",
-    Component: SiTypescript,
-    title: "Typescript",
-    description:
-      "I've used typescript to develop Desktop/Mobile apps, web development and REST apis.",
-  },
-  {
-    slug: "python",
-    Component: SiPython,
-    title: "Python",
-    description:
-      "I use python for scripting, cli interfaces and REST api development.",
-  },
-  {
-    slug: "golang",
-    Component: SiGo,
-    title: "Golang",
-    description:
-      "Go is my go-to language when efficiency and speed 💨 is needed.",
-  },
-  {
-    slug: "ionic",
-    Component: SiIonic,
-    title: "Ionic/React",
-    description:
-      "Ionic/React has allowed me to develop desktop, mobile and web applications.",
-  },
-  {
-    slug: "nextjs",
-    Component: SiNextdotjs,
-    title: "Next.js",
-    description:
-      "Is so easy to develop static sites with Next.js, I always recommend it.",
-  },
-  {
-    slug: "docker",
-    Component: SiDocker,
-    title: "Docker/k8s",
-    description:
-      "I use containerization in all my projects. I believe in reproducible development environments.",
-  },
-  {
-    slug: "aws",
-    Component: FaAws,
-    title: "AWS/GCP",
-    description:
-      "I've used S3, EC2 and Beanstalk when lauching client apps, but my favourite is GCP.",
-  },
-  {
-    slug: "ga",
-    Component: SiGithub,
-    title: "Github Actions",
-    description:
-      "I ❤️ (LOVE!) automation. I don't want to be doing manual stuff all the time.",
-  },
-  {
-    slug: "git",
-    Component: SiGit,
-    title: "Git",
-    description:
-      "Team work and order is important to me, therefore I put almost everything I do into git.",
   },
 ];
 
@@ -423,33 +423,58 @@ export const ProjectList = [
   },
 ];
 
-export const TimeLineData = [
+/**
+ * The six newest case studies. They lead the portfolio's pinned stage; the
+ * five above stay on the home page and follow them on the portfolio as a grid.
+ * No thumbnails exist yet, so `image` is the shared link-preview card.
+ */
+export const RecentProjectList = [
   {
-    year: 2009,
-    text: "Started working in a government agency (Venezuela) as a Linux distribution developer.",
+    title: "Mash",
+    description:
+      "A desktop workspace for AI-assisted coding: terminal, editor and agents in one app, every tool pinned. Built after the editor I relied on blocked my country.",
+    image: "/images/social-card.png",
+    tags: ["Ghostty", "Herdr", "Pi", "Fresh", "Bash", "APT"],
+    visit: "/case-studies/mash",
   },
   {
-    year: 2017,
-    text: "Worked with Guayoyo cybersecurity experts (Uruguay) as a Python developer.",
+    title: "Wholmaster",
+    description:
+      "Gym management that runs on the front desk's own computer, with biometric entrance and no cloud account. One gym has used it daily for over a year.",
+    image: "/images/social-card.png",
+    tags: ["Electron", "Go", "SvelteKit", "SQLite", "C++"],
+    visit: "/case-studies/wholmaster",
   },
   {
-    year: 2018,
-    text: "Worked with Leadbox automotive dealership websites (Canada) as a Fullstack developer.",
+    title: "Shoky Enterprise Harness",
+    description:
+      "A forkable meta-workspace for multi-repo projects, with agent skills, per-repo memory and a local container stack. About 25 engineers work from it.",
+    image: "/images/social-card.png",
+    tags: ["Agent skills", "Memory Bank", "Sentrux", "Docker", "Bash"],
+    visit: "/case-studies/shoky",
   },
   {
-    year: 2019,
-    text: "Founded Collage Labs mobile & web solutions (Venezuela).",
+    title: "Tetra Incubator system",
+    description:
+      "A two-host agent incubator: 35 scheduled jobs research and build, Discord carries the work, and one person approves it.",
+    image: "/images/social-card.png",
+    tags: ["Hermes", "Discord", "Cron", "YAML", "Git"],
+    visit: "/case-studies/tetra",
   },
   {
-    year: 2019,
-    text: "Worked with Webuzz digital marketing (Spain) as Wordpress developer.",
+    title: "The Writing Council",
+    description:
+      "Nine agents turn a one-line premise into a sourced, published article, checked against a claim pack, under one human byline.",
+    image: "/images/social-card.png",
+    tags: ["TypeScript", "Multi-agent", "Cosmic CMS", "SEO"],
+    visit: "/case-studies/blog-system",
   },
   {
-    year: 2020,
-    text: "Worked with Soleit startup (Chile) as Fullstack Developer.",
-  },
-  {
-    year: 2022,
-    text: "Worked with Wheel The World startup (Chile) as a Senior Sofware Engineer.",
+    title: "Botanas Benchmark",
+    description:
+      "A trading research loop over Freqtrade that refuses overfit strategies: five walk-forward passes, a drawdown-adjusted gate and nine stress regimes.",
+    image: "/images/social-card.png",
+    tags: ["Python", "Freqtrade", "Hyperopt", "Walk-forward"],
+    visit: "/case-studies/botanas",
   },
 ];

@@ -1,8 +1,10 @@
 import { createBucketClient } from "@cosmicjs/sdk";
+import { unstable_cache } from "next/cache";
 
 import { ENV_NAME } from "@constants/constants";
 import { logError } from "@lib/logger";
-import { sanitizeSearchQuery } from "@lib/searchQuery";
+import { accentInsensitivePattern } from "@lib/searchQuery";
+import { buildArchive, type CosmicPost } from "@lib/blogArchive";
 
 const BUCKET_SLUG = process.env.COSMIC_BUCKET_SLUG;
 
@@ -35,9 +37,9 @@ export async function getAllPostsSlugs() {
   }
 }
 
-export async function getAllPostsForHome() {
+export async function getAllPostsForHome(limit?: number) {
   try {
-    const data = await cosmic.objects
+    const query = cosmic.objects
       .find({
         type: "posts",
         status:
@@ -51,8 +53,13 @@ export async function getAllPostsForHome() {
         "metadata.categories",
         "metadata.teaser",
         "created_at",
+        "modified_at",
       ])
       .sort("-created_at");
+
+    // A zero/negative limit must not fall through to the whole collection.
+    const take = typeof limit === "number" ? limit : 0;
+    const data = take > 0 ? await query.limit(take) : await query;
     return data?.objects;
   } catch (error) {
     logError("getAllPostsForHome", error, {
@@ -128,43 +135,6 @@ export async function getPostsByIds(ids: string[]) {
   }
 }
 
-export async function getMorePosts(slug: any) {
-  try {
-    const moreObjects = await cosmic.objects
-      .find({
-        type: "posts",
-        status:
-          ENV_NAME !== "local" ? "published" : { $in: ["published", "draft"] },
-        slug: {
-          $ne: slug,
-        },
-      })
-      .props([
-        "id",
-        "title",
-        "slug",
-        "metadata.hero",
-        "metadata.content",
-        "metadata.teaser",
-        "metadata.categories",
-        "created_at",
-      ])
-      .sort("random")
-      .limit(4);
-    return moreObjects?.objects.length ? moreObjects?.objects : [];
-  } catch (error) {
-    // Don't throw if there are no more posts
-    if (is404(error)) return [];
-    logError("getMorePosts", error, {
-      slug,
-      bucketSlug: BUCKET_SLUG || "",
-      hasReadKey: !!READ_KEY,
-      envName: ENV_NAME,
-    });
-    throw error;
-  }
-}
-
 /** Published-only post fetch for markdown twins (ignores local draft ENV). */
 export async function getPublishedPostForTwin(slug: string) {
   if (!hasCosmicCredentials()) {
@@ -213,6 +183,7 @@ export async function getPublishedPostsForHomeTwin() {
         "metadata.categories",
         "metadata.teaser",
         "created_at",
+        "modified_at",
       ])
       .sort("-created_at");
     return data?.objects || [];
@@ -285,7 +256,11 @@ export async function getPublishedPostsForCategoryTwin(categorySlug: string) {
   }
 }
 
-export async function getPostAndMorePosts(slug: any) {
+/**
+ * One published post. The article page, its metadata and its social card read
+ * only this record; the next post comes from the archive, not a second query.
+ */
+export async function getPost(slug: string) {
   try {
     const object = await cosmic.objects
       .find({
@@ -303,79 +278,14 @@ export async function getPostAndMorePosts(slug: any) {
         "metadata.categories",
         "metadata.faqs",
         "created_at",
+        "modified_at",
       ]);
-    const morePosts = await getMorePosts(slug);
-    return {
-      post: object?.objects.length ? object?.objects[0] : undefined,
-      morePosts,
-    };
+    return object?.objects.length ? object.objects[0] : undefined;
   } catch (error) {
-    // Don't throw if an slug doesn't exist
-    if (is404(error))
-      return {
-        post: undefined,
-        morePosts: [],
-      };
-    logError("getPostAndMorePosts", error, {
+    // Don't throw if a slug doesn't exist
+    if (is404(error)) return undefined;
+    logError("getPost", error, {
       slug,
-      bucketSlug: BUCKET_SLUG || "",
-      hasReadKey: !!READ_KEY,
-      envName: ENV_NAME,
-    });
-    throw error;
-  }
-}
-
-export async function getAllPostsForCategory(categorySlug: any) {
-  if (!hasCosmicCredentials()) {
-    return {
-      categoryPosts: [],
-      categoryName: undefined,
-    };
-  }
-
-  try {
-    const categoryDetails = await getCategoryDetails(categorySlug);
-
-    if (!categoryDetails)
-      return {
-        categoryPosts: [],
-        categoryName: undefined,
-      };
-
-    const data = await cosmic.objects
-      .find({
-        type: "posts",
-        status:
-          ENV_NAME !== "local" ? "published" : { $in: ["published", "draft"] },
-        "metadata.categories": {
-          $in: [categoryDetails.id],
-        },
-      })
-      .props([
-        "id",
-        "title",
-        "slug",
-        "metadata.hero",
-        "metadata.content",
-        "metadata.teaser",
-        "metadata.categories",
-        "created_at",
-      ]);
-
-    return {
-      categoryPosts: data?.objects.length ? data?.objects : [],
-      categoryName: categoryDetails.title || undefined,
-    };
-  } catch (error) {
-    // Don't throw if an slug doesn't exist
-    if (is404(error))
-      return {
-        categoryPosts: [],
-        categoryName: undefined,
-      };
-    logError("getAllPostsForCategory", error, {
-      categorySlug,
       bucketSlug: BUCKET_SLUG || "",
       hasReadKey: !!READ_KEY,
       envName: ENV_NAME,
@@ -394,7 +304,7 @@ export async function getAllCategories() {
       .find({
         type: "categories",
       })
-      .props(["id", "title", "slug"]);
+      .props(["id", "title", "slug", "content"]);
     return data?.objects.length ? data?.objects : [];
   } catch (error) {
     // Don't throw if an slug doesn't exist
@@ -433,7 +343,8 @@ export async function searchPosts(
   options?: { signalUpstreamFailure?: boolean }
 ) {
   try {
-    const searchQuery = sanitizeSearchQuery(query);
+    // Accent-insensitive, so "analisis" finds "análisis" and vice versa.
+    const searchQuery = accentInsensitivePattern(query);
 
     if (!searchQuery) {
       return [];
@@ -513,3 +424,76 @@ export async function searchPosts(
     return [];
   }
 }
+
+/**
+ * Categories that at least one post actually references.
+ *
+ * Cosmic keeps category records that no longer have posts — and at least two of
+ * them no longer resolve by slug, so `/blog/category/<slug>` returns 404 for
+ * them. Listing or linking those advertises dead URLs, so both the sitemap and
+ * the category index use this instead of getAllCategories().
+ */
+export async function getPopulatedCategories() {
+  try {
+    const [categories, posts] = await Promise.all([
+      getAllCategories(),
+      getAllPostsForHome(),
+    ]);
+
+    const used = new Set<string>();
+    for (const post of posts ?? []) {
+      for (const category of post?.metadata?.categories ?? []) {
+        if (category?.slug) used.add(category.slug);
+      }
+    }
+
+    return (categories ?? []).filter(
+      (category: any) => category?.slug && used.has(category.slug)
+    );
+  } catch (error) {
+    logError("getPopulatedCategories", error, {});
+    return [];
+  }
+}
+
+/** Post bodies are only needed where word totals and reading times render. */
+async function getAllPostsWithBody() {
+  const query = cosmic.objects
+    .find({
+      type: "posts",
+      status:
+        ENV_NAME !== "local" ? "published" : { $in: ["published", "draft"] },
+    })
+    .props([
+      "id",
+      "slug",
+      "title",
+      "metadata.hero",
+      "metadata.categories",
+      "metadata.teaser",
+      "metadata.content",
+      "created_at",
+      "modified_at",
+    ])
+    .sort("-created_at");
+
+  const data = await query;
+  return (data?.objects ?? []) as CosmicPost[];
+}
+
+/**
+ * The blog's derived archive, topics and specs. Cached so the 34 prerendered
+ * post pages and every category page share one collection fetch instead of one
+ * each; `blog-listings` is purged by the revalidate route.
+ */
+export const getBlogArchive = unstable_cache(
+  async () => {
+    const [posts, categories] = await Promise.all([
+      getAllPostsWithBody(),
+      getAllCategories(),
+    ]);
+    return { posts, archive: buildArchive(posts, categories) };
+  },
+  ["blog-archive"],
+  { tags: ["blog-listings"] }
+);
