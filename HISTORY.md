@@ -1,6 +1,25 @@
 # Changelog
 
 
+## 4.0.5 (2026-11-30)
+
+### Fixed
+
+* Point the conflict nudge and maintainer docs at Winston. [Luis Alejandro Martínez Faneyth]
+
+* Tag the cached sitemap so a publish can purge it. [Luis Alejandro Martínez Faneyth]
+
+
+### Removed
+
+* Remove the retired maintenance workflows. [LuisAlejandro]
+
+
+### Other
+
+* Fix(deps): resolve @hono/node-server to 2.0.12 in lockfile. [Cursor Agent]
+
+
 ## 4.0.4 (2026-11-26)
 
 ### Added
