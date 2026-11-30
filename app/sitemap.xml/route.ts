@@ -126,6 +126,11 @@ export async function GET() {
       headers: {
         "Content-Type": "application/xml; charset=utf-8",
         "Cache-Control": "s-maxage=3600, stale-while-revalidate",
+        // Lets the revalidate route purge the cached sitemap when a post
+        // publishes: it sends BLOG_PURGE_TAGS, and `blog-listings` is the one
+        // that names this response.
+        "Cache-Tag": "blog-listings",
+        "Netlify-Cache-Tag": "blog-listings",
       },
     });
   } catch (error) {
