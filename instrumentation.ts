@@ -30,8 +30,7 @@ export async function register() {
         // send console.log, console.warn, and console.error calls as logs to Sentry
         Sentry.consoleLoggingIntegration({ levels: ["log", "warn", "error"] }),
       ],
-      // Enable logs to be sent to Sentry
-      enableLogs: true,
+      // Removed in Sentry v11; logs are captured when a logging integration is used.
     });
 
     console.log("[Sentry] Successfully initialized on Node.js runtime");
@@ -67,8 +66,7 @@ export async function register() {
         // send console.log, console.warn, and console.error calls as logs to Sentry
         Sentry.consoleLoggingIntegration({ levels: ["log", "warn", "error"] }),
       ],
-      // Enable logs to be sent to Sentry
-      enableLogs: true,
+      // Removed in Sentry v11; logs are captured when a logging integration is used.
     });
 
     console.log("[Sentry] Successfully initialized on Edge runtime");
