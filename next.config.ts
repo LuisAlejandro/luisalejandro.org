@@ -1,4 +1,4 @@
-import { withSentryConfig } from "@sentry/nextjs";
+import { withSentryConfig } from "@sentry/nextjs/config";
 import type { NextConfig } from "next";
 
 const config: NextConfig = {
@@ -444,6 +444,10 @@ export default withSentryConfig(config, {
     deleteSourcemapsAfterUpload: true,
   },
 
-  // Deprecated with Turbopack; keep until Sentry supports webpack.treeshake.removeDebugLogging.
-  disableLogger: true,
+  // Sentry v11 moved this from the removed top-level `disableLogger` option.
+  webpack: {
+    treeshake: {
+      removeDebugLogging: true,
+    },
+  },
 });
