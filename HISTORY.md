@@ -1,6 +1,16 @@
 # Changelog
 
 
+## 4.0.6 (2026-12-07)
+
+### Added
+
+* Serve the domain-verification token at the root. [Luis Alejandro Martínez Faneyth]
+
+
+### Other
+
+
 ## 4.0.5 (2026-11-30)
 
 ### Fixed
