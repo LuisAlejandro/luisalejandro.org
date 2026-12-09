@@ -20,6 +20,23 @@ const is404 = (error: any) =>
 
 const hasCosmicCredentials = () => Boolean(BUCKET_SLUG && READ_KEY);
 
+/**
+ * Whether this build was given Cosmic credentials at all. A keyless build is a
+ * CI smoke build (e.g. Dependabot): it proves the app compiles and must never be
+ * deployed.
+ */
+export const cosmicConfigured = () => hasCosmicCredentials();
+
+/**
+ * An empty archive must fail the build only when Cosmic is configured, where it
+ * means an outage rather than "no content". A keyless build has no data by
+ * definition and falls through to the pages' own empty-state/notFound handling.
+ */
+export const shouldAssertArchive = (
+  rows: number,
+  configured: boolean = cosmicConfigured()
+) => configured && rows === 0;
+
 export async function getAllPostsSlugs() {
   if (!hasCosmicCredentials()) {
     return [];

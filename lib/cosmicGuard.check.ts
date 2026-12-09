@@ -26,6 +26,19 @@ async function run(modeName: "empty" | "set") {
 
   const api = await import("./api");
 
+  // The outage assertion may only fire when Cosmic is configured; a keyless
+  // build (never deployed) must fall through to notFound/empty handling.
+  if (modeName === "empty") {
+    assert.equal(api.cosmicConfigured(), false, "empty env reported Cosmic as configured");
+    assert.equal(api.shouldAssertArchive(0), false, "empty env still asserted the archive");
+  } else {
+    assert.equal(api.cosmicConfigured(), true, "set env reported Cosmic as unconfigured");
+    assert.equal(api.shouldAssertArchive(0), true, "set env did not assert an empty archive");
+    assert.equal(api.shouldAssertArchive(5), false, "set env asserted a non-empty archive");
+  }
+  assert.equal(api.shouldAssertArchive(0, true), true, "explicit configured=true did not assert");
+  assert.equal(api.shouldAssertArchive(0, false), false, "explicit configured=false asserted");
+
   const emptyCases: [string, () => Promise<unknown>, unknown][] = [
     ["getAllPostsSlugs", () => api.getAllPostsSlugs(), []],
     ["getAllPostsForHome", () => api.getAllPostsForHome(), []],
