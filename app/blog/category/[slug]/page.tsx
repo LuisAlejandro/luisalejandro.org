@@ -11,7 +11,7 @@ import { SiteFooter } from "@components/common/Site/SiteFooter";
 import { SiteHeader } from "@components/common/Site/SiteHeader";
 import { SiteShell } from "@components/common/Site/SiteShell";
 import { config } from "@constants/constants";
-import { getBlogArchive } from "@lib/api";
+import { getBlogArchive, shouldAssertArchive } from "@lib/api";
 import { logError } from "@lib/logger";
 import { pageMeta } from "@lib/metadata";
 import { truncateAtWord } from "@lib/plainText";
@@ -71,7 +71,7 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
   // Only categories with published posts have a page. An empty archive means
   // Cosmic answered with nothing, which is an outage, not a deleted category:
   // 404ing here would let a transient failure be cached as "this page is gone".
-  if (archive.rows.length === 0) {
+  if (shouldAssertArchive(archive.rows.length)) {
     throw new Error("Blog archive unavailable");
   }
 
