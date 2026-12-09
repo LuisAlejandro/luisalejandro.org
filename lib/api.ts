@@ -20,7 +20,27 @@ const is404 = (error: any) =>
 
 const hasCosmicCredentials = () => Boolean(BUCKET_SLUG && READ_KEY);
 
+/**
+ * Whether this build was given Cosmic credentials at all. A keyless build is a
+ * CI smoke build (e.g. Dependabot): it proves the app compiles and must never be
+ * deployed.
+ */
+export const cosmicConfigured = () => hasCosmicCredentials();
+
+/**
+ * An empty archive must fail the build only when Cosmic is configured, where it
+ * means an outage rather than "no content". A keyless build has no data by
+ * definition and falls through to the pages' own empty-state/notFound handling.
+ */
+export const shouldAssertArchive = (
+  rows: number,
+  configured: boolean = cosmicConfigured()
+) => configured && rows === 0;
+
 export async function getAllPostsSlugs() {
+  if (!hasCosmicCredentials()) {
+    return [];
+  }
   try {
     const data = await cosmic.objects
       .find({
@@ -38,6 +58,9 @@ export async function getAllPostsSlugs() {
 }
 
 export async function getAllPostsForHome(limit?: number) {
+  if (!hasCosmicCredentials()) {
+    return [];
+  }
   try {
     const query = cosmic.objects
       .find({
@@ -72,6 +95,9 @@ export async function getAllPostsForHome(limit?: number) {
 }
 
 export async function getLatestPosts(limit = 10) {
+  if (!hasCosmicCredentials()) {
+    return [];
+  }
   try {
     const data = await cosmic.objects
       .find({
@@ -94,6 +120,9 @@ export async function getLatestPosts(limit = 10) {
 }
 
 export async function getPostById(id: string) {
+  if (!hasCosmicCredentials()) {
+    return undefined;
+  }
   try {
     const data = await cosmic.objects
       .find({
@@ -113,6 +142,9 @@ export async function getPostById(id: string) {
 }
 
 export async function getPostsByIds(ids: string[]) {
+  if (!hasCosmicCredentials()) {
+    return [];
+  }
   try {
     const data = await cosmic.objects
       .find({
@@ -261,6 +293,9 @@ export async function getPublishedPostsForCategoryTwin(categorySlug: string) {
  * only this record; the next post comes from the archive, not a second query.
  */
 export async function getPost(slug: string) {
+  if (!hasCosmicCredentials()) {
+    return undefined;
+  }
   try {
     const object = await cosmic.objects
       .find({
@@ -318,6 +353,9 @@ export async function getAllCategories() {
 }
 
 export async function getCategoryDetails(categorySlug: any) {
+  if (!hasCosmicCredentials()) {
+    return undefined;
+  }
   try {
     const object = await cosmic.objects
       .find({
@@ -342,6 +380,9 @@ export async function searchPosts(
   query: string,
   options?: { signalUpstreamFailure?: boolean }
 ) {
+  if (!hasCosmicCredentials()) {
+    return [];
+  }
   try {
     // Accent-insensitive, so "analisis" finds "análisis" and vice versa.
     const searchQuery = accentInsensitivePattern(query);
@@ -458,6 +499,9 @@ export async function getPopulatedCategories() {
 
 /** Post bodies are only needed where word totals and reading times render. */
 async function getAllPostsWithBody() {
+  if (!hasCosmicCredentials()) {
+    return [];
+  }
   const query = cosmic.objects
     .find({
       type: "posts",

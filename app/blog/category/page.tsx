@@ -9,7 +9,7 @@ import { SiteFooter } from "@components/common/Site/SiteFooter";
 import { SiteHeader } from "@components/common/Site/SiteHeader";
 import { SiteShell } from "@components/common/Site/SiteShell";
 import { config } from "@constants/constants";
-import { getBlogArchive } from "@lib/api";
+import { getBlogArchive, shouldAssertArchive } from "@lib/api";
 import { logError } from "@lib/logger";
 
 // Metadata for the categories page
@@ -62,8 +62,11 @@ export default async function CategoriesPage() {
     throw error;
   }
 
-  // An empty archive is a Cosmic outage, not "no topics exist".
-  if (archive.rows.length === 0) throw new Error("Blog archive unavailable");
+  // An empty archive is a Cosmic outage, not "no topics exist" — but only when
+  // Cosmic is configured. A keyless CI build has no data and must never deploy.
+  if (shouldAssertArchive(archive.rows.length)) {
+    throw new Error("Blog archive unavailable");
+  }
   if (archive.topics.length === 0) notFound();
 
   return (
