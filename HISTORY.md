@@ -1,6 +1,27 @@
 # Changelog
 
 
+## 4.0.7 (2026-12-10)
+
+### Changed
+
+* Merge selected work into one portfolio grid, drop the carousel. [Luis Alejandro Martínez Faneyth]
+
+
+### Fixed
+
+* Escape blog JSON-LD so article text cannot close the script tag. [Luis Alejandro Martínez Faneyth]
+
+
+### Other
+
+* Fix(blog): skip the archive outage assertion in keyless builds. [Luis Alejandro Martínez Faneyth]
+
+* Fix(api): return empty shapes when Cosmic credentials are absent. [Luis Alejandro Martínez Faneyth]
+
+* Fix(a11y): give the command palette search field an accessible name. [Luis Alejandro Martínez Faneyth]
+
+
 ## 4.0.6 (2026-12-07)
 
 ### Added
