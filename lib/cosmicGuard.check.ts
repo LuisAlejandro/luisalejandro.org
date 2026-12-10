@@ -29,15 +29,43 @@ async function run(modeName: "empty" | "set") {
   // The outage assertion may only fire when Cosmic is configured; a keyless
   // build (never deployed) must fall through to notFound/empty handling.
   if (modeName === "empty") {
-    assert.equal(api.cosmicConfigured(), false, "empty env reported Cosmic as configured");
-    assert.equal(api.shouldAssertArchive(0), false, "empty env still asserted the archive");
+    assert.equal(
+      api.cosmicConfigured(),
+      false,
+      "empty env reported Cosmic as configured"
+    );
+    assert.equal(
+      api.shouldAssertArchive(0),
+      false,
+      "empty env still asserted the archive"
+    );
   } else {
-    assert.equal(api.cosmicConfigured(), true, "set env reported Cosmic as unconfigured");
-    assert.equal(api.shouldAssertArchive(0), true, "set env did not assert an empty archive");
-    assert.equal(api.shouldAssertArchive(5), false, "set env asserted a non-empty archive");
+    assert.equal(
+      api.cosmicConfigured(),
+      true,
+      "set env reported Cosmic as unconfigured"
+    );
+    assert.equal(
+      api.shouldAssertArchive(0),
+      true,
+      "set env did not assert an empty archive"
+    );
+    assert.equal(
+      api.shouldAssertArchive(5),
+      false,
+      "set env asserted a non-empty archive"
+    );
   }
-  assert.equal(api.shouldAssertArchive(0, true), true, "explicit configured=true did not assert");
-  assert.equal(api.shouldAssertArchive(0, false), false, "explicit configured=false asserted");
+  assert.equal(
+    api.shouldAssertArchive(0, true),
+    true,
+    "explicit configured=true did not assert"
+  );
+  assert.equal(
+    api.shouldAssertArchive(0, false),
+    false,
+    "explicit configured=false asserted"
+  );
 
   const emptyCases: [string, () => Promise<unknown>, unknown][] = [
     ["getAllPostsSlugs", () => api.getAllPostsSlugs(), []],
@@ -50,8 +78,16 @@ async function run(modeName: "empty" | "set") {
     ["searchPosts", () => api.searchPosts("query"), []],
     ["getAllCategories", () => api.getAllCategories(), []],
     ["getPopulatedCategories", () => api.getPopulatedCategories(), []],
-    ["getPublishedPostForTwin", () => api.getPublishedPostForTwin("slug"), undefined],
-    ["getPublishedPostsForHomeTwin", () => api.getPublishedPostsForHomeTwin(), []],
+    [
+      "getPublishedPostForTwin",
+      () => api.getPublishedPostForTwin("slug"),
+      undefined,
+    ],
+    [
+      "getPublishedPostsForHomeTwin",
+      () => api.getPublishedPostsForHomeTwin(),
+      [],
+    ],
     [
       "getPublishedPostsForCategoryTwin",
       () => api.getPublishedPostsForCategoryTwin("slug"),
@@ -62,11 +98,22 @@ async function run(modeName: "empty" | "set") {
   for (const [name, call, expected] of emptyCases) {
     const before = calls;
     const result = await call();
-    assert.deepEqual(result, expected, `${name} returned the wrong empty shape`);
+    assert.deepEqual(
+      result,
+      expected,
+      `${name} returned the wrong empty shape`
+    );
     if (modeName === "empty") {
-      assert.equal(calls, before, `${name} called the Cosmic client without credentials`);
+      assert.equal(
+        calls,
+        before,
+        `${name} called the Cosmic client without credentials`
+      );
     } else {
-      assert.ok(calls > before, `${name} did not call the Cosmic client with credentials set`);
+      assert.ok(
+        calls > before,
+        `${name} did not call the Cosmic client with credentials set`
+      );
     }
   }
 }
@@ -86,11 +133,21 @@ if (mode === "empty" || mode === "set") {
       env.COSMIC_BUCKET_SLUG = "check-bucket";
       env.COSMIC_READ_KEY = "check-read-key";
     }
-    const child = spawnSync(process.execPath, ["--import", "tsx", self, childMode], {
-      env,
-      encoding: "utf8",
-    });
-    assert.equal(child.status, 0, `${childMode} child failed:\n${child.stderr || child.stdout}`);
+    const child = spawnSync(
+      process.execPath,
+      ["--import", "tsx", self, childMode],
+      {
+        env,
+        encoding: "utf8",
+      }
+    );
+    assert.equal(
+      child.status,
+      0,
+      `${childMode} child failed:\n${child.stderr || child.stdout}`
+    );
   }
-  console.log("cosmicGuard.check: empty env guards return empty shapes with 0 client calls; set env still calls the client");
+  console.log(
+    "cosmicGuard.check: empty env guards return empty shapes with 0 client calls; set env still calls the client"
+  );
 }
