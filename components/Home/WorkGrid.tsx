@@ -68,7 +68,7 @@ type WorkGridProps = {
  * spreadsheet: drawing, name and link all sit inside the cell. Each card
  * carries its drawing at rest; hovering or focusing the card sweeps an ink
  * curtain across it and replays the drawing's story. The home page shows the
- * six newest; the portfolio follows its pinned stage with the earlier five.
+ * six newest; the portfolio passes all eleven.
  */
 export function WorkGrid({
   num = "02",
@@ -128,7 +128,7 @@ export function WorkGrid({
 
       {more && (
         <div className="site-wgrid__more">
-          <SiteButton href="/portfolio#case-studies" variant="ghost" arrow>
+          <SiteButton href="/portfolio#selected-work" variant="ghost" arrow>
             The full stories, in the portfolio
           </SiteButton>
         </div>

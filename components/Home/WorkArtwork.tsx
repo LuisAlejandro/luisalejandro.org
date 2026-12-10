@@ -158,9 +158,3 @@ export function WorkArtwork({
     </div>
   );
 }
-
-/** True when an artwork exists for this project; the caller falls back to the shot. */
-export const hasArtwork = (slug: string) => Boolean(ART[slug as Slug]);
-
-/** Every drawing crosses the title, so the front layer follows the same test. */
-export const hasFrontLayer = hasArtwork;
