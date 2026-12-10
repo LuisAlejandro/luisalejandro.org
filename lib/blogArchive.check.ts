@@ -18,6 +18,11 @@ import {
   accentInsensitivePattern,
   MAX_SEARCH_QUERY_LENGTH,
 } from "./searchQuery";
+import {
+  generateBlogJsonLd,
+  generateBlogPostingJsonLd,
+  toJsonLdScript,
+} from "./structuredData";
 
 const post = (
   slug: string,
@@ -217,6 +222,86 @@ const run = async () => {
   console.log("markdownToArticle: ok");
 };
 
+// --- blog JSON-LD --------------------------------------------------------
+function checkBlogJsonLd() {
+  // Syntax that would end the script tag early, plus markup in every string
+  // field a page serializes.
+  const linked: CosmicPost = {
+    id: "j",
+    slug: "json-ld",
+    title: "Título con </script><script>alert(1)</script>",
+    created_at: "2026-04-01T00:00:00Z",
+    metadata: {
+      teaser: "**Bold** <em>teaser</em> & <script>x</script>",
+      categories: [{ slug: "dev", title: "Dev" }],
+      hero: { imgix_url: "https://imgix.example/c.jpg" },
+    },
+  };
+
+  // A post without FAQs stays a single BlogPosting node.
+  const posting = generateBlogPostingJsonLd(linked);
+  assert.equal(posting["@type"], "BlogPosting");
+  assert.ok(
+    String(posting["@id"]).endsWith("/blog/posts/json-ld/#BlogPosting")
+  );
+  assert.equal(posting.headline, linked.title);
+  assert.deepEqual(posting.image, {
+    "@type": "ImageObject",
+    "@id": "https://imgix.example/c.jpg",
+    url: "https://imgix.example/c.jpg",
+  });
+  assert.equal(posting["@graph"], undefined);
+  assert.ok(!toJsonLdScript(posting).includes("FAQPage"));
+
+  // FAQs add one FAQPage node after the BlogPosting, with the same strings the
+  // page renders, and nothing when the list is empty.
+  const faqs = [
+    { question: "¿Qué es <b>esto</b>?", answer: "Un <script>x</script> truco" },
+  ];
+  const withFaqs = generateBlogPostingJsonLd({
+    ...linked,
+    metadata: { ...linked.metadata, faqs },
+  });
+  assert.deepEqual(
+    withFaqs["@graph"].map((node: { "@type": string }) => node["@type"]),
+    ["BlogPosting", "FAQPage"]
+  );
+  assert.ok(
+    String(withFaqs["@graph"][1]["@id"]).endsWith(
+      "/blog/posts/json-ld/#FAQPage"
+    )
+  );
+  assert.deepEqual(withFaqs["@graph"][1].mainEntity[0], {
+    "@type": "Question",
+    name: faqs[0].question,
+    acceptedAnswer: { "@type": "Answer", text: faqs[0].answer },
+  });
+  assert.equal(
+    generateBlogPostingJsonLd({
+      ...linked,
+      metadata: { ...linked.metadata, faqs: [] },
+    })["@graph"],
+    undefined
+  );
+
+  // Serialization: no raw `<` survives, and the JSON still round-trips to the
+  // same object, so escaping changes the bytes and not the schema.
+  for (const data of [posting, withFaqs, generateBlogJsonLd([linked])]) {
+    const script = toJsonLdScript(data);
+    assert.ok(!script.includes("<"));
+    assert.ok(script.includes("\\u003c"));
+    assert.deepEqual(JSON.parse(script), data);
+  }
+
+  // The index keeps one BlogPosting per post inside the Blog node.
+  const blog = generateBlogJsonLd([linked]);
+  assert.equal(blog["@type"], "Blog");
+  assert.equal(blog.blogPost.length, 1);
+  assert.equal(blog.blogPost[0]["@type"], "BlogPosting");
+
+  console.log("blogJsonLd: ok");
+}
+
 // --- search matches across accents ---------------------------------------
 function checkSearch() {
   // A query typed without accents matches the accented word.
@@ -244,6 +329,7 @@ function checkSearch() {
 }
 
 checkSearch();
+checkBlogJsonLd();
 
 run().catch((error) => {
   console.error(error);

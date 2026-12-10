@@ -17,7 +17,7 @@ import {
 } from "@lib/blogArchive";
 import { logError } from "@lib/logger";
 import { markdownToArticle } from "@lib/markdownToHtml";
-import { generateBlogPostingJsonLd } from "@lib/structuredData";
+import { generateBlogPostingJsonLd, toJsonLdScript } from "@lib/structuredData";
 
 interface PostPageProps {
   params: Promise<{
@@ -67,7 +67,7 @@ export default async function PostPage({ params }: PostPageProps) {
     <SiteShell header={<SiteHeader />} footer={<SiteFooter />}>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: toJsonLdScript(jsonLd) }}
       />
 
       <article className="site-article site-wrap">

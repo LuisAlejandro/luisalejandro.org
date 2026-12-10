@@ -212,6 +212,14 @@ export function generatePortfolioJsonLd() {
   };
 }
 
+/**
+ * Serialize JSON-LD for an inline `<script>`. Escaping `<` keeps a stray
+ * `</script>` inside a title, teaser or answer from closing the tag early.
+ */
+export function toJsonLdScript(data: unknown): string {
+  return JSON.stringify(data).replace(/</g, "\\u003c");
+}
+
 /** A visible FAQ as FAQPage; `path` is the page it sits on (home by default). */
 export function generateHomepageFaqJsonLd(
   faqItems: { question: string; answer: string }[],
