@@ -214,6 +214,19 @@ const run = async () => {
   const inline = await markdownToArticle("## ¿Qué es <em>Docker</em>?");
   assert.equal(inline.toc[0].text, "¿Qué es Docker?");
   assert.equal(inline.toc[0].id, "que-es-docker");
+
+  // The page title is the article's only h1; an authored h1 in the body is
+  // demoted so the rendered page never exposes two top-level headings.
+  const withH1 = await markdownToArticle("# Título del cuerpo\n\n## Sección");
+  assert.doesNotMatch(withH1.html, /<h1[\s>]/);
+  assert.match(
+    withH1.html,
+    /<h2 id="titulo-del-cuerpo">Título del cuerpo<\/h2>/
+  );
+  assert.deepEqual(withH1.toc, [
+    { id: "titulo-del-cuerpo", text: "Título del cuerpo", depth: 2 },
+    { id: "seccion", text: "Sección", depth: 2 },
+  ]);
   console.log("markdownToArticle: ok");
 };
 

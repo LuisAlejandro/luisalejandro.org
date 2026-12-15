@@ -150,14 +150,22 @@ function articleTransform(toc: TocEntry[]) {
 
         if (child.type !== "element") return child;
 
-        if (child.tagName === "h2" || child.tagName === "h3") {
+        if (
+          child.tagName === "h1" ||
+          child.tagName === "h2" ||
+          child.tagName === "h3"
+        ) {
           const label = headingText(child);
           const base = slugify(label);
           const seen = used.get(base) ?? 0;
           used.set(base, seen + 1);
           const id = seen ? `${base}-${seen + 1}` : base;
+          // The page title is the article's only h1, so an authored h1 starts
+          // the body at the next level instead of competing with it.
+          if (child.tagName === "h1") child.tagName = "h2";
+          const depth = child.tagName === "h3" ? 3 : 2;
           child.properties = { ...child.properties, id };
-          toc.push({ id, text: label, depth: child.tagName === "h2" ? 2 : 3 });
+          toc.push({ id, text: label, depth });
           return child;
         }
 
