@@ -44,6 +44,34 @@ const text = (node: HastNode): string =>
       ? stripHtmlToPlainText(node.value ?? "")
       : (node.children ?? []).map(text).join("");
 
+/** The heading level carried by an element node, if it is a heading. */
+const headingLevel = (node: HastNode): number | undefined => {
+  if (node.type !== "element") return undefined;
+  const match = node.tagName?.match(/^h([1-6])$/);
+  return match ? Number(match[1]) : undefined;
+};
+
+/**
+ * The article page owns the only h1. Map the heading levels used in the body
+ * onto consecutive levels starting at h2, preserving their relative order, so
+ * content written under an older template (or with a skipped level) still
+ * renders a valid outline.
+ */
+function headingLevelMap(tree: HastNode): Map<number, number> {
+  const levels = new Set<number>();
+  const collect = (node: HastNode) => {
+    const level = headingLevel(node);
+    if (level) levels.add(level);
+    node.children?.forEach(collect);
+  };
+  collect(tree);
+  return new Map(
+    [...levels]
+      .sort((a, b) => a - b)
+      .map((level, index) => [level, Math.min(2 + index, 6)])
+  );
+}
+
 /** Footnote reference nodes (`[^1]`) carry no readable heading text. */
 const headingText = (node: HastNode): string =>
   (node.children ?? [])
@@ -121,6 +149,7 @@ const rawOnly = (node: HastNode) =>
 function articleTransform(toc: TocEntry[]) {
   return () => (tree: HastNode) => {
     const used = new Map<string, number>();
+    const levels = headingLevelMap(tree);
     let figures = 0;
 
     const walk = (node: HastNode) => {
@@ -149,6 +178,11 @@ function articleTransform(toc: TocEntry[]) {
         }
 
         if (child.type !== "element") return child;
+
+        const authoredLevel = headingLevel(child);
+        if (authoredLevel) {
+          child.tagName = `h${levels.get(authoredLevel) ?? authoredLevel}`;
+        }
 
         if (child.tagName === "h2" || child.tagName === "h3") {
           const label = headingText(child);

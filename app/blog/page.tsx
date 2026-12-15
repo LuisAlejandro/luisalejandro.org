@@ -15,7 +15,7 @@ import { siteSocialLinks } from "@constants/siteNavigation";
 import { getBlogArchive } from "@lib/api";
 import { entryNumber, formatPostDate } from "@lib/blogArchive";
 import { logError } from "@lib/logger";
-import { generateBlogJsonLd } from "@lib/structuredData";
+import { generateBlogJsonLd, toJsonLdScript } from "@lib/structuredData";
 
 const linkedin = siteSocialLinks.find((link) => link.label === "LinkedIn");
 const rss = "/blog/posts/feed.xml";
@@ -41,7 +41,7 @@ export default async function BlogPage() {
     <SiteShell header={<SiteHeader />} footer={<SiteFooter />}>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(blogJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: toJsonLdScript(blogJsonLd) }}
       />
 
       <PageHero

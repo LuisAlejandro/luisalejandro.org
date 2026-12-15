@@ -22,6 +22,14 @@ export const MIN_DESCRIPTION_LENGTH = 70;
  */
 export const MAX_DESCRIPTION_LENGTH = 160;
 
+/** Search engines crop titles past this length, so the shared template caps them. */
+export const MAX_TITLE_LENGTH = 60;
+
+/** Bound a page title on a word boundary; short titles pass through unchanged. */
+export function pageTitle(title: string): string {
+  return truncateAtWord(title, MAX_TITLE_LENGTH);
+}
+
 /**
  * Opening of the blog's own description in `app/blog/layout.tsx`. Used only
  * when a page's summary is under the minimum and it has no longer copy.
@@ -75,7 +83,6 @@ export function pageDescription(text: string, fallback = ""): string {
   }
   return clampExtended(combined);
 }
-
 /** Paper and ink: the only two colours browser chrome and tiles may use. */
 export const PAPER = "#f4f4f0";
 export const INK = "#0e0e0d";
@@ -133,11 +140,12 @@ export function pageMeta({
   const url = `${config.url}${path === "/" ? "" : path}`;
   const card = preview(image);
   const summary = pageDescription(description);
+  const boundedTitle = pageTitle(title);
   return {
-    title,
+    title: boundedTitle,
     description: summary,
     openGraph: {
-      title,
+      title: boundedTitle,
       description: summary,
       url,
       siteName: SITE_NAME,
@@ -147,7 +155,7 @@ export function pageMeta({
     },
     twitter: {
       card: "summary_large_image",
-      title,
+      title: boundedTitle,
       description: summary,
       images: card.twitter,
       site: `@${config.blog.twitter}`,
