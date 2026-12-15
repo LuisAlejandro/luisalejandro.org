@@ -276,6 +276,7 @@ export function CommandPalette() {
             onChange={handleQueryChange}
             onKeyDown={handleInputKeyDown}
             placeholder="Type a command or search posts..."
+            aria-label="Search commands and posts"
             role="combobox"
             aria-expanded={filteredItems.length > 0}
             aria-controls={
