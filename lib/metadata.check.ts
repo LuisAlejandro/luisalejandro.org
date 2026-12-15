@@ -4,6 +4,7 @@
  */
 import assert from "node:assert/strict";
 
+import { experience } from "@constants/constants";
 import {
   MAX_DESCRIPTION_LENGTH,
   MAX_TITLE_LENGTH,
@@ -15,8 +16,7 @@ import {
 import { truncateAtWord } from "@lib/plainText";
 
 // Titles rendered through the shared metadata template must stay within the
-// SEO length limit. These cover the shared blog layout, category pages and a
-// long post title, including the brand suffix each one appends.
+// SEO length limit.
 const titles = [
   "Blog | Luis Alejandro - Desarrollo de Software & Insights de Trabajo Remoto",
   "Ciberseguridad e Inteligencia Artificial | Blog de Luis Alejandro",
@@ -42,7 +42,6 @@ for (const title of titles) {
   assert.equal(meta.twitter?.title, rendered);
 }
 
-// Short titles are untouched, so content is only trimmed when needed.
 const shortTitle = "Contact | Luis Alejandro";
 assert.equal(pageTitle(shortTitle), shortTitle);
 assert.equal(
@@ -50,16 +49,14 @@ assert.equal(
   shortTitle
 );
 
-// The truncation helper reserves room for the ellipsis in every case.
-const longWord = "x".repeat(100);
+const longWordTitle = "x".repeat(100);
 assert.equal(
-  Array.from(truncateAtWord(longWord, MAX_TITLE_LENGTH)).length,
+  Array.from(truncateAtWord(longWordTitle, MAX_TITLE_LENGTH)).length,
   MAX_TITLE_LENGTH
 );
-assert.ok(truncateAtWord(longWord, MAX_TITLE_LENGTH).endsWith("…"));
+assert.ok(truncateAtWord(longWordTitle, MAX_TITLE_LENGTH).endsWith("…"));
 
-// The two audited pages render these strings today. The shared template has
-// to bring both up to the minimum without pushing them over the maximum.
+// Short descriptions are extended to clear the minimum without exceeding max.
 const social = pageMeta({
   title: "Social | Blog de Luis Alejandro",
   description: "Latest: Nuevo blog",
@@ -76,8 +73,6 @@ assert.ok(
 assert.ok(socialDescription.startsWith("Latest: Nuevo blog"));
 assert.equal(social.openGraph?.description, socialDescription);
 assert.equal(social.twitter?.description, socialDescription);
-// The title's brand suffix must stay out of the description. Copying it in
-// is its own templated-metadata finding.
 assert.equal(socialDescription.includes("Blog de Luis Alejandro"), false);
 
 const body =
@@ -92,8 +87,7 @@ assert.ok(postDescription.startsWith("Nuevo blog!"));
 assert.ok(postDescription.includes("Hunting Bears"));
 assert.notEqual(postDescription, socialDescription);
 
-// Descriptions that already clear the floor stay verbatim, including ones
-// over the maximum. Shortening those is a separate fix.
+// Descriptions between the floor and ceiling pass through unchanged.
 const adequate =
   "Acá te enseñamos como identificar la ruta en el sistema de un Disco USB.";
 assert.equal(adequate.length, 72);
@@ -103,12 +97,60 @@ assert.equal(
   adequate
 );
 
-const long =
-  "Venezuelan full-stack AI engineer with more than 17 years of remote experience in TypeScript, Python, Go and LLM integration. Open-source projects, agent tooling and a developer blog.";
-assert.ok(long.length > MAX_DESCRIPTION_LENGTH);
+const shortDescription =
+  "A brief, a call or a plain email. Remote full-stack and AI engineering work; I reply within 3 business days.";
+assert.equal(pageDescription(shortDescription), shortDescription);
 assert.equal(
-  pageMeta({ title: "Home", description: long, path: "/" }).description,
-  long
+  pageMeta({
+    title: "Contact",
+    description: shortDescription,
+    path: "/contact",
+  }).description,
+  shortDescription
+);
+
+// Long descriptions are capped at MAX_DESCRIPTION_LENGTH.
+const siteDescription = `Venezuelan full-stack AI engineer with more than ${experience} years of remote experience in TypeScript, Python, Go and LLM integration. Open-source projects, agent tooling and a developer blog.`;
+const longDescriptions = [
+  siteDescription,
+  "Senior full-stack engineer in Venezuela with 16+ years shipping production web apps. Now at Shokworks, building AI products in TypeScript, React, Next.js, and Python.",
+  "Blog de desarrollo de software por ingeniero venezolano. Tutoriales de TypeScript, Python, Golang. Consejos de trabajo remoto, insights de código abierto y descubrimientos tecnológicos.",
+  "Explore all blog categories and topics. Find posts about software development, programming tutorials, remote work insights, and technology discoveries organized by category.",
+  "A project archive of web products, developer tools, automation, and open-source work by Luis Alejandro. Explore the original screenshots, technologies, and project stories.",
+  "A writing system that turns a one-line premise into a published, sourced article: specialized agents for research, drafting, fact-grounding and a de-AI editing pass, then CMS publishing and a social queue.",
+  "An automated trading research loop over Freqtrade: hyperopt in five walk-forward passes, a Calmar-based overfit gate, nine historical stress regimes and an agent pair that proposes each change. It traded real money.",
+  "Mash is a desktop workspace for AI-assisted coding: a terminal, editor and coding agents in one app with every tool pinned. Built after Cursor blocked Venezuelan IPs.",
+  "Tetra is a two-host agent incubator: one machine researches and synthesises, the other implements through a six-stage pipeline, and Discord is the bus where a single human approves the work.",
+  "Rebuilding Wheel The World's CI/CD pipeline with Docker and GitHub Actions: deploys from 40 to 10 minutes, tests from 20 to 5 minutes, images from 1.5GB to 200MB.",
+];
+
+for (const description of longDescriptions) {
+  assert.ok(description.length > MAX_DESCRIPTION_LENGTH);
+  const meta = pageMeta({
+    title: "A page",
+    description,
+    path: "/about",
+  });
+  assert.equal(typeof meta.description, "string");
+  const rendered = meta.description as string;
+  assert.ok(
+    rendered.length >= MIN_DESCRIPTION_LENGTH &&
+      rendered.length <= MAX_DESCRIPTION_LENGTH,
+    `description out of bounds (${rendered.length}): ${rendered}`
+  );
+  assert.equal(meta.openGraph?.description, rendered);
+  assert.equal(meta.twitter?.description, rendered);
+}
+
+const longWord = "x".repeat(200);
+assert.equal(
+  Array.from(truncateAtWord(longWord, MAX_DESCRIPTION_LENGTH)).length,
+  MAX_DESCRIPTION_LENGTH
+);
+assert.ok(truncateAtWord(longWord, MAX_DESCRIPTION_LENGTH).endsWith("…"));
+assert.equal(
+  pageDescription("x".repeat(MAX_DESCRIPTION_LENGTH)).length,
+  MAX_DESCRIPTION_LENGTH
 );
 
 const almost = "x".repeat(MIN_DESCRIPTION_LENGTH - 1);

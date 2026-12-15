@@ -16,10 +16,7 @@ export const SITE_NAME = "Luis Alejandro Martínez Faneyth";
 /** Audits flag a meta description shorter than this. */
 export const MIN_DESCRIPTION_LENGTH = 70;
 
-/**
- * Snippet length once a short description has to be extended. Copy that is
- * already long enough is not capped here; shortening it is a separate fix.
- */
+/** Search engines crop descriptions past this length, so the template caps them. */
 export const MAX_DESCRIPTION_LENGTH = 160;
 
 /** Search engines crop titles past this length, so the shared template caps them. */
@@ -46,7 +43,7 @@ function joinDescription(primary: string, extra: string): string {
   return `${primary}${glue}${extra}`;
 }
 
-/** Keep an extended description inside the snippet. The source was over the max. */
+/** Keep a description inside the snippet length on a word boundary. */
 function clampExtended(text: string): string {
   if (text.length <= MAX_DESCRIPTION_LENGTH) return text;
   const trimmed = truncateAtWord(text, MAX_DESCRIPTION_LENGTH);
@@ -66,13 +63,15 @@ function clampExtended(text: string): string {
 /**
  * Description for the shared preview tags.
  *
- * Text that already meets the minimum is returned unchanged, including copy
- * over the maximum. Shorter text is extended from `fallback` (page copy the
- * summary left out) and then from the blog's own description.
+ * Text between the minimum and maximum passes through unchanged. Shorter text
+ * is extended from `fallback` (page copy the summary left out) and then from
+ * the blog's own description; longer text is capped at MAX_DESCRIPTION_LENGTH.
  */
 export function pageDescription(text: string, fallback = ""): string {
   const primary = text.trim();
-  if (primary.length >= MIN_DESCRIPTION_LENGTH) return primary;
+  if (primary.length >= MIN_DESCRIPTION_LENGTH) {
+    return clampExtended(primary);
+  }
 
   let combined = joinDescription(primary, fallback.replace(/\s+/g, " ").trim());
   if (combined.length < MIN_DESCRIPTION_LENGTH) {
