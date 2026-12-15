@@ -7,8 +7,31 @@ import {
   ProjectList,
   RecentProjectList,
 } from "@constants/constants";
-import { portfolioProjects } from "@lib/portfolio";
+import {
+  portfolioDescription,
+  portfolioProjects,
+  portfolioTitle,
+} from "@lib/portfolio";
 import { generatePortfolioJsonLd } from "@lib/structuredData";
+
+// Audit metadata-template-similarity: a description that copies the title's
+// brand suffix reads as generated copy. Keep the page's own sentence instead.
+const brandSuffix =
+  portfolioTitle
+    .split(/\s[|–—-]\s/)
+    .at(-1)
+    ?.trim() ?? "";
+const metadataKey = (value: string) =>
+  value
+    .toLowerCase()
+    .replace(/[^a-z0-9 ]+/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+assert.ok(brandSuffix, "portfolio title should keep its brand suffix");
+assert.ok(
+  !metadataKey(portfolioDescription).includes(metadataKey(brandSuffix)),
+  `portfolio description must not repeat the title brand "${brandSuffix}"`
+);
 
 assert.equal(portfolioProjects.length, 13);
 assert.equal(new Set(portfolioProjects.map((p) => p.slug)).size, 13);
