@@ -1,5 +1,4 @@
 import { WorkGrid } from "@components/Home/WorkGrid";
-import { WorkSection } from "@components/Home/WorkSection";
 import { ProjectArchive } from "@components/common/Site/ProjectArchive";
 import { PageEnd } from "@components/common/Site/PageEnd";
 import { PageHero } from "@components/common/Site/PageHero";
@@ -61,13 +60,11 @@ export default async function PortfolioPage() {
         </dl>
       </PageHero>
 
-      <WorkSection num="01" label="Case studies" id="case-studies" />
-
       <WorkGrid
-        num="02"
+        num="01"
         label="Selected work"
         id="selected-work"
-        projects={ProjectList}
+        projects={[...RecentProjectList, ...ProjectList]}
         intro={workIntro}
         note={sectionNotes.work}
         more={false}
@@ -75,14 +72,14 @@ export default async function PortfolioPage() {
 
       <section className="site-section site-wrap">
         <SectionHeader
-          num="03"
+          num="02"
           label="Project index"
           note={`${String(portfolioProjects.length).padStart(2, "0")} entries`}
         />
         <ProjectArchive projects={portfolioProjects} />
       </section>
       <PageEnd
-        num="04"
+        num="03"
         note="30 minutes"
         lines={["Let's make", "it real."]}
         primary={{ label: "Let's talk", href: "/contact" }}

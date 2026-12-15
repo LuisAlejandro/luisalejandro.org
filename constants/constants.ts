@@ -424,8 +424,7 @@ export const ProjectList = [
 ];
 
 /**
- * The six newest case studies. They lead the portfolio's pinned stage; the
- * five above stay on the home page and follow them on the portfolio as a grid.
+ * The six newest case studies shown in the home page's selected-work grid.
  * No thumbnails exist yet, so `image` is the shared link-preview card.
  */
 export const RecentProjectList = [
