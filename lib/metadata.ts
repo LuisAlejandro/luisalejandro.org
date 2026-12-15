@@ -13,6 +13,15 @@ export type PreviewImage = {
 /** One name for the site in every preview, so a share never shows two. */
 export const SITE_NAME = "Luis Alejandro Martínez Faneyth";
 
+/** Audits flag a meta description shorter than this. */
+export const MIN_DESCRIPTION_LENGTH = 70;
+
+/**
+ * Snippet length once a short description has to be extended. Copy that is
+ * already long enough is not capped here; shortening it is a separate fix.
+ */
+export const MAX_DESCRIPTION_LENGTH = 160;
+
 /** Search engines crop titles past this length, so the shared template caps them. */
 export const MAX_TITLE_LENGTH = 60;
 
@@ -21,6 +30,59 @@ export function pageTitle(title: string): string {
   return truncateAtWord(title, MAX_TITLE_LENGTH);
 }
 
+/**
+ * Opening of the blog's own description in `app/blog/layout.tsx`. Used only
+ * when a page's summary is under the minimum and it has no longer copy.
+ */
+const DESCRIPTION_FLOOR =
+  "Blog de desarrollo de software por ingeniero venezolano. Tutoriales de TypeScript, Python, Golang.";
+
+function joinDescription(primary: string, extra: string): string {
+  if (!extra) return primary;
+  if (!primary) return extra;
+  if (extra.startsWith(primary)) return extra;
+  if (primary.startsWith(extra)) return primary;
+  const glue = /[.!?\u2026]$/.test(primary) ? " " : ". ";
+  return `${primary}${glue}${extra}`;
+}
+
+/** Keep an extended description inside the snippet. The source was over the max. */
+function clampExtended(text: string): string {
+  if (text.length <= MAX_DESCRIPTION_LENGTH) return text;
+  const trimmed = truncateAtWord(text, MAX_DESCRIPTION_LENGTH);
+  if (
+    trimmed.length >= MIN_DESCRIPTION_LENGTH &&
+    trimmed.length <= MAX_DESCRIPTION_LENGTH
+  ) {
+    return trimmed;
+  }
+  const cut = Array.from(text)
+    .slice(0, MAX_DESCRIPTION_LENGTH - 1)
+    .join("")
+    .trimEnd();
+  return `${cut}\u2026`;
+}
+
+/**
+ * Description for the shared preview tags.
+ *
+ * Text that already meets the minimum is returned unchanged, including copy
+ * over the maximum. Shorter text is extended from `fallback` (page copy the
+ * summary left out) and then from the blog's own description.
+ */
+export function pageDescription(text: string, fallback = ""): string {
+  const primary = text.trim();
+  if (primary.length >= MIN_DESCRIPTION_LENGTH) return primary;
+
+  let combined = joinDescription(primary, fallback.replace(/\s+/g, " ").trim());
+  if (combined.length < MIN_DESCRIPTION_LENGTH) {
+    combined = joinDescription(combined, DESCRIPTION_FLOOR);
+  }
+  if (combined.length < MIN_DESCRIPTION_LENGTH) {
+    combined = DESCRIPTION_FLOOR;
+  }
+  return clampExtended(combined);
+}
 /** Paper and ink: the only two colours browser chrome and tiles may use. */
 export const PAPER = "#f4f4f0";
 export const INK = "#0e0e0d";
@@ -77,13 +139,14 @@ export function pageMeta({
 > {
   const url = `${config.url}${path === "/" ? "" : path}`;
   const card = preview(image);
+  const summary = pageDescription(description);
   const boundedTitle = pageTitle(title);
   return {
     title: boundedTitle,
-    description,
+    description: summary,
     openGraph: {
       title: boundedTitle,
-      description,
+      description: summary,
       url,
       siteName: SITE_NAME,
       locale,
@@ -93,7 +156,7 @@ export function pageMeta({
     twitter: {
       card: "summary_large_image",
       title: boundedTitle,
-      description,
+      description: summary,
       images: card.twitter,
       site: `@${config.blog.twitter}`,
       creator: `@${config.author.twitter}`,
