@@ -21,17 +21,18 @@ export function stripHtmlToPlainText(html: string): string {
  */
 export function truncateAtWord(text: string, max: number): string {
   const clean = text.trim();
-  if (clean.length <= max) return clean;
-
   // Work in code points so an astral character is never cut in half.
-  const chars = Array.from(clean).slice(0, max + 1);
-  const hard = chars.slice(0, max).join("");
-  const tail = chars[max] ?? "";
+  const chars = Array.from(clean);
+  if (chars.length <= max) return clean;
+  if (max <= 1) return "…".slice(0, max);
 
+  // Reserve one code point for the ellipsis so the result never exceeds max.
+  const limit = max - 1;
+  const hard = chars.slice(0, limit).join("");
   const boundary = hard.lastIndexOf(" ");
-  const cut = boundary > max * 0.6 ? hard.slice(0, boundary) : hard;
+  const cut = boundary > limit * 0.6 ? hard.slice(0, boundary) : hard;
 
-  return `${cut.replace(/[\s,;:.\u2013\u2014-]+$/u, "")}…`;
+  return `${cut.replace(/[\s,;:.\u2013\u2014-]+$/u, "") || hard}…`;
 }
 
 /**
