@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 
 import { config } from "@constants/constants";
+import { truncateAtWord } from "@lib/plainText";
 
 export type PreviewImage = {
   url: string;
@@ -11,6 +12,14 @@ export type PreviewImage = {
 
 /** One name for the site in every preview, so a share never shows two. */
 export const SITE_NAME = "Luis Alejandro Martínez Faneyth";
+
+/** Search engines crop titles past this length, so the shared template caps them. */
+export const MAX_TITLE_LENGTH = 60;
+
+/** Bound a page title on a word boundary; short titles pass through unchanged. */
+export function pageTitle(title: string): string {
+  return truncateAtWord(title, MAX_TITLE_LENGTH);
+}
 
 /** Paper and ink: the only two colours browser chrome and tiles may use. */
 export const PAPER = "#f4f4f0";
@@ -68,11 +77,12 @@ export function pageMeta({
 > {
   const url = `${config.url}${path === "/" ? "" : path}`;
   const card = preview(image);
+  const boundedTitle = pageTitle(title);
   return {
-    title,
+    title: boundedTitle,
     description,
     openGraph: {
-      title,
+      title: boundedTitle,
       description,
       url,
       siteName: SITE_NAME,
@@ -82,7 +92,7 @@ export function pageMeta({
     },
     twitter: {
       card: "summary_large_image",
-      title,
+      title: boundedTitle,
       description,
       images: card.twitter,
       site: `@${config.blog.twitter}`,
