@@ -219,7 +219,6 @@ const run = async () => {
   const inline = await markdownToArticle("## ¿Qué es <em>Docker</em>?");
   assert.equal(inline.toc[0].text, "¿Qué es Docker?");
   assert.equal(inline.toc[0].id, "que-es-docker");
-
   // Authored content can start at h3 or skip a level. The page owns the only
   // h1, so the body levels are remapped onto consecutive levels from h2.
   const promoted = await markdownToArticle(
@@ -238,6 +237,7 @@ const run = async () => {
   const strayTitle = await markdownToArticle(
     ["# Sección", "### Subsección"].join("\n\n")
   );
+  assert.doesNotMatch(strayTitle.html, /<h1[\s>]/);
   assert.match(strayTitle.html, /<h2 id="seccion">/);
   assert.match(strayTitle.html, /<h3 id="subseccion">/);
   console.log("markdownToArticle: ok");

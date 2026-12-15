@@ -190,8 +190,9 @@ function articleTransform(toc: TocEntry[]) {
           const seen = used.get(base) ?? 0;
           used.set(base, seen + 1);
           const id = seen ? `${base}-${seen + 1}` : base;
+          const depth = child.tagName === "h3" ? 3 : 2;
           child.properties = { ...child.properties, id };
-          toc.push({ id, text: label, depth: child.tagName === "h2" ? 2 : 3 });
+          toc.push({ id, text: label, depth });
           return child;
         }
 
