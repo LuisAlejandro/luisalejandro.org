@@ -70,6 +70,7 @@ test: start
 check: start
 	@$(exec_on_docker) npm run check:blog
 	@$(exec_on_docker) npm run check:metadata
+	@$(exec_on_docker) npm run check:redirects
 	@$(exec_on_docker) npm run check:portfolio
 	@$(exec_on_docker) npm run check:flatlay
 	@$(exec_on_docker) npm run check:postiz

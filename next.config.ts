@@ -1,6 +1,8 @@
 import { withSentryConfig } from "@sentry/nextjs/config";
 import type { NextConfig } from "next";
 
+import { legacyBlogRedirects } from "./lib/blogRedirects";
+
 const config: NextConfig = {
   images: {
     remotePatterns: [
@@ -309,6 +311,7 @@ const config: NextConfig = {
   // portfolio that opens in place. Old links land on that row.
   async redirects() {
     return [
+      ...legacyBlogRedirects,
       {
         source: "/portfolio/:slug.md",
         destination: "/portfolio.md",

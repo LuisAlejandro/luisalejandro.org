@@ -1,16 +1,14 @@
 import type { Metadata, Viewport } from "next";
 
 import { config } from "@constants/constants";
-import { portfolioDescription } from "@lib/portfolio";
+import { portfolioDescription, portfolioTitle } from "@lib/portfolio";
 
 import "@styles/tailwind.css";
 import { PAPER, pageMeta } from "@lib/metadata";
 
-const title = "Project Archive | Luis Alejandro";
-
 export const metadata: Metadata = {
   ...pageMeta({
-    title,
+    title: portfolioTitle,
     description: portfolioDescription,
     path: "/portfolio",
   }),

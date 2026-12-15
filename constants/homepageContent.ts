@@ -53,7 +53,7 @@ export const sectionTitles = {
 /** The right-hand note on each section header. */
 export const sectionNotes = {
   metrics: "fig. 01 · shipped, then measured",
-  work: "Five builds, in order",
+  work: "Eleven builds, in order",
   recentWork: "Six builds, 2025 – 2026",
   services: "See the portfolio",
   faq: "Typical reply: 3 business days",
@@ -71,7 +71,7 @@ export const impactRows: ImpactRow[] = [
 ];
 
 export const workIntro =
-  "Five builds I can talk about: a booking engine that carried accessible inventory at scale, a pipeline rescue, a desktop diagnostic tool, an image library half a million pulls deep, and a distribution that shipped to public offices.";
+  "Eleven builds across product integrations, developer tools, automation, and AI systems.";
 
 export const recentWorkIntro =
   "Six recent builds: an IDE nobody can lock me out of, gym software that runs offline, a workspace twenty-five engineers fork, an agent incubator with one approver, a blog written by nine agents and signed by one person, and a trading loop built to say no.";

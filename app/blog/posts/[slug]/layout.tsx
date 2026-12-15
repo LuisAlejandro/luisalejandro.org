@@ -2,7 +2,7 @@ import { Metadata } from "next";
 
 import { ADSENSE_PUBLISHER_ID, config } from "@constants/constants";
 import { getPost, getPublishedPostForTwin } from "@lib/api";
-import { PAPER, SITE_NAME } from "@lib/metadata";
+import { pageDescription, pageTitle, PAPER, SITE_NAME } from "@lib/metadata";
 import { plainTeaser, truncateAtWord } from "@lib/plainText";
 
 import "@styles/tailwind.css";
@@ -31,16 +31,17 @@ export async function generateMetadata({
     };
   }
 
-  // Clean and optimize description (word boundary, surrogate-safe)
+  // A long teaser stays capped. A short one is extended from the article
+  // so the description meta tag clears the minimum length.
   const rawDescription = plainTeaser(post.metadata?.teaser || "");
-  const optimizedDescription = truncateAtWord(rawDescription, 160);
+  const optimizedDescription = pageDescription(
+    truncateAtWord(rawDescription, 160),
+    plainTeaser(post.metadata?.content || "")
+  );
 
-  // Generate SEO-optimized title
+  // Generate SEO-optimized title through the shared length-capped template.
   const postTitle = post.title;
-  const seoTitle =
-    postTitle.length > 60
-      ? `${truncateAtWord(postTitle, 57)} | Blog de Luis Alejandro`
-      : `${postTitle} | Blog de Luis Alejandro`;
+  const seoTitle = pageTitle(`${postTitle} | Blog de Luis Alejandro`);
 
   // Extract categories for keywords
   const categories = post.metadata?.categories || [];
