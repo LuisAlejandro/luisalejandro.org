@@ -156,20 +156,14 @@ export default async function PostPage({ params }: PostPageProps) {
         )}
 
         {related.length > 0 && (
-          <section
-            className="site-article__faq"
-            aria-labelledby="post-related"
-          >
+          <section className="site-article__faq" aria-labelledby="post-related">
             <h2 id="post-related" className="site-note text-ink">
               Related in this topic
             </h2>
             <ul className="mt-4 grid gap-3">
               {related.map((item) => (
                 <li key={item.slug}>
-                  <Link
-                    href={`/blog/posts/${item.slug}`}
-                    className="site-next"
-                  >
+                  <Link href={`/blog/posts/${item.slug}`} className="site-next">
                     <span className="site-note">
                       <time dateTime={item.date}>
                         {formatPostDate(item.date)}

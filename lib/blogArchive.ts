@@ -206,8 +206,7 @@ export function relatedPosts(
     }))
     .filter((entry) => entry.overlap > 0)
     .sort(
-      (a, b) =>
-        b.overlap - a.overlap || b.row.date.localeCompare(a.row.date)
+      (a, b) => b.overlap - a.overlap || b.row.date.localeCompare(a.row.date)
     )
     .slice(0, limit)
     .map((entry) => entry.row);

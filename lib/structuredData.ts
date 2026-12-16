@@ -392,8 +392,8 @@ export function generateBlogPostingJsonLd(post: BlogPost) {
 }
 
 export function generateBlogBreadcrumbJsonLd(post: CosmicPost) {
-  const category = (post.metadata?.categories ?? []).find(
-    (item) => Boolean(item?.slug && item?.title)
+  const category = (post.metadata?.categories ?? []).find((item) =>
+    Boolean(item?.slug && item?.title)
   );
   const items: Array<Record<string, unknown>> = [
     {
