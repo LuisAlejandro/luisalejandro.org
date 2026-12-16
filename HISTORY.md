@@ -1,6 +1,33 @@
 # Changelog
 
 
+## 4.0.8 (2026-12-16)
+
+### Other
+
+* Fix(seo): keep existing jsonLd script line unchanged for semgrep baseline. [Luis Alejandro Martínez Faneyth]
+
+* Fix(seo): emit BreadcrumbList in combined JSON-LD @graph. [Luis Alejandro Martínez Faneyth]
+
+* Style: format changed files with prettier. [Luis Alejandro Martínez Faneyth]
+
+* Feat(seo): optimize blog titles, add BreadcrumbList, related posts, category redirect, and llms.txt guides. [Luis Alejandro Martínez Faneyth]
+
+* Fix(seo): cap shared meta descriptions at the length limit. [Luis Alejandro Martínez Faneyth]
+
+* Fix(blog): render exactly one h1 per post page. [Luis Alejandro Martínez Faneyth]
+
+* Fix(blog): redirect retired topic and post URLs linked from posts. [Luis Alejandro Martínez Faneyth]
+
+* Fix(blog): normalize article heading levels. [Luis Alejandro Martínez Faneyth]
+
+* Fix(seo): stop the portfolio description echoing the title brand. [Luis Alejandro Martínez Faneyth]
+
+* Fix(seo): cap shared page titles at the length limit. [Luis Alejandro Martínez Faneyth]
+
+* Fix(seo): extend shared meta descriptions to the minimum length. [Luis Alejandro Martínez Faneyth]
+
+
 ## 4.0.7 (2026-12-10)
 
 ### Changed
