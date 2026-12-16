@@ -10,6 +10,7 @@ import { legacyBlogRedirects } from "./blogRedirects";
 const retiredUrls = [
   "/blog/posts/la-falacia-de-la-seguridad-humano-en-el-bucle-cuando-el-humano-es-el-eslabon-mas-debil",
   "/blog/category/arquitectura-de-inteligencia-artificial",
+  "/blog/category/arquitectura-de-software-ia-d08534d0-90e4-11f1-a0fd-53332a76a106",
 ];
 
 for (const source of retiredUrls) {

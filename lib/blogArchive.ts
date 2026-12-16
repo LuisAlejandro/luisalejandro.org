@@ -183,3 +183,32 @@ export function nextOlder(rows: BlogRow[], slug: string): BlogRow | undefined {
   if (index < 0) return undefined;
   return rows[(index + 1) % rows.length];
 }
+
+/**
+ * Up to `limit` other posts sharing at least one category with `slug`,
+ * ordered by overlap count then newest first. Excludes `slug` and any
+ * optional `excludeSlug` (such as `nextOlder`) so links are never duplicated.
+ */
+export function relatedPosts(
+  rows: BlogRow[],
+  slug: string,
+  limit = 3,
+  excludeSlug?: string
+): BlogRow[] {
+  const current = rows.find((row) => row.slug === slug);
+  if (!current || current.categories.length === 0 || limit <= 0) return [];
+  const currentSlugs = new Set(current.categories.map((c) => c.slug));
+  return rows
+    .filter((row) => row.slug !== slug && row.slug !== excludeSlug)
+    .map((row) => ({
+      row,
+      overlap: row.categories.filter((c) => currentSlugs.has(c.slug)).length,
+    }))
+    .filter((entry) => entry.overlap > 0)
+    .sort(
+      (a, b) =>
+        b.overlap - a.overlap || b.row.date.localeCompare(a.row.date)
+    )
+    .slice(0, limit)
+    .map((entry) => entry.row);
+}

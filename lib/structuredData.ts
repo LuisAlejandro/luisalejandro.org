@@ -390,3 +390,44 @@ export function generateBlogPostingJsonLd(post: BlogPost) {
 
   return blogPosting;
 }
+
+export function generateBlogBreadcrumbJsonLd(post: CosmicPost) {
+  const category = (post.metadata?.categories ?? []).find(
+    (item) => Boolean(item?.slug && item?.title)
+  );
+  const items: Array<Record<string, unknown>> = [
+    {
+      "@type": "ListItem",
+      position: 1,
+      name: "Home",
+      item: config.url,
+    },
+    {
+      "@type": "ListItem",
+      position: 2,
+      name: "Blog",
+      item: `${config.url}/blog`,
+    },
+  ];
+  if (category?.slug && category?.title) {
+    items.push({
+      "@type": "ListItem",
+      position: items.length + 1,
+      name: category.title,
+      item: `${config.url}/blog/category/${category.slug}`,
+    });
+  }
+  items.push({
+    "@type": "ListItem",
+    position: items.length + 1,
+    name: post.title,
+    item: `${config.url}/blog/posts/${post.slug}`,
+  });
+
+  return {
+    "@context": "https://schema.org/",
+    "@type": "BreadcrumbList",
+    "@id": `${config.url}/blog/posts/${post.slug}/#BreadcrumbList`,
+    itemListElement: items,
+  };
+}

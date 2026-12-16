@@ -13,11 +13,16 @@ import {
   entryNumber,
   formatPostDate,
   nextOlder,
+  relatedPosts,
   type CosmicPost,
 } from "@lib/blogArchive";
 import { logError } from "@lib/logger";
 import { markdownToArticle } from "@lib/markdownToHtml";
-import { generateBlogPostingJsonLd, toJsonLdScript } from "@lib/structuredData";
+import {
+  generateBlogBreadcrumbJsonLd,
+  generateBlogPostingJsonLd,
+  toJsonLdScript,
+} from "@lib/structuredData";
 
 interface PostPageProps {
   params: Promise<{
@@ -57,17 +62,23 @@ export default async function PostPage({ params }: PostPageProps) {
   if (!row) notFound();
 
   const next = nextOlder(archive.rows, slug);
+  const related = relatedPosts(archive.rows, slug, 3, next?.slug);
 
   const { html, toc } = await markdownToArticle(post.metadata?.content || "");
   const faqs: { question: string; answer: string }[] =
     post.metadata?.faqs || [];
   const jsonLd = generateBlogPostingJsonLd(post);
+  const breadcrumbJsonLd = generateBlogBreadcrumbJsonLd(post);
 
   return (
     <SiteShell header={<SiteHeader />} footer={<SiteFooter />}>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: toJsonLdScript(jsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: toJsonLdScript(breadcrumbJsonLd) }}
       />
 
       <article className="site-article site-wrap">
@@ -141,6 +152,42 @@ export default async function PostPage({ params }: PostPageProps) {
                 </div>
               ))}
             </dl>
+          </section>
+        )}
+
+        {related.length > 0 && (
+          <section
+            className="site-article__faq"
+            aria-labelledby="post-related"
+          >
+            <h2 id="post-related" className="site-note text-ink">
+              Related in this topic
+            </h2>
+            <ul className="mt-4 grid gap-3">
+              {related.map((item) => (
+                <li key={item.slug}>
+                  <Link
+                    href={`/blog/posts/${item.slug}`}
+                    className="site-next"
+                  >
+                    <span className="site-note">
+                      <time dateTime={item.date}>
+                        {formatPostDate(item.date)}
+                      </time>
+                      {item.category && (
+                        <>
+                          {" · "}
+                          <span lang="es">{item.category.title}</span>
+                        </>
+                      )}
+                    </span>
+                    <span className="site-next__title" lang="es">
+                      {item.title}
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </section>
         )}
 
