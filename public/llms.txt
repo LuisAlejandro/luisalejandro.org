@@ -42,6 +42,17 @@ This file is the preferred starting point for AI assistants, answer engines, and
 - Dockershelf: https://luisalejandro.org/case-studies/dockershelf — Lightweight Docker image catalog and automation.
 - Canaima GNU/Linux: https://luisalejandro.org/case-studies/canaima — Linux distribution and public-sector free software work.
 
+## Flagship Technical Guides (Spanish)
+
+- Claude Code en Español (CLI, CLAUDE.md, hooks): https://luisalejandro.org/blog/posts/claude-code-en-espanol-que-es-instalacion-en-terminal-cli-claudemd-hooks-y-casos-reales
+- Ollama en Local (LLMs y agentes de código): https://luisalejandro.org/blog/posts/ollama-que-es-y-como-correr-llms-y-agentes-de-codigo-en-local-paso-a-paso
+- ¿Qué es Harness Engineering?: https://luisalejandro.org/blog/posts/harness-engineering-por-que-la-arquitectura-del-agente-importa-mas-que-el-modelo
+- Tutorial Dockerfile (Multi-Stage Builds, 1GB a 22MB): https://luisalejandro.org/blog/posts/optimiza-tu-dockerfile-de-1gb-a-22mb-con-multi-stage-builds-te-explico-como
+- Go (Golang) para Backend y Agentes de IA: https://luisalejandro.org/blog/posts/go-golang-que-es-el-lenguaje-de-programacion-y-por-que-usarlo-en-backend-y-agentes-de-ia
+- Qué es Claude (API vs. Pro, Max y Team): https://luisalejandro.org/blog/posts/que-es-claude-guia-para-desarrolladores-y-equipos-api-vs-pro-max-y-team
+- De AI-First a Cost-Aware (LLM FinOps & Model Routing): https://luisalejandro.org/blog/posts/de-ai-first-a-cost-aware-como-evitar-que-los-tokens-rompan-tu-presupuesto
+- Aprender Kubernetes para Contenedores y Servicios de IA: https://luisalejandro.org/blog/posts/aprender-kubernetes-guia-practica-para-desplegar-contenedores-y-servicios-de-ia
+
 ## Machine-Readable Discovery
 
 - Full corpus: https://luisalejandro.org/llms-full.txt

@@ -12,6 +12,7 @@ import {
   groupByYear,
   nextOlder,
   readingMinutes,
+  relatedPosts,
   type CosmicPost,
 } from "./blogArchive";
 import {
@@ -19,6 +20,7 @@ import {
   MAX_SEARCH_QUERY_LENGTH,
 } from "./searchQuery";
 import {
+  generateBlogBreadcrumbJsonLd,
   generateBlogJsonLd,
   generateBlogPostingJsonLd,
   toJsonLdScript,
@@ -319,6 +321,25 @@ function checkBlogJsonLd() {
   assert.equal(blog["@type"], "Blog");
   assert.equal(blog.blogPost.length, 1);
   assert.equal(blog.blogPost[0]["@type"], "BlogPosting");
+
+  // BreadcrumbList mirrors Home -> Blog -> Category -> Post.
+  const crumbs = generateBlogBreadcrumbJsonLd(linked);
+  assert.equal(crumbs["@type"], "BreadcrumbList");
+  assert.equal(crumbs.itemListElement.length, 4);
+  assert.equal(crumbs.itemListElement[2].name, "Dev");
+  assert.equal(crumbs.itemListElement[3].name, linked.title);
+
+  // Related posts filter by shared category, newest first, excluding self/next.
+  const sampleArchive = buildArchive([
+    post("a", "2026-01-01T00:00:00Z", "ai"),
+    post("b", "2026-02-01T00:00:00Z", "ai"),
+    post("c", "2026-03-01T00:00:00Z", "ai"),
+    post("d", "2026-04-01T00:00:00Z", "other"),
+  ]);
+  assert.deepEqual(
+    relatedPosts(sampleArchive.rows, "c", 3, "b").map((r) => r.slug),
+    ["a"]
+  );
 
   console.log("blogJsonLd: ok");
 }

@@ -2,7 +2,13 @@ import { Metadata } from "next";
 
 import { ADSENSE_PUBLISHER_ID, config } from "@constants/constants";
 import { getPost, getPublishedPostForTwin } from "@lib/api";
-import { pageDescription, pageTitle, PAPER, SITE_NAME } from "@lib/metadata";
+import {
+  MAX_TITLE_LENGTH,
+  pageDescription,
+  pageTitle,
+  PAPER,
+  SITE_NAME,
+} from "@lib/metadata";
 import { plainTeaser, truncateAtWord } from "@lib/plainText";
 
 import "@styles/tailwind.css";
@@ -39,9 +45,13 @@ export async function generateMetadata({
     plainTeaser(post.metadata?.content || "")
   );
 
-  // Generate SEO-optimized title through the shared length-capped template.
+  // Preserve full keyword budget on blog posts: append the short brand suffix
+  // only when it fits inside MAX_TITLE_LENGTH, otherwise let the post title
+  // use the full 60-character budget.
   const postTitle = post.title;
-  const seoTitle = pageTitle(`${postTitle} | Blog de Luis Alejandro`);
+  const withBrand = `${postTitle} | Luis Alejandro`;
+  const seoTitle =
+    withBrand.length <= MAX_TITLE_LENGTH ? withBrand : pageTitle(postTitle);
 
   // Extract categories for keywords
   const categories = post.metadata?.categories || [];

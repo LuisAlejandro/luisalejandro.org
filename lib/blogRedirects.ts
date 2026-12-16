@@ -20,4 +20,10 @@ export const legacyBlogRedirects: LegacyBlogRedirect[] = [
     destination: "/blog/category",
     permanent: true,
   },
+  {
+    source:
+      "/blog/category/arquitectura-de-software-ia-d08534d0-90e4-11f1-a0fd-53332a76a106",
+    destination: "/blog/category/arquitectura-de-software-ia",
+    permanent: true,
+  },
 ];
