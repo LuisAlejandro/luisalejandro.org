@@ -67,14 +67,14 @@ export default async function PostPage({ params }: PostPageProps) {
   const { html, toc } = await markdownToArticle(post.metadata?.content || "");
   const faqs: { question: string; answer: string }[] =
     post.metadata?.faqs || [];
-  const jsonLd = generateBlogPostingJsonLd(post);
+  const postingJsonLd = generateBlogPostingJsonLd(post);
   const breadcrumbJsonLd = generateBlogBreadcrumbJsonLd(post);
   const graphNodes = Array.isArray(
-    (jsonLd as { "@graph"?: unknown[] })["@graph"]
+    (postingJsonLd as { "@graph"?: unknown[] })["@graph"]
   )
-    ? (jsonLd as { "@graph": Record<string, unknown>[] })["@graph"]
-    : [jsonLd];
-  const combinedJsonLd = {
+    ? (postingJsonLd as { "@graph": Record<string, unknown>[] })["@graph"]
+    : [postingJsonLd];
+  const jsonLd = {
     "@context": "https://schema.org/",
     "@graph": [...graphNodes, breadcrumbJsonLd],
   };
@@ -83,7 +83,7 @@ export default async function PostPage({ params }: PostPageProps) {
     <SiteShell header={<SiteHeader />} footer={<SiteFooter />}>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: toJsonLdScript(combinedJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: toJsonLdScript(jsonLd) }}
       />
 
       <article className="site-article site-wrap">
