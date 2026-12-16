@@ -33,3 +33,6 @@ npm-debug.log*
 .vercel
 
 .env
+
+# local MCP secrets
+.agents/
