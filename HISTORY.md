@@ -1,6 +1,13 @@
 # Changelog
 
 
+## 4.0.10 (2026-12-17)
+
+### Other
+
+* Feat(agent-readiness): add ard.json, agents.txt, terms-of-use.md, and .well-known/sitemap.json. [Luis Alejandro Martínez Faneyth]
+
+
 ## 4.0.9 (2026-12-17)
 
 ### Other
