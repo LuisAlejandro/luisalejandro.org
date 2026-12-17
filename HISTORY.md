@@ -1,6 +1,13 @@
 # Changelog
 
 
+## 4.0.9 (2026-12-17)
+
+### Other
+
+* Feat(seo): split (en)/(es) root layouts, add case study JSON-LD, deduplicate WorkArtwork, and harden metadata. [Luis Alejandro Martínez Faneyth]
+
+
 ## 4.0.8 (2026-12-16)
 
 ### Other
