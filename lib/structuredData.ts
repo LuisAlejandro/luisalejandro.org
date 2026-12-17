@@ -42,8 +42,8 @@ function buildPersonNode(personUrl: string) {
     url: personUrl,
     image: {
       "@type": "ImageObject",
-      "@id": `${config.url}/images/me.svg`,
-      url: `${config.url}/images/me.svg`,
+      "@id": `${config.url}/images/logomin.png`,
+      url: `${config.url}/images/logomin.png`,
     },
     jobTitle: "Full Stack AI Engineer",
     description: `${config.author.first_name} is a Venezuelan full stack AI engineer with more than ${experience} years of experience in TypeScript, Python, Go, AI agents and LLM integration, open source, CI/CD, and remote software development.`,
@@ -334,8 +334,8 @@ export function generateBlogPostingJsonLd(post: BlogPost) {
       url: config.url,
       image: {
         "@type": "ImageObject",
-        "@id": `${config.url}/images/me.svg`,
-        url: `${config.url}/images/me.svg`,
+        "@id": `${config.url}/images/logomin.png`,
+        url: `${config.url}/images/logomin.png`,
       },
     },
     publisher: {
@@ -344,8 +344,8 @@ export function generateBlogPostingJsonLd(post: BlogPost) {
       name: config.author.name,
       logo: {
         "@type": "ImageObject",
-        "@id": `${config.url}/images/logo.svg`,
-        url: `${config.url}/images/logo.svg`,
+        "@id": `${config.url}/images/logomin.png`,
+        url: `${config.url}/images/logomin.png`,
       },
     },
     url: `${config.url}/blog/posts/${post.slug}`,
@@ -429,5 +429,79 @@ export function generateBlogBreadcrumbJsonLd(post: CosmicPost) {
     "@type": "BreadcrumbList",
     "@id": `${config.url}/blog/posts/${post.slug}/#BreadcrumbList`,
     itemListElement: items,
+  };
+}
+
+export function generateCaseStudyJsonLd({
+  slug,
+  subtitle,
+  title,
+  description,
+  year,
+}: {
+  slug: string;
+  subtitle: string;
+  title: string;
+  description: string;
+  year: number;
+}) {
+  const url = `${config.url}/case-studies/${slug}`;
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "@id": `${url}/#Article`,
+        mainEntityOfPage: url,
+        url,
+        headline: `${subtitle}: ${title}`,
+        name: `${subtitle} case study`,
+        description,
+        datePublished: `${year}-01-01`,
+        inLanguage: "en",
+        image: `${config.url}/images/social-card.png`,
+        author: {
+          "@type": "Person",
+          "@id": PERSON_ID,
+          name: config.author.name,
+          url: config.url,
+          image: `${config.url}/images/logomin.png`,
+        },
+        publisher: {
+          "@type": "Organization",
+          "@id": `${config.url}/#Organization`,
+          name: config.author.name,
+          logo: {
+            "@type": "ImageObject",
+            "@id": `${config.url}/images/logomin.png`,
+            url: `${config.url}/images/logomin.png`,
+          },
+        },
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": `${url}/#BreadcrumbList`,
+        itemListElement: [
+          {
+            "@type": "ListItem",
+            position: 1,
+            name: "Home",
+            item: config.url,
+          },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: "Portfolio",
+            item: `${config.url}/portfolio`,
+          },
+          {
+            "@type": "ListItem",
+            position: 3,
+            name: subtitle,
+            item: url,
+          },
+        ],
+      },
+    ],
   };
 }

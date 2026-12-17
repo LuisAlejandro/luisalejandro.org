@@ -1,0 +1,4 @@
+Contact: mailto:luis@luisalejandro.org
+Expires: 2027-12-16T23:59:59.000Z
+Preferred-Languages: en, es
+Canonical: https://luisalejandro.org/.well-known/security.txt

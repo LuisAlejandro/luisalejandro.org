@@ -313,6 +313,21 @@ const config: NextConfig = {
     return [
       ...legacyBlogRedirects,
       {
+        source: "/feed.xml",
+        destination: "/blog/posts/feed.xml",
+        permanent: true,
+      },
+      {
+        source: "/atom.xml",
+        destination: "/blog/posts/atom.xml",
+        permanent: true,
+      },
+      {
+        source: "/feed.json",
+        destination: "/blog/posts/feed.json",
+        permanent: true,
+      },
+      {
         source: "/portfolio/:slug.md",
         destination: "/portfolio.md",
         permanent: true,

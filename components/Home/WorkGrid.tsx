@@ -35,7 +35,7 @@ function WorkCell({
         >
           /{num}
         </span>
-        <WorkArtwork slug={slug} play="hover" />
+        {!copy && <WorkArtwork slug={slug} play="hover" />}
       </div>
       <div className="site-wcard__head">
         <Title className="site-wcard__title">{title}</Title>

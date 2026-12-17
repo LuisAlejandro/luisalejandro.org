@@ -22,8 +22,17 @@ const CASE_STUDIES = [
   "tetra",
 ];
 
+function escapeXml(value: string): string {
+  return value
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("'", "&apos;");
+}
+
 function absoluteUrl(path: string): string {
-  return `${canonicalHostnameUrl}${path}`;
+  return escapeXml(`${canonicalHostnameUrl}${path}`);
 }
 
 /** Accepts only an ISO string we can trust; anything else means "omit lastmod". */
@@ -45,7 +54,7 @@ function lastmodTag(value: string): string {
 
 function imageTag(url: unknown): string {
   if (typeof url !== "string" || !url) return "";
-  const src = url.startsWith("http") ? url : absoluteUrl(url);
+  const src = url.startsWith("http") ? escapeXml(url) : absoluteUrl(url);
   return `<image:image><image:loc>${src}</image:loc></image:image>`;
 }
 
@@ -108,6 +117,11 @@ export async function GET() {
       <priority>0.7</priority>
   </url>
   <url>
+      <loc>${absoluteUrl("/contact")}</loc>
+      <changefreq>yearly</changefreq>
+      <priority>0.5</priority>
+  </url>
+  <url>
       <loc>${absoluteUrl("/privacy")}</loc>
       <changefreq>yearly</changefreq>
       <priority>0.2</priority>
@@ -115,6 +129,7 @@ export async function GET() {
   ${CASE_STUDIES.map(caseStudyItem).join("\n  ")}
   <url>
       <loc>${absoluteUrl("/blog")}</loc>
+      ${lastmodTag(lastmod(posts[0]?.modified_at, posts[0]?.created_at))}
       <changefreq>weekly</changefreq>
       <priority>0.8</priority>
   </url>

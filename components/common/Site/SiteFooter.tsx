@@ -124,6 +124,9 @@ export function SiteFooter() {
           >
             {footerContent.markdownTwin.label}
           </Link>
+          <Link href="/privacy" className="site-link hover:text-ink">
+            Privacy
+          </Link>
           <Link
             href="/blog/posts/feed.xml"
             className="site-link hover:text-ink"

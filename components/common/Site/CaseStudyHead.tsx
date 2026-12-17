@@ -2,8 +2,10 @@ import type { ReactNode } from "react";
 
 import { DetailHead } from "@components/common/Site/DetailHead";
 import { Arrow } from "@components/common/Site/Arrow";
+import { generateCaseStudyJsonLd } from "@lib/structuredData";
 
 type CaseStudyHeadProps = {
+  slug?: string;
   year: number;
   subtitle: string;
   title: string;
@@ -15,6 +17,7 @@ type CaseStudyHeadProps = {
 
 /** The dossier opening: the shared detail head with the project facts. */
 export function CaseStudyHead({
+  slug,
   year,
   subtitle,
   title,
@@ -23,8 +26,24 @@ export function CaseStudyHead({
   deliverables,
   links,
 }: CaseStudyHeadProps) {
+  const jsonLd = slug
+    ? generateCaseStudyJsonLd({
+        slug,
+        subtitle,
+        title,
+        description: typeof description === "string" ? description : "",
+        year,
+      })
+    : null;
+
   return (
     <section className="site-wrap">
+      {jsonLd && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
+      )}
       <DetailHead
         trail={[
           { label: "Portfolio", href: "/portfolio" },

@@ -3713,18 +3713,27 @@ body:has(.site-shell) {
     row-gap: 0;
     color: var(--color-ink);
   }
-  /* Curtain: an inverted copy of the cell is uncovered from the left on
-     hover and covered again towards the right when the pointer leaves, as
-     the service rows fill. Everything in the copy takes its colours from the
-     swapped tokens, so the drawing flips exactly where the ink has reached. */
+  /* Curtain: ::before sweeps the black ground behind the single artwork while
+     .site-wcard__ink uncovers only the inverted header and number on top.
+     Both share the same clip-path transition so their edges stay locked. */
+  .site-wcard::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    background: #0e0e0d;
+    pointer-events: none;
+    clip-path: inset(0 100% 0 0);
+    transition: clip-path 0.55s var(--ease-site-in-out);
+  }
   .site-wcard__ink {
     position: absolute;
     inset: 0;
-    /* Above the light copy's number, which sits at z-index 1. */
+    /* Above the light copy's artwork and number, which sit at z-index 1. */
     z-index: 2;
     display: flex;
     flex-direction: column;
-    background: #0e0e0d;
+    background: transparent;
     pointer-events: none;
     /* At rest the ink is a sliver at the left edge, closed. */
     clip-path: inset(0 100% 0 0);
@@ -3737,9 +3746,11 @@ body:has(.site-shell) {
     --color-ink: #f4f4f0;
     --color-ink-muted: #9b9b93;
     --color-rule: #f4f4f024;
+    background: var(--color-paper);
     color: var(--color-ink);
   }
   /* In: the right edge sweeps from left to right. */
+  .site-wcard:is(:hover, :focus-visible)::before,
   .site-wcard:is(:hover, :focus-visible) .site-wcard__ink {
     clip-path: inset(0 0 0 0);
   }
@@ -3749,6 +3760,7 @@ body:has(.site-shell) {
   }
   .site-wcard__art {
     position: relative;
+    z-index: 1;
     aspect-ratio: 16 / 10;
     overflow: hidden;
   }

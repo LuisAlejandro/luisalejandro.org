@@ -139,7 +139,7 @@ export const GalleryList = [
       },
       {
         name: "documentation",
-        url: "https://agoras.luisalejandro.org",
+        url: "https://agoras.dev",
       },
       {
         name: "pypi",

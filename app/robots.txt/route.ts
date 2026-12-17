@@ -3,7 +3,7 @@ import { NextResponse } from "next/server";
 import { canonicalHostnameUrl } from "@constants/constants";
 import { logError } from "@lib/logger";
 
-const CONTENT_SIGNAL = "Content-Signal: search=yes, ai-input=yes, ai-train=no";
+const CONTENT_SIGNAL = "Content-Signal: search=yes, ai-input=yes, ai-train=yes";
 
 function aiCrawlerBlock(userAgent: string): string {
   return `User-agent: ${userAgent}
@@ -18,7 +18,7 @@ export async function GET() {
 User-agent: *
 Allow: /
 
-# Declare usage boundaries for real-time models versus model pre-training
+# Allow search, real-time AI input, and model training
 ${CONTENT_SIGNAL}
 
 # AI crawlers and answer engines
