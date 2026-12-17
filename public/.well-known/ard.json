@@ -1,0 +1,23 @@
+{
+  "version": "0.91",
+  "name": "luisalejandro.org",
+  "description": "Personal website, portfolio, case studies, and technical developer blog of Luis Alejandro Martínez Faneyth — Full Stack AI Engineer & Open Source contributor.",
+  "url": "https://luisalejandro.org",
+  "llmstxt": "https://luisalejandro.org/llms.txt",
+  "llmsFullTxt": "https://luisalejandro.org/llms-full.txt",
+  "sitemap": "https://luisalejandro.org/sitemap.xml",
+  "sitemapJson": "https://luisalejandro.org/.well-known/sitemap.json",
+  "apiCatalog": "https://luisalejandro.org/.well-known/api-catalog",
+  "agentSkills": "https://luisalejandro.org/.well-known/agent-skills/index.json",
+  "mcp": {
+    "endpoint": "https://luisalejandro.org/api/mcp",
+    "serverCard": "https://luisalejandro.org/.well-known/mcp/server-card.json",
+    "transport": "streamable-http",
+    "auth": "none"
+  },
+  "markdownTwins": {
+    "homepage": "https://luisalejandro.org/index.md",
+    "pattern": "Append .md to any canonical page URL or send Accept: text/markdown"
+  },
+  "contact": "mailto:luis@luisalejandro.org"
+}

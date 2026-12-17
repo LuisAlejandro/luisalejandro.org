@@ -1,0 +1,16 @@
+# Agent Permissions Policy for luisalejandro.org
+User-agent: *
+Allow-action: read
+Allow-action: search
+Allow-action: summarize
+Allow-action: cite
+Disallow-action: write
+Disallow-action: submit-forms
+Disallow-action: mutate
+
+Contact: mailto:luis@luisalejandro.org
+Preferred-index: https://luisalejandro.org/llms.txt
+Full-digest: https://luisalejandro.org/llms-full.txt
+Instructions: https://luisalejandro.org/agents.md
+Permissions-json: https://luisalejandro.org/.well-known/agent-permissions.json
+Terms: https://luisalejandro.org/terms-of-use.md
