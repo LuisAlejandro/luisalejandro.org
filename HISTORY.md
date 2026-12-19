@@ -1,6 +1,13 @@
 # Changelog
 
 
+## 4.0.11 (2026-12-19)
+
+### Changed
+
+* Update cookie consent and the Soleit case study. [Luis Alejandro Martínez Faneyth]
+
+
 ## 4.0.10 (2026-12-17)
 
 ### Other
