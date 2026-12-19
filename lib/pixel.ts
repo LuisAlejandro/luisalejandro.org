@@ -1,13 +1,12 @@
 "use client";
 
-import { ENV_NAME, META_PIXEL_ID } from "@constants/constants";
+// Only the consent-gated MetaPixel component registers an initialized tracker.
+let pixel: typeof import("react-facebook-pixel") | undefined;
 
-export const trackPixelEvent = (eventName: string, data = {}) => {
-  if (META_PIXEL_ID && ENV_NAME !== "local") {
-    import("react-facebook-pixel")
-      .then((x) => x.default)
-      .then((ReactPixel) => {
-        ReactPixel.trackCustom(eventName, data);
-      });
-  }
-};
+export function setPixel(value?: typeof pixel) {
+  pixel = value;
+}
+
+export function trackPixelEvent(eventName: string, data = {}) {
+  pixel?.trackCustom(eventName, data);
+}

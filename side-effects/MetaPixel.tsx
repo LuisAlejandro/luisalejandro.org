@@ -1,40 +1,37 @@
 "use client";
 
-import { ENV_NAME, META_PIXEL_ID } from "@constants/constants";
+import { META_PIXEL_ID } from "@constants/constants";
+import { setPixel } from "@lib/pixel";
 import { usePathname, useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
-
 export default function MetaPixel() {
   const pathname = usePathname();
   const searchParams = useSearchParams();
-  const [pixel, setPixel] = useState<any>(null);
+  const [pixel, setReady] = useState<typeof import("react-facebook-pixel")>();
 
   useEffect(() => {
-    import("react-facebook-pixel")
-      .then((x) => x.default)
-      .then((ReactPixel) => {
-        if (!META_PIXEL_ID || ENV_NAME === "local") {
-          return;
-        }
-
-        // Initialize pixel
-        const options = {
-          autoConfig: true,
-          debug: false,
-        };
-
-        ReactPixel.init(META_PIXEL_ID, undefined, options);
-        setPixel(ReactPixel);
+    let cancelled = false;
+    let active: typeof pixel;
+    void import("react-facebook-pixel").then(({ default: tracker }) => {
+      if (cancelled) return;
+      tracker.init(META_PIXEL_ID, undefined, {
+        autoConfig: true,
+        debug: false,
       });
+      tracker.grantConsent();
+      active = tracker;
+      setPixel(tracker);
+      setReady(tracker);
+    });
+    return () => {
+      cancelled = true;
+      setPixel();
+      active?.revokeConsent();
+    };
   }, []);
 
   useEffect(() => {
-    if (!pixel || !META_PIXEL_ID || ENV_NAME === "local") {
-      return;
-    }
-
-    // Track page views on route changes
-    pixel.pageView();
+    pixel?.pageView();
   }, [pathname, searchParams, pixel]);
 
   return null;

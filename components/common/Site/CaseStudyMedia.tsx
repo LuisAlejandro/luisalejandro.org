@@ -39,26 +39,32 @@ export function CaseStudyGallery({
   images,
   name,
 }: {
-  images: string[];
+  images: (string | { src: string; alt: string })[];
   name: string;
 }) {
   return (
     <ul className="site-case-gallery" role="list">
-      {images.map((src, index) => (
-        <li key={src}>
-          <figure>
-            <div className="site-case-figure__frame">
-              <Image
-                src={src}
-                alt={`${name} — screenshot ${index + 1}`}
-                width={1080}
-                height={800}
-                sizes="(max-width: 767px) 90vw, 30vw"
-              />
-            </div>
-          </figure>
-        </li>
-      ))}
+      {images.map((image, index) => {
+        const { src, alt } =
+          typeof image === "string"
+            ? { src: image, alt: `${name} — screenshot ${index + 1}` }
+            : image;
+        return (
+          <li key={src}>
+            <figure>
+              <div className="site-case-figure__frame">
+                <Image
+                  src={src}
+                  alt={alt}
+                  width={1080}
+                  height={800}
+                  sizes="(max-width: 767px) 90vw, 30vw"
+                />
+              </div>
+            </figure>
+          </li>
+        );
+      })}
     </ul>
   );
 }

@@ -87,14 +87,15 @@ const story = [
     ),
   },
   {
-    note: "2020 → a scanner in Chile",
+    note: "2020 → hardware in Chile",
     body: (
       <>
         My proudest moment as a lead wasn&apos;t on TV. A Chilean startup needed
-        a driver for a foot scanner whose maker shipped only a Windows DLL; I
-        wrote it in Python from Venezuela, with the scanner in Chile.
-        Mid-roadmap, the staffing agency that hired us vanished with our pay.
-        The client hired us directly, I took over development, and the{" "}
+        a desktop app for a Tekscan plantar pressure platform. I wrote the
+        Python integration from Venezuela while someone in Chile stood or walked
+        on the platform during remote tests. Mid-roadmap, the staffing agency
+        that hired us vanished with our pay. The client hired us directly, I
+        took over development, and the{" "}
         <Link
           href="/case-studies/soleit"
           className="site-link site-link--inline"
@@ -158,7 +159,7 @@ const changelog = [
     version: "v4.0",
     year: "2020",
     title: "Soleit, Chile",
-    body: "Full-stack for SoleTech 2.0: React and Electron on the desktop, Node.js, Express, PostgreSQL and AWS behind it, and the driver for a closed-source 3D scanner. It reached 150+ clinic subscriptions and 1,000+ patient diagnoses.",
+    body: "Contract technical lead for SoleTech 2.0. I designed the application, led three developers and connected a Tekscan pressure platform to Electron using Python.NET. Soleit reached 150+ clinic subscriptions and 1,000+ patient diagnoses. The app helped Soleit secure Series B funding.",
     tags: ["Electron", "React", "Node.js", "PostgreSQL"],
     link: { href: "/case-studies/soleit", label: "Read the case study" },
   },

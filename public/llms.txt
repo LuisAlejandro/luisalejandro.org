@@ -38,7 +38,7 @@ This file is the preferred starting point for AI assistants, answer engines, and
 - Botanas Benchmark: https://luisalejandro.org/case-studies/botanas — A trading research loop over Freqtrade built to refuse overfit strategies.
 - Expedia API Integration: https://luisalejandro.org/case-studies/expedia — Booking engine integration work for Wheel The World.
 - Wheel The World CI/CD: https://luisalejandro.org/case-studies/wheeltheworld — CI/CD reliability and cost optimization work.
-- Soleit Desktop App: https://luisalejandro.org/case-studies/soleit — Electron and Ionic React diagnostic desktop application.
+- Soleit Desktop App: https://luisalejandro.org/case-studies/soleit — Technical leadership and remote integration of a Tekscan plantar pressure platform with Electron, Python.NET and Socket.IO.
 - Dockershelf: https://luisalejandro.org/case-studies/dockershelf — Lightweight Docker image catalog and automation.
 - Canaima GNU/Linux: https://luisalejandro.org/case-studies/canaima — Linux distribution and public-sector free software work.
 

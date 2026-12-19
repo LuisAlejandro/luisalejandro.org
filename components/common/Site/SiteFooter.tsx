@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 
 import { openPalette } from "@components/common/Site/overlayLock";
 import { SiteLink } from "@components/common/Site/SiteLink";
@@ -10,10 +11,10 @@ import { siteNavItems, siteSocialLinks } from "@constants/siteNavigation";
 import { trackPixelEvent } from "@lib/pixel";
 
 /**
- * Footer: a claim with an inline accent link, three link columns, the wordmark
- * set as large as the viewport allows, then the colophon row.
+ * Footer: a claim with an inline accent link, three link columns and the colophon row.
  */
 export function SiteFooter() {
+  const spanish = usePathname().startsWith("/blog");
   const currentYear = new Date().getFullYear();
 
   const handlePaletteClick = () => {
@@ -97,12 +98,6 @@ export function SiteFooter() {
         </div>
       </div>
 
-      <div className="site-footer__sign relative">
-        <p aria-hidden="true" className="site-footer__mark">
-          {footerContent.wordmark}
-        </p>
-      </div>
-
       <div className="site-footer__bottom site-note">
         <p className="flex flex-wrap gap-x-4">
           <span>© {currentYear} Luis Alejandro</span>
@@ -117,7 +112,16 @@ export function SiteFooter() {
           Press ⌘K for everything else
         </button>
 
-        <nav aria-label="Document links" className="flex gap-4">
+        <nav aria-label="Document links" className="flex flex-wrap gap-4">
+          <button
+            type="button"
+            className="site-link site-note cursor-pointer hover:text-ink"
+            onClick={() =>
+              window.dispatchEvent(new Event("cookie-preferences"))
+            }
+          >
+            {spanish ? "Preferencias de cookies" : "Cookie preferences"}
+          </button>
           <Link
             href={footerContent.markdownTwin.href}
             className="site-link hover:text-ink"

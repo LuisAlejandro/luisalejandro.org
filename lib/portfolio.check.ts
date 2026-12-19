@@ -12,7 +12,26 @@ import {
   portfolioProjects,
   portfolioTitle,
 } from "@lib/portfolio";
-import { generatePortfolioJsonLd } from "@lib/structuredData";
+import {
+  generateCaseStudyJsonLd,
+  generatePortfolioJsonLd,
+} from "@lib/structuredData";
+
+// A project year isn't necessarily the publication date of its case study.
+const soleit = generateCaseStudyJsonLd({
+  slug: "soleit",
+  subtitle: "Soleit",
+  title: "Tekscan integration",
+  description: "A desktop application",
+  year: 2020,
+  datePublished: null,
+  image: "https://luisalejandro.org/images/case-studies/soleit-hero.png",
+})["@graph"][0];
+assert.ok("image" in soleit && !("datePublished" in soleit));
+assert.equal(
+  soleit.image,
+  "https://luisalejandro.org/images/case-studies/soleit-hero.png"
+);
 
 // Audit metadata-template-similarity: a description that copies the title's
 // brand suffix reads as generated copy. Keep the page's own sentence instead.

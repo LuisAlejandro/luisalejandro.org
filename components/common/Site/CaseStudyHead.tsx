@@ -7,6 +7,8 @@ import { generateCaseStudyJsonLd } from "@lib/structuredData";
 type CaseStudyHeadProps = {
   slug?: string;
   year: number;
+  articleImage?: string;
+  datePublished?: string | null;
   subtitle: string;
   title: string;
   description: ReactNode;
@@ -19,6 +21,8 @@ type CaseStudyHeadProps = {
 export function CaseStudyHead({
   slug,
   year,
+  articleImage,
+  datePublished,
   subtitle,
   title,
   description,
@@ -33,6 +37,8 @@ export function CaseStudyHead({
         title,
         description: typeof description === "string" ? description : "",
         year,
+        image: articleImage,
+        datePublished,
       })
     : null;
 

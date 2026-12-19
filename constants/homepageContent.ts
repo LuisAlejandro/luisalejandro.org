@@ -137,7 +137,6 @@ export const ctaContent = {
 export const footerContent = {
   claim: "Got a product that needs to ship?",
   claimLink: { label: "Let's talk.", href: "/contact" },
-  wordmark: "Luis Alejandro",
   contactLinks: [
     { label: "Send a brief", href: "/contact" },
     { label: "Read the blog", href: "/blog" },

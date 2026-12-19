@@ -13,7 +13,7 @@ export const metadata: Metadata = {
   ...pageMeta({
     title: "Privacy | Luis Alejandro",
     description:
-      "What this site stores: a brief when you send one, and anonymous analytics if you accept cookies. No newsletter, no advertising, no data sold.",
+      "How this site handles contact form submissions, analytics, advertising and cookies, and how to change your tracking preferences.",
     path: "/privacy",
   }),
   alternates: {
@@ -40,10 +40,9 @@ const sections = [
   {
     id: "analytics",
     num: "02",
-    title: "Analytics",
+    title: "Analytics and advertising",
     body: [
-      "Analytics only runs after you accept the cookie prompt, and only when the site is configured with a measurement key. It records page views, not form contents.",
-      "There is no advertising network on this site, no ad slot, and no cross-site tracking pixel for advertising purposes.",
+      "Google Analytics measures visits. Meta Pixel sends page views and selected clicks to Meta for advertising. Both may set cookies. We use Cloudflare’s country code to decide whether to ask first. In the EU/EEA, UK and Brazil these tools are off until you opt in. Elsewhere, including when the country is unknown, they may run by default. Global Privacy Control turns both off.",
     ],
   },
   {
@@ -51,8 +50,7 @@ const sections = [
     num: "03",
     title: "Cookies",
     body: [
-      "One cookie remembers that you accepted the banner, so it does not ask again. Analytics cookies appear only after that acceptance.",
-      "You can clear them at any time in your browser; the banner will ask once more.",
+      "Cookie preferences in the footer lets you change or withdraw your choice. The site_consent cookie remembers explicit choices for 180 days. Turning a tool off removes its accessible first-party tracking cookies and may reload the page. Sentry receives error reports without session replay.",
     ],
   },
   {
@@ -81,7 +79,7 @@ export default function PrivacyPage() {
         trail={[{ label: "Privacy" }]}
         index="[Privacy / 05]"
         lead="Privacy."
-        typed="A brief, and nothing else. What this site keeps, and why."
+        typed="What this site keeps and how to control tracking."
         still
       />
 

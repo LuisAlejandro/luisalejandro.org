@@ -2136,7 +2136,6 @@ body:has(.site-shell) {
 
   .site-footer__top {
     row-gap: 2.5rem;
-    padding-bottom: clamp(48px, 8vw, 120px);
   }
 
   .site-footer__claim {
@@ -2160,15 +2159,6 @@ body:has(.site-shell) {
     flex-direction: column;
     gap: 0.35rem;
     list-style: none;
-  }
-
-  .site-footer__mark {
-    font-size: clamp(2.4rem, 16vw, 21rem);
-    font-weight: 500;
-    line-height: 0.78;
-    letter-spacing: -0.065em;
-    white-space: nowrap;
-    margin-inline: -0.04em;
   }
 
   .site-footer__bottom {

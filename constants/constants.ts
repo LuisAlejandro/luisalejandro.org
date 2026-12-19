@@ -399,7 +399,7 @@ export const ProjectList = [
   {
     title: "Soleit desktop app",
     description:
-      "An electron app made with Ionic React capable of aiding in the diagnosis of foot issues. It allowed the Soleit startup raise funding for its growth stage.",
+      "I led three developers and integrated a Tekscan plantar pressure platform with Electron from Venezuela while the hardware was in Chile. The app helped Soleit secure Series B funding.",
     image: "/images/case-studies/thumbnails/soleit.png",
     tags: ["Ionic", "React", "Electron", "Express.js", "Sequelize", "Python"],
     visit: "/case-studies/soleit",

@@ -438,12 +438,16 @@ export function generateCaseStudyJsonLd({
   title,
   description,
   year,
+  image = `${config.url}/images/social-card.png`,
+  datePublished = `${year}-01-01`,
 }: {
   slug: string;
   subtitle: string;
   title: string;
   description: string;
   year: number;
+  image?: string;
+  datePublished?: string | null;
 }) {
   const url = `${config.url}/case-studies/${slug}`;
   return {
@@ -457,9 +461,9 @@ export function generateCaseStudyJsonLd({
         headline: `${subtitle}: ${title}`,
         name: `${subtitle} case study`,
         description,
-        datePublished: `${year}-01-01`,
+        ...(datePublished ? { datePublished } : {}),
         inLanguage: "en",
-        image: `${config.url}/images/social-card.png`,
+        image,
         author: {
           "@type": "Person",
           "@id": PERSON_ID,
