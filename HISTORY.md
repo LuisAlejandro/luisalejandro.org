@@ -1,6 +1,13 @@
 # Changelog
 
 
+## 4.0.12 (2026-12-20)
+
+### Fixed
+
+* Restore a blog article URL and redirect the legacy Markdown category. [Luis Alejandro Martínez Faneyth]
+
+
 ## 4.0.11 (2026-12-19)
 
 ### Changed
