@@ -12,6 +12,13 @@
   # The build script needs @typescript/native (devDep) for type-checking.
   NPM_FLAGS = "--include=dev"
 
+# Public AdSense identifiers, embedded only in production builds.
+[context.production.environment]
+  NEXT_PUBLIC_ADSENSE_ARCHIVE_SLOT = "4079817864"
+  NEXT_PUBLIC_ADSENSE_ARCHIVE_LAYOUT_KEY = "-gc-u+28-6q+c7"
+  NEXT_PUBLIC_ADSENSE_ARTICLE_PRIMARY_SLOT = "7635919498"
+  NEXT_PUBLIC_ADSENSE_ARTICLE_SECONDARY_SLOT = "3584993846"
+
 # Next.js runtime adapter (OpenNext). Pinned to v5 to use modern Netlify
 # Functions v2 and avoid the AWS Lambda 4KB env var limit of the legacy v4
 # plugin. Remove the UI-installed plugin in Netlify site settings so this

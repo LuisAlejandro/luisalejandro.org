@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { BlogAds } from "./BlogAds";
 
 import {
   entryNumber,
@@ -74,6 +75,9 @@ export function YearArchive({ rows }: { rows: BlogRow[] }) {
                     </span>
                   )}
                 </Link>
+                {rows.length > 6 && row.slug === rows[5].slug && (
+                  <BlogAds archive />
+                )}
               </li>
             ))}
           </ol>

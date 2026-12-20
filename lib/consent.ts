@@ -5,6 +5,18 @@ const optIn = new Set(
   )
 );
 
+// The site consent dialog is not a Google-certified CMP. Fail closed for
+// unknown locations and exclude CMP markets even with marketing enabled.
+export function allowsAdSense(country: string | null) {
+  const code = country?.toUpperCase() ?? "";
+  return (
+    /^[A-Z]{2}$/.test(code) &&
+    code !== "XX" &&
+    code !== "CH" &&
+    (code === "BR" || !optIn.has(code))
+  );
+}
+
 export function policyFor(country: string | null) {
   if (optIn.has(country?.toUpperCase() ?? "")) return "opt-in";
   return country === "US" ? "opt-out" : "none";

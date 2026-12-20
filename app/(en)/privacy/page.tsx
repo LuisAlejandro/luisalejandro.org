@@ -43,6 +43,7 @@ const sections = [
     title: "Analytics and advertising",
     body: [
       "Google Analytics measures visits. Meta Pixel sends page views and selected clicks to Meta for advertising. Both may set cookies. We use Cloudflare’s country code to decide whether to ask first. In the EU/EEA, UK and Brazil these tools are off until you opt in. Elsewhere, including when the country is unknown, they may run by default. Global Privacy Control turns both off.",
+      "Blog pages may show non-personalized Google AdSense ads when advertising is enabled. Google may use cookies and process your IP address for ad delivery, frequency limits and fraud prevention. Global Privacy Control or turning off advertising in Cookie preferences stops these requests. We do not request ads in the EEA, UK or Switzerland, or if we cannot determine your country.",
     ],
   },
   {

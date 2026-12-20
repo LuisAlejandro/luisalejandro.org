@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { GET } from "../app/api/consent/route";
 import {
+  allowsAdSense,
   lifetime,
   off,
   on,
@@ -11,6 +12,10 @@ import {
 } from "./consent";
 
 async function check() {
+  for (const country of [null, "XX", "T1", "CH", "IE", "GB", "IS", "NO", "LI"])
+    assert.equal(allowsAdSense(country), false);
+  for (const country of ["US", "VE", "BR"])
+    assert.equal(allowsAdSense(country), true);
   for (const country of ["DE", "NO", "GB", "BR"]) {
     const response = GET(
       new Request("https://example.org/api/consent", {
@@ -18,7 +23,10 @@ async function check() {
       })
     );
     assert.equal(response.headers.get("cache-control"), "private, no-store");
-    assert.deepEqual(await response.json(), { policy: "opt-in" });
+    assert.deepEqual(await response.json(), {
+      policy: "opt-in",
+      ads: country === "BR",
+    });
   }
   for (const country of ["VE", "XX", "T1", null])
     assert.equal(policyFor(country), "none");

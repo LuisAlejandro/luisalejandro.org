@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
+import { BlogAds } from "@components/Blog/BlogAds";
 import { ArticleToc } from "@components/Blog/ArticleToc";
 import { DetailHead } from "@components/common/Site/DetailHead";
 import { SiteButton } from "@components/common/Site/SiteButton";
@@ -142,6 +143,7 @@ export default async function PostPage({ params }: PostPageProps) {
             lang="es"
             dangerouslySetInnerHTML={{ __html: html }}
           />
+          <BlogAds key={slug} />
         </div>
 
         {faqs.length > 0 && (

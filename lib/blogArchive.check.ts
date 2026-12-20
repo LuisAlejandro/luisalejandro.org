@@ -242,7 +242,16 @@ const run = async () => {
   assert.doesNotMatch(strayTitle.html, /<h1[\s>]/);
   assert.match(strayTitle.html, /<h2 id="seccion">/);
   assert.match(strayTitle.html, /<h3 id="subseccion">/);
-  console.log("markdownToArticle: ok");
+  const { articleAdBreaks } = await import("./blogAds");
+  assert.deepEqual(articleAdBreaks(599, []), []);
+  assert.deepEqual(articleAdBreaks(600, [300]), [600]);
+  assert.deepEqual(articleAdBreaks(1200, [600]), [1200]);
+  assert.deepEqual(articleAdBreaks(1201, [430, 610]), [610]);
+  assert.deepEqual(articleAdBreaks(2000, [1000, 1500]), [1000]);
+  assert.deepEqual(articleAdBreaks(2001, [690, 750, 1490]), [690, 1490]);
+  assert.deepEqual(articleAdBreaks(3000, [100, 2980]), [3000]);
+  assert.deepEqual(articleAdBreaks(2200, [1080, 1320]), [1080]);
+  console.log("markdownToArticle and blog ad placements: ok");
 };
 
 // --- blog JSON-LD --------------------------------------------------------

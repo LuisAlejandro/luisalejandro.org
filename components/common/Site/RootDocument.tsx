@@ -18,8 +18,7 @@ export function RootDocument({
     >
       <body className="cursor-default overflow-x-hidden antialiased">
         <FacebookMeta />
-        {children}
-        <ConsentManager lang={lang} />
+        <ConsentManager lang={lang}>{children}</ConsentManager>
       </body>
     </html>
   );

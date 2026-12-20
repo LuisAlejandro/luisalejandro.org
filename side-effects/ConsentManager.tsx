@@ -1,7 +1,14 @@
 "use client";
 
 import Script from "next/script";
-import { Suspense, useEffect, useRef, useState } from "react";
+import {
+  createContext,
+  type ReactNode,
+  Suspense,
+  useEffect,
+  useRef,
+  useState,
+} from "react";
 import { ENV_NAME, GA_MEASUREMENT_ID } from "@constants/constants";
 import {
   type Choice,
@@ -20,7 +27,7 @@ function clearCookies(choice: Choice) {
     const name = pair.split("=")[0];
     if (
       (!choice.analytics && /^(_ga($|_)|_gid$|_gat($|_))/.test(name)) ||
-      (!choice.marketing && /^_fb[pc]$/.test(name)) ||
+      (!choice.marketing && /^(?:_fb[pc]|__gads|__gpi|__eoi)$/.test(name)) ||
       name === "CookieConsent"
     ) {
       const remove = `${name}=; Path=/; Max-Age=0`;
@@ -32,7 +39,16 @@ function clearCookies(choice: Choice) {
   }
 }
 
-export default function ConsentManager({ lang }: { lang: "en" | "es" }) {
+export const AdConsent = createContext(false);
+
+export default function ConsentManager({
+  lang,
+  children,
+}: {
+  lang: "en" | "es";
+  children: ReactNode;
+}) {
+  const [adsAllowed, setAdsAllowed] = useState(false);
   const es = lang === "es";
   const [ready, setReady] = useState(false);
   const dialog = useRef<HTMLDialogElement>(null);
@@ -55,7 +71,11 @@ export default function ConsentManager({ lang }: { lang: "en" | "es" }) {
           cache: "no-store",
           signal: controller.signal,
         });
-        if (response.ok) policy = (await response.json()).policy;
+        if (response.ok) {
+          const data = await response.json();
+          policy = data.policy;
+          if (!controller.signal.aborted) setAdsAllowed(data.ads === true);
+        }
       } catch {
         // Request failure is not a successful unknown-country response.
       }
@@ -114,8 +134,8 @@ export default function ConsentManager({ lang }: { lang: "en" | "es" }) {
 
   const title = es ? "Preferencias de cookies" : "Cookie preferences";
   const message = es
-    ? "Usamos Google Analytics para medir visitas y Meta Pixel para publicidad."
-    : "We use Google Analytics to measure visits and Meta Pixel for advertising.";
+    ? "Medimos las visitas con Google Analytics. Usamos Meta Pixel y Google AdSense para publicidad."
+    : "We measure visits with Google Analytics. We use Meta Pixel and Google AdSense for advertising.";
   const privacy = (
     <a className="underline" href="/privacy">
       {es ? "Privacidad" : "Privacy policy"}
@@ -124,6 +144,11 @@ export default function ConsentManager({ lang }: { lang: "en" | "es" }) {
   const button = "cursor-pointer rounded-full border px-3 py-2 hover:underline";
   return (
     <>
+      <AdConsent.Provider
+        value={ready && adsAllowed && !gpc && choice.marketing}
+      >
+        {children}
+      </AdConsent.Provider>
       {choice.analytics && GA_MEASUREMENT_ID && ENV_NAME !== "local" && (
         <>
           <Script
@@ -215,7 +240,7 @@ export default function ConsentManager({ lang }: { lang: "en" | "es" }) {
               setDraft({ ...draft, marketing: e.target.checked })
             }
           />{" "}
-          Meta Pixel
+          Meta Pixel + Google AdSense
         </label>
         <div className="mt-3 flex flex-wrap gap-2">
           <button className={button} onClick={() => dialog.current?.close()}>
