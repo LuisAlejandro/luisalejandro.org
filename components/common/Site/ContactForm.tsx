@@ -432,7 +432,7 @@ export function ContactForm() {
               <span>
                 {status === "sending" ? "Sending…" : "Send the brief"}
               </span>
-              <Arrow kind="internal" className="site-btn__arrow" />
+              <Arrow />
             </button>
             <p className="site-note">Reply within 3 business days</p>
           </div>

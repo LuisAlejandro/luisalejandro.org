@@ -142,14 +142,14 @@ export function ProjectShots({
               onClick={() => go(-1)}
               aria-label="Previous screenshot"
             >
-              <Arrow kind="internal" size="sm" className="site-pentry__prev" />
+              <Arrow direction="left" />
             </button>
             <button
               type="button"
               onClick={() => go(1)}
               aria-label="Next screenshot"
             >
-              <Arrow kind="internal" size="sm" />
+              <Arrow direction="right" />
             </button>
           </span>
         </div>

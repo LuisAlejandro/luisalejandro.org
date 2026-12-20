@@ -26,8 +26,7 @@ export function TopicCards({ topics }: { topics: BlogTopic[] }) {
             href={`/blog/category/${topic.slug}`}
             className="site-note site-link site-topic__link"
           >
-            {topic.count} {topic.count === 1 ? "entry" : "entries"}{" "}
-            <Arrow size="sm" />
+            {topic.count} {topic.count === 1 ? "entry" : "entries"} <Arrow />
           </Link>
         </li>
       ))}

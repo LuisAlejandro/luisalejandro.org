@@ -6,7 +6,7 @@ import Link from "next/link";
 import type { PixelEvent } from "@constants/siteNavigation";
 import { trackPixelEvent } from "@lib/pixel";
 
-import { Arrow, type ArrowSize } from "./Arrow";
+import { Arrow } from "./Arrow";
 
 type SiteLinkProps = {
   href: string;
@@ -16,9 +16,7 @@ type SiteLinkProps = {
   className?: string;
   /** Runs after the click (closing the mobile menu, for example). */
   onNavigate?: () => void;
-  /** Append the arrow for this destination (↗ for external links). */
   arrow?: boolean;
-  arrowSize?: ArrowSize;
   children: ReactNode;
 };
 
@@ -35,19 +33,12 @@ export function SiteLink({
   className,
   onNavigate,
   arrow = false,
-  arrowSize = "md",
   children,
 }: SiteLinkProps) {
   const content = (
     <>
       {children}
-      {arrow && (
-        <Arrow
-          kind={external ? "external" : undefined}
-          href={href}
-          size={arrowSize}
-        />
-      )}
+      {arrow && <Arrow />}
     </>
   );
 

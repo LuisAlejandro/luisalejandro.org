@@ -312,11 +312,7 @@ export default function ContactPage() {
                   <span className="site-contact-channel__body">
                     {channel.body}
                   </span>
-                  <Arrow
-                    href={channel.href}
-                    size="lg"
-                    className="site-contact-channel__arrow"
-                  />
+                  <Arrow size="lg" className="site-contact-channel__arrow" />
                 </a>
               </li>
             );

@@ -10,7 +10,7 @@ import {
 
 /**
  * 03 — one 12-column row per service. The row carries no card: hovering floods
- * it with ink and swings the arrow round.
+ * it with ink and nudges the arrow.
  */
 export function ServicesSection() {
   return (
@@ -20,7 +20,7 @@ export function ServicesSection() {
         label={sectionTitles.services}
         note={
           <Link href="/portfolio" className="site-link">
-            {sectionNotes.services} <Arrow size="sm" />
+            {sectionNotes.services} <Arrow />
           </Link>
         }
         id="services"
@@ -44,11 +44,7 @@ export function ServicesSection() {
                 ))}
               </ul>
 
-              <Arrow
-                href="/portfolio"
-                size="lg"
-                className="site-service__arrow"
-              />
+              <Arrow size="lg" className="site-service__arrow" />
             </Link>
           </li>
         ))}

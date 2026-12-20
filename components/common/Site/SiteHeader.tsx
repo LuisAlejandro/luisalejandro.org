@@ -49,7 +49,7 @@ export function SiteHeader() {
               <span className="site-nav__label" data-label={item.label}>
                 {item.label}
               </span>
-              {item.external && <Arrow kind="external" size="sm" />}
+              {item.external && <Arrow />}
             </SiteLink>
           ))}
         </nav>

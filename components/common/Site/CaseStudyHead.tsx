@@ -85,7 +85,7 @@ export function CaseStudyHead({
                     target="_blank"
                     rel="noopener noreferrer"
                   >
-                    {link.text} <Arrow kind="external" />
+                    {link.text} <Arrow />
                     <span className="sr-only"> (opens in a new tab)</span>
                   </a>
                 ))}

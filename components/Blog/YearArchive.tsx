@@ -62,7 +62,7 @@ export function YearArchive({ rows }: { rows: BlogRow[] }) {
                     )}
                     <span>{row.minutes} min</span>
                   </span>
-                  <Arrow className="site-entry__arrow" />
+                  <Arrow size="lg" className="site-entry__arrow" />
                   {row.cover && (
                     <span className="site-entry__thumb" aria-hidden="true">
                       <img

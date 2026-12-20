@@ -4113,13 +4113,6 @@ body:has(.site-shell) {
       height: 2.75rem;
     }
   }
-  .site-pentry__prev {
-    scale: -1 1;
-  }
-  /* Carousel arrows nudge along their direction instead of the → lift. */
-  .site-pentry__nav button:is(:hover, :focus-visible) .site-arrow[data-kind] {
-    transform: translate(3px);
-  }
   @media (prefers-reduced-motion: reduce) {
     .site-pentry__track canvas,
     .site-pentry__ticks span {
@@ -4135,38 +4128,29 @@ body:has(.site-shell) {
   }
 }
 
-/* Arrows (the rules approved in .mash/qa/arrows.md). Every interface arrow is
-   an <Arrow>: glyph by destination (R1), three sizes (R2), the colour of its
-   link (R3), and one motion per glyph when its link or row is hovered or
-   focused (R4). Prose arrows are plain text and never move. */
+/* Footer-sized by default; full-width rows use the Contact size. */
 .site-shell {
   .site-arrow {
+    @apply font-site;
     display: inline-block;
     color: inherit;
+    font-size: var(--text-step-0);
+    font-weight: 400;
     line-height: 1;
     transition: transform 0.4s var(--ease-site-out);
   }
   .site-arrow[data-size="lg"] {
     font-size: var(--text-step-2);
   }
-  .site-arrow[data-size="sm"] {
-    font-family: var(--font-site-mono);
-    font-size: var(--text-step-n1);
-  }
-
-  :is(a, button, summary, .site-wcard):is(:hover, :focus-visible)
-    .site-arrow[data-kind="internal"] {
-    transform: translate(3px) rotate(-45deg);
-  }
-  :is(a, button, summary, .site-wcard):is(:hover, :focus-visible)
-    .site-arrow[data-kind="external"] {
+  :is(a, button, summary, .site-wcard):is(:hover, :focus-visible) .site-arrow {
     transform: translate(2px, -2px);
   }
-  :is(a, button, summary, .site-wcard):is(:hover, :focus-visible)
-    .site-arrow[data-kind="down"] {
-    transform: translateY(3px);
+  button:is(:hover, :focus-visible) .site-arrow[data-direction="left"] {
+    transform: translateX(-2px);
   }
-
+  button:is(:hover, :focus-visible) .site-arrow[data-direction="right"] {
+    transform: translateX(2px);
+  }
   /* R3: small mono links are muted and turn ink with their arrow. */
   a.site-note:is(:hover, :focus-visible),
   .site-note a:is(:hover, :focus-visible),

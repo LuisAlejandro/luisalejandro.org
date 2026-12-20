@@ -76,9 +76,7 @@ export function MobileMenu({ open, onClose }: MobileMenuProps) {
                 >
                   <span className="site-note">{item.num}</span>
                   <span>{item.label}</span>
-                  {item.external && (
-                    <Arrow kind="external" size="sm" className="ml-auto" />
-                  )}
+                  {item.external && <Arrow className="ml-auto" />}
                 </SiteLink>
               </li>
             ))}
@@ -104,7 +102,7 @@ export function MobileMenu({ open, onClose }: MobileMenuProps) {
                 className="site-note site-link"
               >
                 {social.label}
-                {social.external && <Arrow kind="external" size="sm" />}
+                {social.external && <Arrow />}
               </a>
             ))}
           </div>

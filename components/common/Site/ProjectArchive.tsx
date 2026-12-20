@@ -86,7 +86,7 @@ export async function ProjectArchive({
                               {source.url.includes("web.archive.org")
                                 ? "Archived"
                                 : "External"}{" "}
-                              <Arrow kind="external" size="sm" />
+                              <Arrow />
                               <span className="sr-only">
                                 {" "}
                                 (opens in a new tab)

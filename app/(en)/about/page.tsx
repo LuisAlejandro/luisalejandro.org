@@ -400,7 +400,7 @@ export default function AboutPage() {
                     href={entry.link.href}
                     className="site-note site-link site-about-log__link"
                   >
-                    {entry.link.label} <Arrow size="sm" />
+                    {entry.link.label} <Arrow />
                   </Link>
                 )}
               </div>
@@ -486,7 +486,7 @@ export default function AboutPage() {
           label="Off the clock"
           note={
             <Link href="/blog" className="site-link">
-              All posts <Arrow size="sm" />
+              All posts <Arrow />
             </Link>
           }
         />
@@ -500,7 +500,7 @@ export default function AboutPage() {
                 <h3 className="site-h3 site-about-off__title">{item.title}</h3>
                 <p className="site-about-off__body">{item.body}</p>
                 <span className="site-note site-about-off__more">
-                  Read on the blog (ES) <Arrow size="sm" />
+                  Read on the blog (ES) <Arrow />
                 </span>
               </Link>
             </li>

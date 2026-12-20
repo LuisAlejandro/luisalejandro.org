@@ -365,7 +365,7 @@ export function CommandPalette() {
                               {item.external && (
                                 <>
                                   {" "}
-                                  <Arrow kind="external" size="sm" />
+                                  <Arrow />
                                 </>
                               )}
                             </span>

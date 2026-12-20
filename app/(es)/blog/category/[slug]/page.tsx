@@ -99,7 +99,7 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
         >
           <p className="site-detail-head__more">
             <Link href="/blog" className="site-note site-link">
-              All {archive.specs.entries} posts <Arrow size="sm" />
+              All {archive.specs.entries} posts <Arrow />
             </Link>
           </p>
         </DetailHead>

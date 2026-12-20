@@ -5,7 +5,19 @@ import Link from "next/link";
 import type { PixelEvent } from "@constants/siteNavigation";
 import { trackPixelEvent } from "@lib/pixel";
 
-import { Arrow, arrowKind } from "./Arrow";
+import { Arrow } from "./Arrow";
+
+function destinationKind(href: string) {
+  // A file is downloaded rather than read: documents and the feeds.
+  if (
+    href.startsWith("#") ||
+    href.startsWith("/files/") ||
+    /\.(xml|json|pdf)$/.test(href)
+  )
+    return "anchor-or-file";
+  if (/^(https?:|mailto:)/.test(href)) return "external";
+  return "internal";
+}
 
 type SiteButtonProps = {
   href: string;
@@ -33,11 +45,9 @@ export function SiteButton({
   arrow = false,
   className = "",
 }: SiteButtonProps) {
-  const kind = arrowKind(href);
+  const kind = destinationKind(href);
   const mail = href.startsWith("mailto:");
-  // R5: a solid button always points; a ghost one only when it leaves the
-  // page (↗) or goes down it (↓), so the solid button beside it stays the one
-  // that points.
+  // Internal ghost buttons stay unadorned beside the primary action.
   const showArrow = arrow && (variant !== "ghost" || kind !== "internal");
 
   const classes = [
@@ -54,7 +64,7 @@ export function SiteButton({
   const content = (
     <>
       <span>{children}</span>
-      {showArrow && <Arrow kind={kind} className="site-btn__arrow" />}
+      {showArrow && <Arrow />}
     </>
   );
 

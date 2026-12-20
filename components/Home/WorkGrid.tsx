@@ -40,7 +40,7 @@ function WorkCell({
       <div className="site-wcard__head">
         <Title className="site-wcard__title">{title}</Title>
         <span className="site-note site-wcard__more">
-          Case study <Arrow size="sm" />
+          Case study <Arrow />
         </span>
       </div>
     </>

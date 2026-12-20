@@ -33,7 +33,7 @@ export function BlogSection({ posts = [] }: BlogSectionProps) {
         label={sectionTitles.blog}
         note={
           <Link href="/blog" className="site-link">
-            All posts <Arrow size="sm" />
+            All posts <Arrow />
           </Link>
         }
         id="from-the-blog"
