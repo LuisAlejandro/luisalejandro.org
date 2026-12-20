@@ -4,6 +4,7 @@ import { config } from "@constants/constants";
 
 import { type PreviewImage, SOCIAL_CARD, pageMeta } from "@lib/metadata";
 import { CaseStudyGlance } from "@components/common/Site/CaseStudyGlance";
+import { TurnstileFigure } from "./TurnstileFigure";
 import { CaseStudyHead } from "@components/common/Site/CaseStudyHead";
 import { CaseStudySection } from "@components/common/Site/CaseStudySection";
 import { CaseStudyStats } from "@components/common/Site/CaseStudyStats";
@@ -139,6 +140,7 @@ export default function WholmasterPage() {
       </CaseStudySection>
 
       <CaseStudySection index="03" label="Product">
+        <TurnstileFigure />
         <p>
           Wholmaster is one desktop application made of cooperating processes:
           an <b>Electron</b> shell that boots a <b>Go REST API</b>, a{" "}

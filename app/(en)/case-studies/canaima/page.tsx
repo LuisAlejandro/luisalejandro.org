@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 
 import { config } from "@constants/constants";
 
-import CanaimaWhy from "@assets/images/canaima-why.svg";
+import { SemillaFigure } from "./SemillaFigure";
 
 import {
   CaseStudyGallery,
@@ -101,9 +101,7 @@ export default function CanaimaPage() {
       />
 
       <CaseStudySection index="01" label="Problem">
-        <div className="site-case-figure">
-          <CanaimaWhy aria-hidden="true" />
-        </div>
+        <SemillaFigure />
         <p>
           The venezuelan government was looking for a way to migrate their
           infrastructure to a free and open-source operating system. They needed

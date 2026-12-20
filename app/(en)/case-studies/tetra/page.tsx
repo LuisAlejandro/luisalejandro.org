@@ -4,6 +4,7 @@ import { config } from "@constants/constants";
 
 import { type PreviewImage, SOCIAL_CARD, pageMeta } from "@lib/metadata";
 import { CaseStudyGlance } from "@components/common/Site/CaseStudyGlance";
+import { WorkshopFigure } from "./WorkshopFigure";
 import { CaseStudyHead } from "@components/common/Site/CaseStudyHead";
 import { CaseStudySection } from "@components/common/Site/CaseStudySection";
 import { CaseStudyStats } from "@components/common/Site/CaseStudyStats";
@@ -135,6 +136,7 @@ export default function TetraPage() {
       </CaseStudySection>
 
       <CaseStudySection index="03" label="Product">
+        <WorkshopFigure />
         <p>
           Tetra is two cooperating hosts. The Linux one runs{" "}
           <b>product intelligence and editorial</b>: a monthly market scan, a

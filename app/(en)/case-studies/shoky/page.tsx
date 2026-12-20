@@ -4,6 +4,7 @@ import { config } from "@constants/constants";
 
 import { type PreviewImage, SOCIAL_CARD, pageMeta } from "@lib/metadata";
 import { CaseStudyGlance } from "@components/common/Site/CaseStudyGlance";
+import { ScaffoldFigure } from "./ScaffoldFigure";
 import { CaseStudyHead } from "@components/common/Site/CaseStudyHead";
 import { CaseStudySection } from "@components/common/Site/CaseStudySection";
 import { CaseStudyStats } from "@components/common/Site/CaseStudyStats";
@@ -143,6 +144,7 @@ export default function ShokyPage() {
       </CaseStudySection>
 
       <CaseStudySection index="03" label="Product">
+        <ScaffoldFigure />
         <p>
           Shoky is one repository you fork per project. Two files describe the
           project: <b>repos.list</b> holds the sibling repositories, and{" "}

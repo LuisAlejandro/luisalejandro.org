@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 
 import { config } from "@constants/constants";
 
-import DockershelfWhy from "@assets/images/dockershelf-why.svg";
+import { DockershelfFigure } from "./DockershelfFigure";
 
 import {
   CaseStudyBars,
@@ -85,9 +85,7 @@ export default function DockershelfPage() {
       />
 
       <CaseStudySection index="01" label="Problem">
-        <div className="site-case-figure">
-          <DockershelfWhy aria-hidden="true" />
-        </div>
+        <DockershelfFigure />
         <p>
           As <b>software engineer</b>, I was always looking for a way to{" "}
           <b>be more efficient</b> with my time. One of the challenges that I

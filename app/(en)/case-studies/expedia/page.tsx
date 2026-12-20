@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 
 import { config } from "@constants/constants";
 
-import ExpediaWhy from "@assets/images/expedia-why.svg";
+import { BookingFigure } from "./BookingFigure";
 
 import {
   CaseStudyHero,
@@ -81,9 +81,7 @@ export default function ExpediaPage() {
       />
 
       <CaseStudySection index="01" label="Problem">
-        <div className="site-case-figure">
-          <ExpediaWhy aria-hidden="true" />
-        </div>
+        <BookingFigure />
         <p>
           Wheel the World needed to increase their sales significantly if they
           wanted to keep growing. They had a great product, but they needed to

@@ -4,6 +4,7 @@ import { config } from "@constants/constants";
 
 import { type PreviewImage, SOCIAL_CARD, pageMeta } from "@lib/metadata";
 import { CaseStudyGlance } from "@components/common/Site/CaseStudyGlance";
+import { PressFigure } from "./PressFigure";
 import { CaseStudyHead } from "@components/common/Site/CaseStudyHead";
 import { CaseStudySection } from "@components/common/Site/CaseStudySection";
 import { CaseStudyStats } from "@components/common/Site/CaseStudyStats";
@@ -129,6 +130,7 @@ export default function BlogSystemPage() {
       </CaseStudySection>
 
       <CaseStudySection index="03" label="Product">
+        <PressFigure />
         <p>
           Everything starts as a markdown file with YAML frontmatter: a premise,
           a post type, a target audience, keywords, links and any media I want

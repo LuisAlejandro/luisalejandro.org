@@ -4,6 +4,7 @@ import { config } from "@constants/constants";
 
 import { type PreviewImage, SOCIAL_CARD, pageMeta } from "@lib/metadata";
 import { CaseStudyGlance } from "@components/common/Site/CaseStudyGlance";
+import { WorkspaceFigure } from "./WorkspaceFigure";
 import { CaseStudyHead } from "@components/common/Site/CaseStudyHead";
 import { CaseStudySection } from "@components/common/Site/CaseStudySection";
 import { CaseStudyStats } from "@components/common/Site/CaseStudyStats";
@@ -136,6 +137,7 @@ export default function MashPage() {
       </CaseStudySection>
 
       <CaseStudySection index="03" label="Product">
+        <WorkspaceFigure />
         <p>
           Mash works by wrapping a set of excellent terminal programs instead of
           reimplementing them. The macOS app is a customized <b>Ghostty</b>{" "}

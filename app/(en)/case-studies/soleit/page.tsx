@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 
 import { config } from "@constants/constants";
+import { PressureFigure } from "./PressureFigure";
 
 import {
   CaseStudyGallery,
@@ -167,29 +168,7 @@ export default function SoleitPage() {
           the pressure grid. The Ionic React interface could then request a
           capture without having to understand the SDK.
         </p>
-        <figure className="site-case-figure">
-          <figcaption className="site-note">
-            Capture path on the clinic computer
-          </figcaption>
-          <ol className="mt-4 text-center">
-            {[
-              "Electron · Ionic React interface",
-              "Socket.IO frames and recordings · HTTP controls",
-              "Python service · Flask and Python.NET",
-              "Manufacturer’s .NET SDK · USB",
-              "Tekscan plantar pressure platform",
-            ].map((layer, index) => (
-              <li key={layer}>
-                {index > 0 && (
-                  <span className="block" aria-hidden="true">
-                    ↕
-                  </span>
-                )}
-                <span className="block border border-rule p-3">{layer}</span>
-              </li>
-            ))}
-          </ol>
-        </figure>
+        <PressureFigure />
         <p>
           The distinction between a frame and a recording mattered. During a
           walking test, the interface needed a stream of frames to show pressure

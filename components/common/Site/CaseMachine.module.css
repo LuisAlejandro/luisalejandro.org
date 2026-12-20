@@ -1,0 +1,86 @@
+.frame {
+  container-type: inline-size;
+}
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 1rem;
+}
+.art {
+  display: block;
+  width: 100%;
+  font-family: var(--font-geist-mono), monospace;
+}
+.labels {
+  font-size: 14px;
+}
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 1rem;
+}
+.controls button {
+  min-height: 2.75rem;
+}
+/* Keep the controls still when a longer status replaces a short one. */
+@container (max-width: 32rem) {
+  .header {
+    flex-direction: column;
+  }
+  .controls {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .controls button {
+    justify-content: center;
+    padding-inline: 0.25rem;
+    white-space: normal;
+  }
+  .controls button:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+  .labels {
+    font-size: 20px;
+  }
+}
+@container (min-width: 26rem) and (max-width: 40rem) {
+  .controls:has(> button:nth-child(6)) {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    justify-items: stretch;
+  }
+  .controls button {
+    justify-content: center;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .controls button {
+    transition: none;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .move {
+    transition: transform 650ms cubic-bezier(0.45, 0, 0.2, 1);
+  }
+  .drawer {
+    transition: transform 350ms ease-out;
+  }
+  .scan {
+    animation: inspect 1.55s both;
+  }
+}
+@keyframes inspect {
+  0%,
+  40%,
+  100% {
+    opacity: 0;
+  }
+  50%,
+  90% {
+    opacity: 1;
+  }
+}

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 
 import { config } from "@constants/constants";
 
-import WheelTheWorldWhy from "@assets/images/wheeltheworld-why.svg";
+import { PipelineFigure } from "./PipelineFigure";
 
 import {
   CaseStudyBars,
@@ -81,9 +81,7 @@ export default function WheelTheWorldPage() {
       />
 
       <CaseStudySection index="01" label="Problem">
-        <div className="site-case-figure">
-          <WheelTheWorldWhy aria-hidden="true" />
-        </div>
+        <PipelineFigure />
         <p>
           On 2022, I joined Wheel The World as a software engineer as part of a
           reestructuring of the company. They needed to scale up the team to

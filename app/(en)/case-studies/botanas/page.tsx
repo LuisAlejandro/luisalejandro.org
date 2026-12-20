@@ -4,6 +4,7 @@ import { config } from "@constants/constants";
 
 import { type PreviewImage, SOCIAL_CARD, pageMeta } from "@lib/metadata";
 import { CaseStudyGlance } from "@components/common/Site/CaseStudyGlance";
+import { StrategyFigure } from "./StrategyFigure";
 import { CaseStudyHead } from "@components/common/Site/CaseStudyHead";
 import { CaseStudySection } from "@components/common/Site/CaseStudySection";
 import { CaseStudyStats } from "@components/common/Site/CaseStudyStats";
@@ -131,6 +132,7 @@ export default function BotanasPage() {
       </CaseStudySection>
 
       <CaseStudySection index="03" label="Product">
+        <StrategyFigure />
         <p>
           The loop is a set of scripts over Freqtrade, wrapped in a small Python
           package with its own CLI. Training runs five passes per strategy. In
