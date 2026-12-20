@@ -84,8 +84,10 @@ const wrapAngle = (a: number) => Math.atan2(Math.sin(a), Math.cos(a));
 const VERTEX = `#version 300 es
 precision highp float;
 
-in vec2 aCorner;
-in vec2 aUv;
+const vec2 corners[6] = vec2[6](
+  vec2(0, 0), vec2(1, 0), vec2(1, 1),
+  vec2(0, 0), vec2(1, 1), vec2(0, 1)
+);
 in float aRadius;
 in float aTheta;
 in float aSpeed;
@@ -114,6 +116,8 @@ out float vAlpha;
 float hash(float x) { return fract(sin(x) * 43758.5453); }
 
 void main() {
+  vec2 aUv = corners[gl_VertexID % 6];
+  vec2 aCorner = aUv - 0.5;
   int ring = int(aRing);
 
   // Strongest live ripple at this radius: eased front, bell profile, life fade.
@@ -268,7 +272,7 @@ function buildAtlas(chars: string[], family: string) {
   return { canvas, rows, dot: chars.length };
 }
 
-/** One instance per slot: letters inside the band, dots everywhere else. */
+/** One glyph per slot: letters inside the band, dots everywhere else. */
 function buildSlots(
   rings: Ring[],
   glyphOf: (ch: string) => number,
@@ -422,26 +426,9 @@ export function HeroVortex() {
 
     const vao = gl.createVertexArray();
     gl.bindVertexArray(vao);
-    const quad = (name: string, data: Float32Array) => {
-      const loc = gl.getAttribLocation(program, name);
-      if (loc < 0) return;
-      gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
-      gl.bufferData(gl.ARRAY_BUFFER, data, gl.STATIC_DRAW);
-      gl.enableVertexAttribArray(loc);
-      gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
-      gl.vertexAttribDivisor(loc, 0);
-    };
-    quad(
-      "aCorner",
-      new Float32Array([
-        -0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, -0.5, 0.5, 0.5, -0.5, 0.5,
-      ])
-    );
-    quad("aUv", new Float32Array([0, 0, 1, 0, 1, 1, 0, 0, 1, 1, 0, 1]));
-
     let rings: Ring[] = [];
     let slotTotal = 0;
-    let instanceBuffers: WebGLBuffer[] = [];
+    let vertexBuffers: WebGLBuffer[] = [];
 
     /** Enough rings to cover every corner, rebuilt when the viewport moves. */
     const buildGeometry = () => {
@@ -449,26 +436,31 @@ export function HeroVortex() {
       const slots = buildSlots(rings, (ch) => indexOf.get(ch) ?? 0, atlas.dot);
       slotTotal = slots.total;
 
-      for (const buffer of instanceBuffers) gl.deleteBuffer(buffer);
-      instanceBuffers = [];
-      const instance = (name: string, data: Float32Array) => {
+      for (const buffer of vertexBuffers) gl.deleteBuffer(buffer);
+      vertexBuffers = [];
+      const attribute = (name: string, data: Float32Array) => {
         const loc = gl.getAttribLocation(program, name);
         if (loc < 0) return;
         const buffer = gl.createBuffer();
         if (!buffer) return;
-        instanceBuffers.push(buffer);
+        vertexBuffers.push(buffer);
         gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
-        gl.bufferData(gl.ARRAY_BUFFER, data, gl.STATIC_DRAW);
+        // Batch tiny quads as one mesh. Expanding once avoids per-instance
+        // overhead on software renderers without changing the glyphs.
+        const vertices = new Float32Array(data.length * 6);
+        for (let i = 0; i < data.length; i += 1) {
+          vertices.fill(data[i], i * 6, i * 6 + 6);
+        }
+        gl.bufferData(gl.ARRAY_BUFFER, vertices, gl.STATIC_DRAW);
         gl.enableVertexAttribArray(loc);
         gl.vertexAttribPointer(loc, 1, gl.FLOAT, false, 0, 0);
-        gl.vertexAttribDivisor(loc, 1);
       };
-      instance("aRadius", slots.radius);
-      instance("aTheta", slots.theta);
-      instance("aSpeed", slots.speed);
-      instance("aSize", slots.size);
-      instance("aGlyph", slots.glyph);
-      instance("aRing", slots.ring);
+      attribute("aRadius", slots.radius);
+      attribute("aTheta", slots.theta);
+      attribute("aSpeed", slots.speed);
+      attribute("aSize", slots.size);
+      attribute("aGlyph", slots.glyph);
+      attribute("aRing", slots.ring);
 
       const arrive = new Float32Array(MAX_RINGS);
       rings.forEach((ring, i) => {
@@ -622,7 +614,7 @@ export function HeroVortex() {
       gl.bindVertexArray(vao);
       gl.activeTexture(gl.TEXTURE0);
       gl.bindTexture(gl.TEXTURE_2D, texture);
-      gl.drawArraysInstanced(gl.TRIANGLES, 0, 6, slotTotal);
+      gl.drawArrays(gl.TRIANGLES, 0, slotTotal * 6);
     };
 
     const step = (now: number) => {

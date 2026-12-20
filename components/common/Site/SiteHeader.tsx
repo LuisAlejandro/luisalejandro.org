@@ -24,16 +24,13 @@ export function SiteHeader() {
       <header className="site-header site-wrap">
         <SkipToContentLink />
 
-        <Link
-          href="/"
-          className="site-brand"
-          aria-label="Luis Alejandro — home"
-        >
+        <Link href="/" className="site-brand">
           <SiteMark replayOnHover />
           <span className="site-note text-ink">Luis Alejandro</span>
           <span className="site-note site-brand__role">
             / fullstack AI engineer
           </span>
+          <span className="sr-only"> — home</span>
         </Link>
 
         <nav aria-label="Main Navigation" className="site-nav">
