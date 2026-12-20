@@ -29,6 +29,17 @@ assert.ok(
   )
 );
 
+for (const suffix of ["", ".md"]) {
+  const source = "/blog/category/ciberseguridad-y-desarrollo-de-ia" + suffix;
+  const destination =
+    "/blog/category/ciberseguridad-e-inteligencia-artificial" + suffix;
+  assert.deepEqual(
+    legacyBlogRedirects.find((rule) => rule.source === source),
+    { source, destination, permanent: true }
+  );
+  assert.ok(!legacyBlogRedirects.some((rule) => rule.source === destination));
+}
+
 const topicTwin = legacyBlogRedirects.find(
   ({ source }) =>
     source ===
