@@ -8,7 +8,6 @@ import assert from "node:assert/strict";
 import { legacyBlogRedirects } from "./blogRedirects";
 
 const retiredUrls = [
-  "/blog/posts/la-falacia-de-la-seguridad-humano-en-el-bucle-cuando-el-humano-es-el-eslabon-mas-debil",
   "/blog/category/arquitectura-de-inteligencia-artificial",
   "/blog/category/arquitectura-de-software-ia-d08534d0-90e4-11f1-a0fd-53332a76a106",
 ];
@@ -20,6 +19,26 @@ for (const source of retiredUrls) {
   assert.match(redirect.destination, /^\/blog(?:\/|$)/);
   assert.equal(redirect.permanent, true);
 }
+
+// The restored article must resolve through its own page, not the blog index.
+assert.ok(
+  !legacyBlogRedirects.some(
+    ({ source }) =>
+      source ===
+      "/blog/posts/la-falacia-de-la-seguridad-humano-en-el-bucle-cuando-el-humano-es-el-eslabon-mas-debil"
+  )
+);
+
+const topicTwin = legacyBlogRedirects.find(
+  ({ source }) =>
+    source ===
+    "/blog/category/arquitectura-de-software-ia-d08534d0-90e4-11f1-a0fd-53332a76a106.md"
+);
+assert.equal(
+  topicTwin?.destination,
+  "/blog/category/arquitectura-de-software-ia.md"
+);
+assert.equal(topicTwin.permanent, true);
 
 assert.equal(
   new Set(legacyBlogRedirects.map((entry) => entry.source)).size,
