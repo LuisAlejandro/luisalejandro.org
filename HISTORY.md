@@ -1,6 +1,18 @@
 # Changelog
 
 
+## 4.0.13 (2026-12-20)
+
+### Changed
+
+* Unify arrows across site links and controls. [Luis Alejandro Martínez Faneyth]
+
+
+### Fixed
+
+* Redirect the renamed cybersecurity blog category. [Luis Alejandro Martínez Faneyth]
+
+
 ## 4.0.12 (2026-12-20)
 
 ### Fixed
