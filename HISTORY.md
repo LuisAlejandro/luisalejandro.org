@@ -1,6 +1,18 @@
 # Changelog
 
 
+## 4.1.0 (2026-12-20)
+
+### Added
+
+* Show consent-aware ads on the blog. [Luis Alejandro Martínez Faneyth]
+
+
+### Changed
+
+* Batch homepage glyph rendering and simplify branding. [Luis Alejandro Martínez Faneyth]
+
+
 ## 4.0.14 (2026-12-20)
 
 ### Added
