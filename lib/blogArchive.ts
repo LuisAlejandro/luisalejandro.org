@@ -1,5 +1,6 @@
 import { format, parseISO } from "date-fns";
 
+import { topicDescriptions, topicTitle } from "@lib/blogTopics";
 import { plainTeaser, stripHtmlToPlainText } from "@lib/plainText";
 
 /**
@@ -51,7 +52,7 @@ export type BlogRow = {
 export type BlogTopic = BlogCategory & {
   count: number;
   latest: BlogRow;
-  /** The category's own description when set in Cosmic, else its newest post. */
+  /** Editorial introduction, CMS description or newest post. */
   description: string;
 };
 
@@ -108,7 +109,10 @@ export function buildArchive(
           const named = known.get(c.slug as string) ?? c;
           return {
             slug: c.slug as string,
-            title: named.title || (c.slug as string),
+            title: topicTitle(
+              c.slug as string,
+              named.title || (c.slug as string)
+            ),
           };
         });
       const words = countWords(post.metadata?.content);
@@ -144,7 +148,9 @@ export function buildArchive(
         ...category,
         count: 1,
         latest: row,
-        description: own || `Latest: ${row.title}`,
+        description:
+          topicDescriptions.get(category.slug) ??
+          (own || `Último artículo: ${row.title}`),
       });
     }
   }

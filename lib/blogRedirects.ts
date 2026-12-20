@@ -22,15 +22,8 @@ export const legacyBlogRedirects: LegacyBlogRedirect[] = [
     permanent: true,
   },
   {
-    source:
-      "/blog/category/arquitectura-de-software-ia-d08534d0-90e4-11f1-a0fd-53332a76a106",
-    destination: "/blog/category/arquitectura-de-software-ia",
-    permanent: true,
-  },
-  {
-    source:
-      "/blog/category/arquitectura-de-software-ia-d08534d0-90e4-11f1-a0fd-53332a76a106.md",
-    destination: "/blog/category/arquitectura-de-software-ia.md",
+    source: "/blog/category/arquitectura-de-inteligencia-artificial.md",
+    destination: "/blog/category.md",
     permanent: true,
   },
 ];

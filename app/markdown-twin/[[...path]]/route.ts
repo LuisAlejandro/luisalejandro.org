@@ -1,3 +1,4 @@
+import { unstable_rethrow } from "next/navigation";
 import { NextResponse } from "next/server";
 
 import { logError } from "@lib/logger";
@@ -19,6 +20,7 @@ export async function GET(_request: Request, context: RouteContext) {
 
     return new NextResponse(body, { headers: twinMarkdownHeaders });
   } catch (error) {
+    unstable_rethrow(error);
     logError("markdown-twin", error);
     return new NextResponse("Error generating markdown twin", { status: 500 });
   }

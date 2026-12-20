@@ -23,7 +23,7 @@ export const coverVariant = (url: string | undefined, width: number) =>
  */
 export function YearArchive({ rows }: { rows: BlogRow[] }) {
   if (rows.length === 0) {
-    return <p className="site-note">No published posts yet.</p>;
+    return <p className="site-note">Todavía no hay artículos publicados.</p>;
   }
 
   return (
@@ -34,7 +34,7 @@ export function YearArchive({ rows }: { rows: BlogRow[] }) {
             <span className="site-year__n site-outline">{group.year}</span>
             <span className="site-note">
               {group.rows.length}{" "}
-              {group.rows.length === 1 ? "entry" : "entries"}
+              {group.rows.length === 1 ? "artículo" : "artículos"}
             </span>
           </h3>
           <ol className="site-entries">

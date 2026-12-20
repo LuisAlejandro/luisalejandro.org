@@ -1,5 +1,5 @@
 import { Metadata } from "next";
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 
 import Link from "next/link";
 
@@ -12,6 +12,7 @@ import { SiteHeader } from "@components/common/Site/SiteHeader";
 import { SiteShell } from "@components/common/Site/SiteShell";
 import { config } from "@constants/constants";
 import { getBlogArchive, shouldAssertArchive } from "@lib/api";
+import { topicRedirect } from "@lib/blogTopics";
 import { logError } from "@lib/logger";
 import { pageMeta } from "@lib/metadata";
 import { truncateAtWord } from "@lib/plainText";
@@ -76,7 +77,11 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
   }
 
   const topic = archive.topics.find((t) => t.slug === slug);
-  if (!topic) notFound();
+  if (!topic) {
+    const destination = topicRedirect(slug, archive.rows);
+    if (destination) permanentRedirect(destination);
+    notFound();
+  }
 
   // A post can carry several topics; it belongs in each of their archives.
   const rows = archive.rows.filter((row) =>
@@ -89,24 +94,28 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
         <DetailHead
           trail={[
             { label: "Blog", href: "/blog" },
-            { label: "Topics", href: "/blog/category" },
+            { label: "Temas", href: "/blog/category" },
             { label: topic.title, lang: "es" },
           ]}
-          index="[Blog / Topic]"
+          index="[Blog / Tema]"
           title={topic.title}
           lang="es"
-          lead={`${topic.count} ${topic.count === 1 ? "entry" : "entries"} in this topic.`}
+          lead={topic.description}
         >
           <p className="site-detail-head__more">
             <Link href="/blog" className="site-note site-link">
-              All {archive.specs.entries} posts <Arrow />
+              Ver los {archive.specs.entries} artículos <Arrow />
             </Link>
           </p>
         </DetailHead>
       </section>
 
       <section className="site-section site-wrap site-blog-tail">
-        <SectionHeader num="01" label="Index" note="newest first" />
+        <SectionHeader
+          num="01"
+          label="Artículos"
+          note="más recientes primero"
+        />
         <YearArchive rows={rows} />
       </section>
     </SiteShell>

@@ -138,15 +138,15 @@ export async function buildBlogCategoryIndexTwin(): Promise<string> {
   const lines = archive.topics.map((topic) => {
     const url = `${canonicalHostnameUrl}/blog/category/${topic.slug}`;
     return `- [${topic.title}](${url}) — ${topic.count} ${
-      topic.count === 1 ? "entry" : "entries"
-    }`;
+      topic.count === 1 ? "artículo" : "artículos"
+    }. ${topic.description}`;
   });
   const body =
     lines.length > 0
-      ? `## Categories\n\n${lines.join("\n")}`
-      : "_No categories available._";
+      ? `## Temas\n\n${lines.join("\n")}`
+      : "_No hay temas disponibles._";
   return formatTwin(
-    "Blog Categories",
+    "Temas del blog",
     `${canonicalHostnameUrl}/blog/category`,
     body
   );

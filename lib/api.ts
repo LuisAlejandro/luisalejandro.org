@@ -1,6 +1,7 @@
 import { createBucketClient } from "@cosmicjs/sdk";
 import { unstable_cache } from "next/cache";
 
+import { topicTitle } from "@lib/blogTopics";
 import { ENV_NAME } from "@constants/constants";
 import { logError } from "@lib/logger";
 import { accentInsensitivePattern } from "@lib/searchQuery";
@@ -315,7 +316,13 @@ export async function getPost(slug: string) {
         "created_at",
         "modified_at",
       ]);
-    return object?.objects.length ? object.objects[0] : undefined;
+    const post = object?.objects?.[0];
+    // Keep article metadata and JSON-LD consistent with archive breadcrumbs.
+    for (const category of post?.metadata?.categories ?? []) {
+      if (category?.slug)
+        category.title = topicTitle(category.slug, category.title);
+    }
+    return post;
   } catch (error) {
     // Don't throw if a slug doesn't exist
     if (is404(error)) return undefined;

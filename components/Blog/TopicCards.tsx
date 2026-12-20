@@ -4,9 +4,7 @@ import type { BlogTopic } from "@lib/blogArchive";
 import { Arrow } from "@components/common/Site/Arrow";
 
 /**
- * One card per category with published posts, straight from Cosmic: the title
- * as named there, its own description when it has one (else its newest post),
- * and the live count. Renames and new or emptied categories need no edit here.
+ * One card per populated topic, using the same introduction as the archive.
  */
 export function TopicCards({ topics }: { topics: BlogTopic[] }) {
   return (
@@ -26,7 +24,8 @@ export function TopicCards({ topics }: { topics: BlogTopic[] }) {
             href={`/blog/category/${topic.slug}`}
             className="site-note site-link site-topic__link"
           >
-            {topic.count} {topic.count === 1 ? "entry" : "entries"} <Arrow />
+            {topic.count} {topic.count === 1 ? "artículo" : "artículos"}{" "}
+            <Arrow />
           </Link>
         </li>
       ))}

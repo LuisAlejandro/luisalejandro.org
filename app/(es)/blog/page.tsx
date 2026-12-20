@@ -78,11 +78,11 @@ export default async function BlogPage() {
         </div>
 
         {topics.length > 0 && (
-          <nav className="site-pills" aria-label="Topics">
+          <nav className="site-pills" aria-label="Temas">
             <ul>
               <li>
                 <Link href="/blog" className="site-pill" aria-current="page">
-                  All <span className="site-note">{specs.entries}</span>
+                  Todos <span className="site-note">{specs.entries}</span>
                 </Link>
               </li>
               {topics.map((topic) => (
@@ -105,7 +105,7 @@ export default async function BlogPage() {
         <section className="site-section site-wrap">
           <SectionHeader
             num="00"
-            label="Latest entry"
+            label="Último artículo"
             note={entryNumber(latest.number)}
           />
           <Link
@@ -153,7 +153,7 @@ export default async function BlogPage() {
                 </div>
               </dl>
               <span className="site-feat__cta">
-                Read the entry <Arrow />
+                Leer el artículo <Arrow />
               </span>
             </div>
           </Link>
@@ -163,8 +163,8 @@ export default async function BlogPage() {
       <section className="site-section site-wrap">
         <SectionHeader
           num="01"
-          label="Index"
-          note={`${rest.length} ${rest.length === 1 ? "entry" : "entries"} · newest first`}
+          label="Artículos"
+          note={`${rest.length} ${rest.length === 1 ? "artículo" : "artículos"} · más recientes primero`}
         />
         <YearArchive rows={rest} />
       </section>
@@ -173,8 +173,8 @@ export default async function BlogPage() {
         <section className="site-section site-wrap">
           <SectionHeader
             num="02"
-            label="What I write about"
-            note={`${topics.length} topics · from the archive`}
+            label="Sobre qué escribo"
+            note={`${topics.length} temas del archivo`}
           />
           <TopicCards topics={topics} />
         </section>

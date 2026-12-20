@@ -6,10 +6,17 @@
 import assert from "node:assert/strict";
 
 import { legacyBlogRedirects } from "./blogRedirects";
+import {
+  oldArchitectureSlug,
+  topicDescriptions,
+  topicMoves,
+  topicRedirect,
+  topicTitle,
+} from "./blogTopics";
 
 const retiredUrls = [
   "/blog/category/arquitectura-de-inteligencia-artificial",
-  "/blog/category/arquitectura-de-software-ia-d08534d0-90e4-11f1-a0fd-53332a76a106",
+  "/blog/category/arquitectura-de-inteligencia-artificial.md",
 ];
 
 for (const source of retiredUrls) {
@@ -40,16 +47,52 @@ for (const suffix of ["", ".md"]) {
   assert.ok(!legacyBlogRedirects.some((rule) => rule.source === destination));
 }
 
-const topicTwin = legacyBlogRedirects.find(
-  ({ source }) =>
-    source ===
-    "/blog/category/arquitectura-de-software-ia-d08534d0-90e4-11f1-a0fd-53332a76a106.md"
-);
+assert.equal(topicMoves.size, 16);
+assert.equal(topicDescriptions.size, 10);
 assert.equal(
-  topicTwin?.destination,
-  "/blog/category/arquitectura-de-software-ia.md"
+  topicTitle("digital-marketing", "Digital Marketing"),
+  "Marketing para desarrolladores"
 );
-assert.equal(topicTwin.permanent, true);
+assert.equal(topicTitle("new-topic", "Nuevo"), "Nuevo");
+for (const [source, { target, post }] of topicMoves) {
+  assert.ok(topicDescriptions.has(target));
+  assert.ok(!topicMoves.has(target));
+  const after = [{ slug: post, categories: [{ slug: target }] }];
+  const before = [{ slug: post, categories: [{ slug: source }] }];
+  const html = topicRedirect(source, after);
+  assert.ok(
+    html === "/blog/category/" + target || html === "/blog/posts/" + post
+  );
+  for (const md of [false, true]) {
+    const suffix = md ? ".md" : "";
+    assert.equal(topicRedirect(source, [], md), undefined);
+    assert.equal(topicRedirect(source, before, md), undefined);
+    assert.equal(topicRedirect(source, [...after, ...before], md), undefined);
+    assert.equal(
+      topicRedirect(source, [{ ...after[0], slug: "wrong-post" }], md),
+      undefined
+    );
+    assert.equal(topicRedirect(source, after, md), html + suffix);
+    assert.ok(
+      !legacyBlogRedirects.some(
+        (rule) =>
+          rule.source === html + suffix ||
+          rule.source === "/blog/category/" + source + suffix
+      )
+    );
+    if (source === "arquitectura-de-software-ia") {
+      assert.equal(
+        topicRedirect(oldArchitectureSlug, before, md),
+        "/blog/category/" + source + suffix
+      );
+      assert.equal(
+        topicRedirect(oldArchitectureSlug, after, md),
+        html + suffix
+      );
+    }
+  }
+}
+assert.equal(topicRedirect("unknown", []), undefined);
 
 assert.equal(
   new Set(legacyBlogRedirects.map((entry) => entry.source)).size,

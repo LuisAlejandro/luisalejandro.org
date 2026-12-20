@@ -1,5 +1,7 @@
 import { canonicalHostnameUrl } from "@constants/constants";
-import { getPublishedPostsForCategoryTwin } from "@lib/api";
+import { permanentRedirect } from "next/navigation";
+import { getBlogArchive, getPublishedPostsForCategoryTwin } from "@lib/api";
+import { topicRedirect } from "@lib/blogTopics";
 import { formatTwin } from "@lib/markdown/formatTwin";
 import markdownToHtml from "@lib/markdownToHtml";
 import { stripHtmlToPlainText } from "@lib/plainText";
@@ -20,6 +22,10 @@ async function teaserFromPost(post: {
 export async function buildBlogCategoryTwin(
   categorySlug: string
 ): Promise<string | null> {
+  const { archive } = await getBlogArchive();
+  const destination = topicRedirect(categorySlug, archive.rows, true);
+  if (destination) permanentRedirect(destination);
+  const topic = archive.topics.find((t) => t.slug === categorySlug);
   const { categoryPosts, categoryName } =
     (await getPublishedPostsForCategoryTwin(categorySlug)) || {};
 
@@ -53,8 +59,6 @@ export async function buildBlogCategoryTwin(
     )
   );
 
-  const body =
-    lines.length > 0 ? lines.join("\n\n") : "_No posts in this category._";
-
-  return formatTwin(categoryName, canonicalUrl, body);
+  const body = [topic?.description, ...lines].filter(Boolean).join("\n\n");
+  return formatTwin(topic?.title ?? categoryName, canonicalUrl, body);
 }

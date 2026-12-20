@@ -96,7 +96,7 @@ assert.equal(
 );
 assert.equal(
   archive.topics.find((t) => t.slug === "dev")?.description,
-  "Latest: Title c"
+  "Último artículo: Title c"
 );
 
 // Specs, teaser, reading time, next post.

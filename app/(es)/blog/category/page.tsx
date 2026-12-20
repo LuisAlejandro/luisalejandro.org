@@ -15,26 +15,12 @@ import { logError } from "@lib/logger";
 // Metadata for the categories page
 export const metadata: Metadata = {
   ...pageMeta({
-    title: "Blog Categories | Luis Alejandro - Browse Posts by Topic",
+    title: "Temas del blog | Luis Alejandro",
     description:
-      "Explore all blog categories and topics. Find posts about software development, programming tutorials, remote work insights, and technology discoveries organized by category.",
+      "Explora las guías de Luis Alejandro sobre programación, inteligencia artificial, Linux, desarrollo frontend y DevOps. Encuentra artículos por tema.",
     path: "/blog/category",
     locale: "es_VE",
   }),
-  keywords: [
-    "blog categories",
-    "software development topics",
-    "programming categories",
-    "TypeScript topics",
-    "Python topics",
-    "Golang topics",
-    "remote work topics",
-    "web development categories",
-    "technical blog topics",
-    "coding topics",
-    "DevOps topics",
-    "open source topics",
-  ],
   authors: [{ name: config.author.name }],
   alternates: {
     canonical: `${config.url}/blog/category`,
@@ -69,18 +55,18 @@ export default async function CategoriesPage() {
     <SiteShell header={<SiteHeader />} footer={<SiteFooter />}>
       <section className="site-wrap">
         <DetailHead
-          trail={[{ label: "Blog", href: "/blog" }, { label: "Topics" }]}
-          index="[Blog / Topics]"
-          title="Topics."
-          lead={`${archive.topics.length} topics across ${archive.specs.entries} posts.`}
+          trail={[{ label: "Blog", href: "/blog" }, { label: "Temas" }]}
+          index="[Blog / Temas]"
+          title="Temas."
+          lead={`${archive.topics.length} temas en ${archive.specs.entries} artículos.`}
         />
       </section>
 
       <section className="site-section site-wrap site-blog-tail">
         <SectionHeader
           num="01"
-          label="All topics"
-          note="by number of entries"
+          label="Todos los temas"
+          note="por número de artículos"
         />
         <TopicCards topics={archive.topics} />
       </section>
