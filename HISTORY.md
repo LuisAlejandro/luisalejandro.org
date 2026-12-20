@@ -1,6 +1,18 @@
 # Changelog
 
 
+## 4.0.14 (2026-12-20)
+
+### Added
+
+* Illustrate the work behind each case study. [Luis Alejandro Martínez Faneyth]
+
+
+### Changed
+
+* Organize blog topics and preserve their legacy URLs. [Luis Alejandro Martínez Faneyth]
+
+
 ## 4.0.13 (2026-12-20)
 
 ### Changed
