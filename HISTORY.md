@@ -1,6 +1,13 @@
 # Changelog
 
 
+## 4.1.1 (2026-12-21)
+
+### Changed
+
+* Reduce homepage animation vertex work. [Luis Alejandro Martínez Faneyth]
+
+
 ## 4.1.0 (2026-12-20)
 
 ### Added
