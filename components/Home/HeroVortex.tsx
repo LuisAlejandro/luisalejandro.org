@@ -84,9 +84,8 @@ const wrapAngle = (a: number) => Math.atan2(Math.sin(a), Math.cos(a));
 const VERTEX = `#version 300 es
 precision highp float;
 
-const vec2 corners[6] = vec2[6](
-  vec2(0, 0), vec2(1, 0), vec2(1, 1),
-  vec2(0, 0), vec2(1, 1), vec2(0, 1)
+const vec2 corners[4] = vec2[4](
+  vec2(0, 0), vec2(1, 0), vec2(1, 1), vec2(0, 1)
 );
 in float aRadius;
 in float aTheta;
@@ -116,7 +115,7 @@ out float vAlpha;
 float hash(float x) { return fract(sin(x) * 43758.5453); }
 
 void main() {
-  vec2 aUv = corners[gl_VertexID % 6];
+  vec2 aUv = corners[gl_VertexID % 4];
   vec2 aCorner = aUv - 0.5;
   int ring = int(aRing);
 
@@ -124,7 +123,7 @@ void main() {
   float wave = 0.0;
   for (int i = 0; i < ${RIPPLES}; i++) {
     float t0 = uRipple[i];
-    if (t0 < 0.0) continue;
+    if (t0 < 0.0) break; // Active ripples are packed before the -1 padding.
     float age = uTime - t0;
     if (age < 0.0 || age >= ${RIPPLE_S.toFixed(1)}) continue;
     float t = age / ${RIPPLE_S.toFixed(1)};
@@ -426,6 +425,7 @@ export function HeroVortex() {
 
     const vao = gl.createVertexArray();
     gl.bindVertexArray(vao);
+    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, gl.createBuffer());
     let rings: Ring[] = [];
     let slotTotal = 0;
     let vertexBuffers: WebGLBuffer[] = [];
@@ -435,6 +435,20 @@ export function HeroVortex() {
       rings = buildRings(reachOf(width, height));
       const slots = buildSlots(rings, (ch) => indexOf.get(ch) ?? 0, atlas.dot);
       slotTotal = slots.total;
+
+      // Share the two diagonal corners without changing triangle order.
+      const indices = new Uint32Array(slotTotal * 6);
+      for (let i = 0; i < slotTotal; i += 1) {
+        const v = i * 4;
+        const j = i * 6;
+        indices[j] = v;
+        indices[j + 1] = v + 1;
+        indices[j + 2] = v + 2;
+        indices[j + 3] = v;
+        indices[j + 4] = v + 2;
+        indices[j + 5] = v + 3;
+      }
+      gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, indices, gl.STATIC_DRAW);
 
       for (const buffer of vertexBuffers) gl.deleteBuffer(buffer);
       vertexBuffers = [];
@@ -447,9 +461,9 @@ export function HeroVortex() {
         gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
         // Batch tiny quads as one mesh. Expanding once avoids per-instance
         // overhead on software renderers without changing the glyphs.
-        const vertices = new Float32Array(data.length * 6);
+        const vertices = new Float32Array(data.length * 4);
         for (let i = 0; i < data.length; i += 1) {
-          vertices.fill(data[i], i * 6, i * 6 + 6);
+          vertices.fill(data[i], i * 4, i * 4 + 4);
         }
         gl.bufferData(gl.ARRAY_BUFFER, vertices, gl.STATIC_DRAW);
         gl.enableVertexAttribArray(loc);
@@ -614,7 +628,7 @@ export function HeroVortex() {
       gl.bindVertexArray(vao);
       gl.activeTexture(gl.TEXTURE0);
       gl.bindTexture(gl.TEXTURE_2D, texture);
-      gl.drawArrays(gl.TRIANGLES, 0, slotTotal * 6);
+      gl.drawElements(gl.TRIANGLES, slotTotal * 6, gl.UNSIGNED_INT, 0);
     };
 
     const step = (now: number) => {
