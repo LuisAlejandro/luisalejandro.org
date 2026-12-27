@@ -20,6 +20,11 @@ twin_type=$(curl -sI "${BASE_URL}/portfolio.md" | tr -d '\r' | awk -F': ' 'tolow
 [[ "${twin_type}" == *"text/markdown"* ]] || fail "portfolio twin Content-Type (${twin_type:-missing})"
 pass "portfolio markdown twin"
 
+# Check the final HTTP response: a global Link header can mask the route's Link.
+twin_links=$(curl -fsSI "$BASE_URL/portfolio.md" | awk 'tolower($1)=="link:"')
+[[ "$twin_links" == *'/portfolio>; rel="canonical"'* && "$twin_links" == *'rel="describedby"'* && "$twin_links" == *'rel="api-catalog"'* ]] || fail "portfolio twin Link headers"
+pass "portfolio twin canonical and discovery links"
+
 case_twin_type=$(curl -sI "${BASE_URL}/case-studies/tetra.md" | tr -d '\r' | awk -F': ' 'tolower($1)=="content-type" {print tolower($2); exit}')
 [[ "${case_twin_type}" == *"text/markdown"* ]] || fail "case-study twin Content-Type (${case_twin_type:-missing})"
 pass "case-study markdown twin"

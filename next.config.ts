@@ -309,7 +309,9 @@ const config: NextConfig = {
         ],
       },
       {
-        source: "/(.*)",
+        // Next.js skips a route's Link header if one is already set. Markdown
+        // responses supply both discovery links and their own canonical.
+        source: "/:path((?!markdown-twin(?:/|$)|.*[.]md$).*)",
         headers: [
           {
             key: "Link",
