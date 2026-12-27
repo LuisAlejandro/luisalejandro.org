@@ -2,6 +2,8 @@ import { withSentryConfig } from "@sentry/nextjs/config";
 import type { NextConfig } from "next";
 
 import { legacyBlogRedirects } from "./lib/blogRedirects";
+import { contentSecurityPolicy } from "./lib/contentSecurityPolicy";
+import { discoveryLinks } from "./lib/markdown/twinHeaders";
 
 const config: NextConfig = {
   images: {
@@ -23,7 +25,18 @@ const config: NextConfig = {
     qualities: [75, 85],
   },
   async headers() {
+    const csp = (blog: boolean) => ({
+      key: "Content-Security-Policy",
+      value: contentSecurityPolicy(blog),
+    });
     return [
+      // Keep the policies disjoint: two CSP headers would restrict blog ads.
+      ...(process.env.NODE_ENV === "production"
+        ? [
+            { source: "/:path((?!blog(?:/|$)).*)", headers: [csp(false)] },
+            { source: "/blog/:path*", headers: [csp(true)] },
+          ]
+        : []),
       // Feeds — 1h CDN cache + purge tags (blog-listings in BLOG_PURGE_TAGS)
       {
         source: "/blog/posts/:feed((?:feed|atom)\\.xml|feed\\.json)",
@@ -300,8 +313,7 @@ const config: NextConfig = {
         headers: [
           {
             key: "Link",
-            value:
-              '</llms.txt>; rel="describedby"; type="text/markdown", </.well-known/api-catalog>; rel="api-catalog"',
+            value: discoveryLinks,
           },
         ],
       },

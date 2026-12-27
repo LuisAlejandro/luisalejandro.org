@@ -1,4 +1,17 @@
 {
+  "specVersion": "1.0",
+  "entries": [
+    {
+      "identifier": "urn:air:luisalejandro.org:blog-search",
+      "displayName": "Luis Alejandro — Blog search and site discovery",
+      "type": "application/mcp-server-card+json",
+      "url": "https://luisalejandro.org/.well-known/mcp/server-card.json",
+      "representativeQueries": [
+        "What are Luis Alejandro's latest blog posts?",
+        "Find articles about AI agents on luisalejandro.org."
+      ]
+    }
+  ],
   "version": "0.91",
   "name": "luisalejandro.org",
   "description": "Personal website, portfolio, case studies, and technical developer blog of Luis Alejandro Martínez Faneyth — Full Stack AI Engineer & Open Source contributor.",

@@ -1,6 +1,7 @@
 import { unstable_rethrow } from "next/navigation";
 import { NextResponse } from "next/server";
 
+import { canonicalHostnameUrl } from "@constants/constants";
 import { logError } from "@lib/logger";
 import { resolveTwinMarkdown } from "@lib/markdown/resolveTwin";
 import { twinMarkdownHeaders } from "@lib/markdown/twinHeaders";
@@ -18,7 +19,9 @@ export async function GET(_request: Request, context: RouteContext) {
       return new NextResponse("Not found", { status: 404 });
     }
 
-    return new NextResponse(body, { headers: twinMarkdownHeaders });
+    return new NextResponse(body, {
+      headers: twinMarkdownHeaders(canonicalHostnameUrl, path),
+    });
   } catch (error) {
     unstable_rethrow(error);
     logError("markdown-twin", error);

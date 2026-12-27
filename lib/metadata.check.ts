@@ -13,7 +13,21 @@ import {
   pageMeta,
   pageTitle,
 } from "@lib/metadata";
+import { discoveryLinks, twinMarkdownHeaders } from "@lib/markdown/twinHeaders";
 import { truncateAtWord } from "@lib/plainText";
+
+const origin = "https://example.org";
+for (const [path, expected] of [
+  [[], "/"],
+  [["index"], "/"],
+  [["blog", "posts", "index"], "/blog/posts/index"],
+  [["blog", "category", "a>b"], "/blog/category/a%3Eb"],
+] as [string[], string][]) {
+  assert.equal(
+    twinMarkdownHeaders(origin, path).Link,
+    `${discoveryLinks}, <${origin}${expected}>; rel="canonical"`
+  );
+}
 
 // Titles rendered through the shared metadata template must stay within the
 // SEO length limit.
