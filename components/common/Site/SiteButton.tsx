@@ -87,7 +87,12 @@ export function SiteButton({
   }
 
   return (
-    <Link href={href} onClick={onClick} className={classes}>
+    <Link
+      href={href}
+      prefetch={href === "/contact" ? false : undefined}
+      onClick={onClick}
+      className={classes}
+    >
       {content}
     </Link>
   );

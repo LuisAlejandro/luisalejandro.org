@@ -28,6 +28,7 @@ export function SiteFooter() {
           {footerContent.claim}{" "}
           <Link
             href={footerContent.claimLink.href}
+            prefetch={false}
             onClick={() => trackPixelEvent("ClickHeaderContact")}
             className="site-link site-link--inline site-accent"
           >
@@ -79,6 +80,7 @@ export function SiteFooter() {
               <li key={link.href}>
                 <Link
                   href={link.href}
+                  prefetch={link.href === "/contact" ? false : undefined}
                   onClick={() => trackPixelEvent("ClickHeaderContact")}
                   className="site-link text-step-0 text-ink"
                 >
