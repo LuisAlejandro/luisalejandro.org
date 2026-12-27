@@ -1,6 +1,13 @@
 # Changelog
 
 
+## 4.1.3 (2026-12-27)
+
+### Fixed
+
+* Preserve canonical links on Markdown responses. [Luis Alejandro Martínez Faneyth]
+
+
 ## 4.1.2 (2026-12-27)
 
 ### Added
