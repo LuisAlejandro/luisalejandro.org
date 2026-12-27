@@ -1,6 +1,21 @@
 # Changelog
 
 
+## 4.1.2 (2026-12-27)
+
+### Added
+
+* Set browser security and discovery headers. [Luis Alejandro Martínez Faneyth]
+
+
+### Fixed
+
+* Avoid prefetching the contact page. [Luis Alejandro Martínez Faneyth]
+
+
+### Other
+
+
 ## 4.1.1 (2026-12-21)
 
 ### Changed
