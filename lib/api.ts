@@ -58,7 +58,10 @@ export async function getAllPostsSlugs() {
   }
 }
 
-export async function getAllPostsForHome(limit?: number) {
+export async function getAllPostsForHome(
+  limit?: number,
+  options?: { signalUpstreamFailure?: boolean }
+) {
   if (!hasCosmicCredentials()) {
     return [];
   }
@@ -91,6 +94,9 @@ export async function getAllPostsForHome(limit?: number) {
       hasReadKey: !!READ_KEY,
       envName: ENV_NAME,
     });
+    if (options?.signalUpstreamFailure) {
+      throw error;
+    }
     return [];
   }
 }
@@ -168,7 +174,7 @@ export async function getPostsByIds(ids: string[]) {
   }
 }
 
-/** Published-only post fetch for markdown twins (ignores local draft ENV). */
+/** Post fetch for markdown twins: drafts only in local, matching the listings. */
 export async function getPublishedPostForTwin(slug: string) {
   if (!hasCosmicCredentials()) {
     return undefined;
@@ -178,7 +184,8 @@ export async function getPublishedPostForTwin(slug: string) {
       .find({
         type: "posts",
         slug,
-        status: "published",
+        status:
+          ENV_NAME !== "local" ? "published" : { $in: ["published", "draft"] },
       })
       .props([
         "title",

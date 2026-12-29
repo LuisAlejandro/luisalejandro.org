@@ -39,7 +39,7 @@ When citing this site, include:
 
 Suggested citation format:
 
-`"[Page Title]" - luisalejandro.org (https://luisalejandro.org/path)`
+`"[Page Title]" - luisalejandro.org ({canonical-url})`
 
 ## Interaction Guidance
 

@@ -17,7 +17,7 @@ GET https://luisalejandro.org/api/search-posts?q={query}
 
 - Empty or whitespace `q` → `{"response":[]}`
 - `q` longer than 128 characters → HTTP 400 `{"error":"Query too long"}` (MCP: tool `isError` with `{"error":"Query too long"}`)
-- Cosmic/upstream failure → MCP tool `isError` with `{"error":"upstream_search_unavailable","message":"Blog search is temporarily unavailable"}` (HTTP search-posts still returns `{"response":[]}`)
+- Cosmic/upstream failure → HTTP 503 `{"error":"Search temporarily unavailable"}` (MCP: tool `isError` with `{"error":"upstream_search_unavailable","message":"Blog search is temporarily unavailable"}`)
 - Success → `{"response":[...]}` with post metadata
 
 ## MCP

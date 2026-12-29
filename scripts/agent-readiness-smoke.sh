@@ -69,6 +69,13 @@ init_response=$(curl -s -X POST "${BASE_URL}/api/mcp" "${mcp_headers[@]}" -d '{"
 echo "${init_response}" | grep -q '"result"' || fail "mcp initialize (${init_response})"
 pass "mcp initialize"
 
+# The card is generated at prebuild; a stale bundle advertises one version and
+# answers with another.
+card_version=$(printf '%s' "${card_json}" | tr -d '\n' | sed -n 's/.*"serverInfo"[^}]*"version"[[:space:]]*:[[:space:]]*"\([^"]*\)".*/\1/p' | head -1)
+server_version=$(printf '%s' "${init_response}" | tr -d '\n' | sed -n 's/.*"serverInfo"[^}]*"version"[[:space:]]*:[[:space:]]*"\([^"]*\)".*/\1/p' | head -1)
+[[ -n "${card_version}" && "${card_version}" == "${server_version}" ]] || fail "mcp version mismatch (card ${card_version:-missing}, server ${server_version:-missing})"
+pass "mcp card and server version match (${card_version})"
+
 tools_response=$(curl -s -X POST "${BASE_URL}/api/mcp" "${mcp_headers[@]}" -d '{"jsonrpc":"2.0","id":2,"method":"tools/list","params":{}}')
 echo "${tools_response}" | grep -q 'search_blog_posts' || fail "mcp tools/list missing search_blog_posts (${tools_response})"
 echo "${tools_response}" | grep -q 'get_site_discovery' || fail "mcp tools/list missing get_site_discovery (${tools_response})"
@@ -89,5 +96,30 @@ elif echo "${search_call}" | grep -q 'response'; then
 else
   fail "mcp search_blog_posts unexpected payload (${search_call})"
 fi
+
+# AE6: every site URL the llms files advertise resolves. A dead link here is
+# what an agent reading llms.txt first hits before anything else.
+collect_llms() {
+  local path
+  for path in /llms.txt /llms-full.txt; do
+    curl -sS "${BASE_URL}${path}" 2>/dev/null || true
+  done
+}
+llms_urls=$(collect_llms | grep -oE 'https://luisalejandro\.org[^ )"<>]*' | sed 's/[.,;:]$//' | sort -u || true)
+[[ -n "${llms_urls}" ]] || fail "llms files advertise no site URLs"
+dead=()
+while IFS= read -r url; do
+  [[ -n "${url}" ]] || continue
+  status=$(curl -s -o /dev/null -w '%{http_code}' "${BASE_URL}${url#https://luisalejandro.org}")
+  # The MCP transport is Streamable HTTP: a plain GET must answer 406.
+  if [[ "${url}" == *"/api/mcp" && "${status}" == "406" ]]; then
+    continue
+  fi
+  [[ "${status}" == "200" ]] || dead+=("${url} (${status})")
+done <<< "${llms_urls}"
+if [[ ${#dead[@]} -gt 0 ]]; then
+  fail "llms advertised URLs not 200: ${dead[*]}"
+fi
+pass "llms advertised URLs resolve ($(echo "${llms_urls}" | wc -l | tr -d ' ') unique URLs)"
 
 echo "All agent-readiness smoke checks passed."

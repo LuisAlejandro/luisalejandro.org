@@ -18,4 +18,4 @@ When citing this site:
 
 Suggested format:
 
-`"[Page Title]" - luisalejandro.org (https://luisalejandro.org/path)`
+`"[Page Title]" - luisalejandro.org ({canonical-url})`

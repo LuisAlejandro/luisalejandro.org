@@ -13,14 +13,14 @@
       "type": "skill-md",
       "description": "Read-only blog post search via GET /api/search-posts?q= (128 character query cap).",
       "url": "https://luisalejandro.org/.well-known/agent-skills/blog-search/SKILL.md",
-      "sha256": "2a068443d3aa8dede742a283e4c95704e5a1890329e26a235087ad3abfb7dfc3"
+      "sha256": "63f3b062992b0db92e8031ee171a5a074362c2a7f6763999e808707e36267d97"
     },
     {
       "name": "citation",
       "type": "skill-md",
       "description": "Citation and attribution rules for luisalejandro.org content in AI answers.",
       "url": "https://luisalejandro.org/.well-known/agent-skills/citation/SKILL.md",
-      "sha256": "c8ac57d0450e568eee6f4e83a87ab4c2d61f51cf013076a99f2791d8e61c27f6"
+      "sha256": "7e43d9f05d08ed4f1279ef22b33a95f18c933aa5156fe6661c2d12a22cc6b4a5"
     }
   ]
 }

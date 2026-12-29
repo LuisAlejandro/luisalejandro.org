@@ -6,13 +6,9 @@ import { logError } from "@lib/logger";
 
 export async function GET() {
   try {
-    let posts: Awaited<ReturnType<typeof getAllPostsForHome>> = [];
-
-    try {
-      posts = (await getAllPostsForHome()) || [];
-    } catch (error) {
-      logError("llms-full-blog-posts", error);
-    }
+    const posts =
+      (await getAllPostsForHome(undefined, { signalUpstreamFailure: true })) ||
+      [];
 
     const body = await buildLlmsFull(posts);
 

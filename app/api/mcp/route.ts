@@ -8,14 +8,11 @@ import { checkMcpRateLimit } from "@lib/mcp/rateLimit";
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
-const ALLOWED_ORIGINS = new Set([
-  canonicalHostnameUrl,
-  "http://localhost:3101",
-  "http://127.0.0.1:3101",
-]);
+const ALLOWED_ORIGINS = new Set([canonicalHostnameUrl]);
 
 function isAllowedOrigin(origin: string | null): boolean {
   if (!origin) {
+    // Non-browser MCP clients send no Origin; origin is anti-rebinding, not auth.
     return true;
   }
 
@@ -23,14 +20,14 @@ function isAllowedOrigin(origin: string | null): boolean {
     return true;
   }
 
+  // Localhost origins are a development affordance only.
+  if (process.env.NODE_ENV === "production") {
+    return false;
+  }
+
   try {
-    const url = new URL(origin);
-    return (
-      url.hostname === "localhost" ||
-      url.hostname === "127.0.0.1" ||
-      url.hostname === "luisalejandro.org" ||
-      url.hostname.endsWith(".luisalejandro.org")
-    );
+    const { hostname } = new URL(origin);
+    return hostname === "localhost" || hostname === "127.0.0.1";
   } catch {
     return false;
   }
@@ -55,6 +52,7 @@ async function jsonRpcError(
 
   const headers: Record<string, string> = {
     "Content-Type": "application/json",
+    "Cache-Control": "no-store",
   };
   if (options?.retryAfterSeconds !== undefined) {
     headers["Retry-After"] = String(options.retryAfterSeconds);
@@ -107,7 +105,10 @@ async function handleMcp(request: Request): Promise<Response> {
       }),
       {
         status: 500,
-        headers: { "Content-Type": "application/json" },
+        headers: {
+          "Content-Type": "application/json",
+          "Cache-Control": "no-store",
+        },
       }
     );
   } finally {

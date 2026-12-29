@@ -18,7 +18,7 @@ export async function GET(request: NextRequest) {
       return NextResponse.json({ error: "Query too long" }, { status: 400 });
     }
 
-    const posts = await searchPosts(query);
+    const posts = await searchPosts(query, { signalUpstreamFailure: true });
 
     // Process markdown teasers to HTML for consistency with blog page
     const processedPosts = await Promise.all(
@@ -34,6 +34,9 @@ export async function GET(request: NextRequest) {
     return NextResponse.json({ response: processedPosts });
   } catch (error) {
     logError("search-posts-api", error);
-    return NextResponse.json({ response: [] });
+    return NextResponse.json(
+      { error: "Search temporarily unavailable" },
+      { status: 503 }
+    );
   }
 }
