@@ -3865,12 +3865,10 @@ body:has(.site-shell) {
   [data-reveal="up"][data-reveal-state] {
     transition:
       opacity 1.3s cubic-bezier(0.33, 1, 0.68, 1) var(--reveal-delay, 0ms),
-      transform 1.3s cubic-bezier(0.33, 1, 0.68, 1) var(--reveal-delay, 0ms),
-      visibility 0s linear var(--reveal-delay, 0ms);
+      transform 1.3s cubic-bezier(0.33, 1, 0.68, 1) var(--reveal-delay, 0ms);
   }
   [data-reveal="up"][data-reveal-state="hidden"] {
     opacity: 0;
-    visibility: hidden;
     transform: translateY(48px);
     transition: none;
   }
