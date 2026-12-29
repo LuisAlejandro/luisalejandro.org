@@ -1,6 +1,6 @@
 # luisalejandro.org
 
-Current version: 4.1.3
+Current version: 4.1.4
 
 ## Made with 💖 and 🍔
 

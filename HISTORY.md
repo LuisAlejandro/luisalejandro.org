@@ -1,6 +1,20 @@
 # Changelog
 
 
+## 4.1.4 (2026-12-29)
+
+### Fixed
+
+* Keep scroll-reveal content available to assistive tools. [Luis Alejandro Martínez Faneyth]
+
+* Improve agent discovery and report search outages. [Luis Alejandro Martínez Faneyth]
+
+
+### Removed
+
+* Retire Agoras and Clamoris pages from this site. [Luis Alejandro Martínez Faneyth]
+
+
 ## 4.1.3 (2026-12-27)
 
 ### Fixed
