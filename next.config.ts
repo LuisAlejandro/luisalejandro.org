@@ -278,36 +278,6 @@ const config: NextConfig = {
           },
         ],
       },
-      // Apps marketing pages (static copy; forms/APIs stay under /api)
-      {
-        source: "/apps/:path*",
-        headers: [
-          {
-            key: "Cache-Control",
-            value: "public, max-age=3600, stale-while-revalidate=86400",
-          },
-          {
-            key: "CDN-Cache-Control",
-            value: "public, max-age=86400, stale-while-revalidate=604800",
-          },
-          {
-            key: "Netlify-CDN-Cache-Control",
-            value: "public, max-age=86400, stale-while-revalidate=604800",
-          },
-          {
-            key: "Cache-Tag",
-            value: "apps, content",
-          },
-          {
-            key: "Netlify-Cache-Tag",
-            value: "apps, content",
-          },
-          {
-            key: "Vary",
-            value: "Accept-Encoding",
-          },
-        ],
-      },
       {
         // Next.js skips a route's Link header if one is already set. Markdown
         // responses supply both discovery links and their own canonical.
