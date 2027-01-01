@@ -43,7 +43,7 @@
     "@modelcontextprotocol/sdk": "^1.32.0",
     "@sentry/nextjs": "^11.21.0",
     "@svgr/webpack": "^8.1.0",
-    "@tailwindcss/postcss": "^4.3.3",
+    "@tailwindcss/postcss": "^4.3.5",
     "@types/bcrypt": "^6.0.0",
     "@types/jsonwebtoken": "^9.0.9",
     "@types/node": "^26.1.2",
